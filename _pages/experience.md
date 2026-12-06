@@ -10,7 +10,7 @@ nav_order: 1
 
   <div class="ex-item">
     <div class="ex-head">
-      <span class="ex-logo" style="--w: 46px"><img src="{{ '/assets/img/logo-snu.png' | relative_url }}" alt="Seoul National University"></span>
+      <span class="ex-logo" style="--w: 84px"><img src="{{ '/assets/img/logo-snu-wide.png' | relative_url }}" alt="Seoul National University"></span>
       <div class="ex-meta"><span class="ex-role">Research Intern</span><span class="ex-when">Jun 2026 – Sep 2026</span></div>
     </div>
     <h3 class="ex-title">On-Chip Quantum Frequency Conversion in TFLN-on-SiN Waveguides</h3>
