@@ -1,0 +1,51 @@
+---
+layout: about
+title: Home
+permalink: /
+subtitle: >
+  <span class="home-sub">Integrated Photonics · Quantum Computing · Nonlinear Optics</span>
+  <span class="home-links"><a href="https://chanseunglee.com/Chanseung%20Lee-CV.pdf" title="CV" aria-label="CV"><i class="ai ai-cv"></i></a><a href="mailto:cslee20a@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="https://www.linkedin.com/in/chanseung-lee-37251732a" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></span>
+
+profile:
+  align: right
+  image: profile.jpg
+  image_circular: true # crops the image to make it circular
+  more_info: >
+    <span class="home-links"><a href="https://chanseunglee.com/Chanseung%20Lee-CV.pdf" title="CV" aria-label="CV"><i class="ai ai-cv"></i></a><a href="mailto:cslee20a@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="https://www.linkedin.com/in/chanseung-lee-37251732a" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></span>
+
+selected_papers: false # includes a list of papers marked as "selected={true}"
+social: false # the CV / Email / LinkedIn links are beside the name (wide screens) or under the photo (phones) instead
+
+announcements:
+  enabled: false
+
+latest_posts:
+  enabled: false
+---
+
+I'm a senior at Kyung Hee University, South Korea, interested in integrated photonics, photonic quantum computing, and optical I/O. I started my research at KAIST in Prof. Donguk Nam's [Q-SPIN Lab](https://donguknam.com/).
+{: .intro}
+
+I aim to build scalable, manufacturable photonic chips for quantum computing and optical I/O in AI hardware.
+{: .intro}
+
+## Education
+
+**Kyung Hee University** · Mar 2023 – Feb 2027 (expected)
+
+B.S. in Applied Physics and B.Eng. in Electronic Engineering (double major)
+{: .deg}
+
+<p class="kv"><span class="kv-k">Relevant coursework</span><span class="kv-i">Semiconductor Engineering</span> · <span class="kv-i">Semiconductor Fabrication</span> · <span class="kv-i">Physical Electronics</span> · <span class="kv-i">Fourier Optics</span> · <span class="kv-i">Electromagnetism</span> · <span class="kv-i">Quantum Mechanics</span> · <span class="kv-i">Experiments for Quantum Information</span></p>
+
+## Skills
+
+<p class="kv"><span class="kv-k">Simulation</span><span class="kv-i">Ansys Lumerical FDTD</span> · <span class="kv-i">Lumerical FDE</span> · <span class="kv-i">Lumerical MODE</span> · <span class="kv-i">Silvaco TCAD</span> · <span class="kv-i">Sentaurus TCAD</span> · <span class="kv-i">LTspice</span></p>
+
+<p class="kv"><span class="kv-k">Fabrication</span><span class="kv-i">Thermal evaporator</span> · <span class="kv-i">Maskless photolithography</span></p>
+
+<p class="kv"><span class="kv-k">Characterization</span><span class="kv-i">Ellipsometer</span> · <span class="kv-i">Probe station</span></p>
+
+## Outside the lab
+
+Away from the lab, I love to keep moving! I swim, go for runs, and play basketball with friends whenever I can. I'm also a big café person, so if you know a good spot, I'd love to hear about it!

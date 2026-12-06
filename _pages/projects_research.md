@@ -1,0 +1,46 @@
+---
+layout: page
+title: Research projects
+permalink: /projects/research/
+nav: false
+---
+
+<div class="pj-rows">
+
+  <div class="pj-row">
+    <a class="pj-imglink" href="{{ '/projects/qfc/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-qfc-mode.png' | relative_url }}" alt="Simulated 1950 nm pump mode of the TFLN-on-SiN waveguide"></a>
+    <div>
+      <h3 class="pj-t"><a href="{{ '/projects/qfc/' | relative_url }}">On-Chip Quantum Frequency Conversion in TFLN-on-SiN Waveguides</a></h3>
+      <p class="pj-m">SNU, Q-SPIN Lab · with SAIT · 2026</p>
+      <p class="pj-d">Designed an on-chip converter that shifts 780 nm single photons from ⁸⁷Rb atoms to the 1300 nm telecom band with a 1950 nm pump.</p>
+    </div>
+  </div>
+
+  <div class="pj-row">
+    <a class="pj-imglink" href="{{ '/projects/microring-characterization/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/meas-chip.jpg' | relative_url }}" alt="The Si₃N₄ chip on the measurement stage"></a>
+    <div>
+      <h3 class="pj-t"><a href="{{ '/projects/microring-characterization/' | relative_url }}">Characterization of SiN Microring Resonators</a></h3>
+      <p class="pj-m">SNU, Q-SPIN Lab · 2026</p>
+      <p class="pj-d">Measured the transmission of a racetrack resonator and a coupled double ring on the Si₃N₄ chip in the 1550 nm band.</p>
+    </div>
+  </div>
+
+  <div class="pj-row">
+    <a class="pj-imglink" href="{{ '/projects/microring-design/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-layout.png' | relative_url }}" alt="Layout of the LIGENTEC SiN tape-out chip"></a>
+    <div>
+      <h3 class="pj-t"><a href="{{ '/projects/microring-design/' | relative_url }}">Design and Simulation of SiN Microring Photon-Pair Sources</a></h3>
+      <p class="pj-m">KAIST, Q-SPIN Lab · 2026</p>
+      <p class="pj-d">Studied spontaneous four-wave mixing in Si₃N₄ microrings and how ring–bus coupling sets the resonance Q and the pair generation rate.</p>
+    </div>
+  </div>
+
+  <div class="pj-row">
+    <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-survey.png' | relative_url }}" alt="A microring coupled to its two bus waveguides through interferometers"></a>
+    <div>
+      <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}">Survey of Microring Quantum Light Sources: Photon Pairs and Squeezed Light</a></h3>
+      <p class="pj-m">KAIST, Q-SPIN Lab · 2026</p>
+      <p class="pj-d">Surveyed microring sources of photon pairs and squeezed light, including dual-AMZI-coupled rings for high-purity pairs.</p>
+    </div>
+  </div>
+
+</div>
