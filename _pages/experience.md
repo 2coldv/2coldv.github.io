@@ -20,7 +20,7 @@ nav_order: 1
 
   <div class="ex-item">
     <div class="ex-head">
-      <span class="ex-logo"><img src="{{ '/assets/img/logo-kaist.png' | relative_url }}" alt="KAIST"></span>
+      <span class="ex-logo ex-logo-wide"><img src="{{ '/assets/img/logo-kaist.png' | relative_url }}" alt="KAIST"></span>
       <div class="ex-meta"><span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – May 2026</span></div>
     </div>
     <h3 class="ex-title">Microring Resonator Photon-Pair Sources Based on SFWM</h3>
@@ -30,7 +30,7 @@ nav_order: 1
 
   <div class="ex-item">
     <div class="ex-head">
-      <span class="ex-logo"><img src="{{ '/assets/img/logo-kaist.png' | relative_url }}" alt="KAIST"></span>
+      <span class="ex-logo ex-logo-wide"><img src="{{ '/assets/img/logo-kaist.png' | relative_url }}" alt="KAIST"></span>
       <div class="ex-meta"><span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – Feb 2026</span></div>
     </div>
     <h3 class="ex-title">Photonic Integrated Circuit Design and Tape-Out</h3>
