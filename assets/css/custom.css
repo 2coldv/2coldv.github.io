@@ -309,6 +309,10 @@ strong {
   align-items: center;
   justify-content: flex-start;
 }
+/* The emblem logos (SNU, KHU) sit in the middle of the logo column; the KAIST wordmark fills it. */
+.ex-logo.ex-logo-mid {
+  justify-content: center;
+}
 .ex-logo img {
   width: calc(var(--w, 60px) * var(--ex-scale, 1));
   height: auto;
