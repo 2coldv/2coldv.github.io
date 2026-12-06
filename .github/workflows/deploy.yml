@@ -104,5 +104,5 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
-          # The built site goes to this branch. First run: a staging branch, to check the result before it is published.
-          branch: gh-pages
+          # The built site goes to main, the branch GitHub Pages serves at chanseunglee.com.
+          branch: main
