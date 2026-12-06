@@ -299,22 +299,19 @@ strong {
   margin-bottom: 0.8rem;
 }
 /* Logos stand on the page without a tile, in a column of one width so the text beside them lines up.
-   The KAIST logo is a wide wordmark: it may use the whole column, so it looks about as large as the emblems. */
+   Each logo gives its own width (--w, in the page) so that the three look about equally large: the dense round
+   emblem is the narrowest, the wide wordmark the widest. */
 .ex-logo {
   flex: none;
-  width: 78px;
-  height: 60px;
+  width: calc(84px * var(--ex-scale, 1));
+  height: calc(48px * var(--ex-scale, 1));
   display: flex;
   align-items: center;
   justify-content: flex-start;
 }
 .ex-logo img {
-  max-width: 60px;
-  max-height: 60px;
-  object-fit: contain;
-}
-.ex-logo-wide img {
-  max-width: 78px;
+  width: calc(var(--w, 60px) * var(--ex-scale, 1));
+  height: auto;
 }
 .ex-meta {
   display: flex;
@@ -598,15 +595,7 @@ ul.ex-desc li + li {
     padding: 1.1rem 0;
   }
   .ex-logo {
-    width: 64px;
-    height: 50px;
-  }
-  .ex-logo img {
-    max-width: 50px;
-    max-height: 50px;
-  }
-  .ex-logo-wide img {
-    max-width: 64px;
+    --ex-scale: 0.84;
   }
   .ex-head {
     gap: 0.75rem;
