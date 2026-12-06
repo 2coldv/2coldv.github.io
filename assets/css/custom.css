@@ -252,6 +252,12 @@ strong {
 .post article p.deg {
   color: var(--cap-color);
 }
+/* Wide screens: the photo is raised so that it sits level with the name and the introduction together, not below them. */
+@media (min-width: 768px) {
+  .post .profile.float-right {
+    margin-top: -4.4rem;
+  }
+}
 /* The first section starts below the photo, so its line does not run under it. */
 @media (min-width: 577px) {
   .post:has(.profile) article h2#education {
