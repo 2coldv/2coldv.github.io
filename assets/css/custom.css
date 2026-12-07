@@ -738,7 +738,7 @@ ul.ex-desc li + li {
   margin: 0 0 0.4rem;
   font-size: 0.95rem;
 }
-/* Design project, critical-coupling gap: the four steps on the left, the plot on the right. */
+/* Design project: steps on the left, a figure on the right. */
 .ds-cc {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -762,6 +762,25 @@ ul.ex-desc li + li {
 }
 .ds-cc + .ds-fig {
   margin-top: 2rem;
+}
+/* Design project, critical-coupling gap: the steps, then the sweep and the fit side by side (one under the other on phones). */
+.ds-steps + .ds-fig {
+  margin-top: 1.8rem;
+}
+.ds-plots {
+  gap: 2rem;
+}
+@media (max-width: 767px) {
+  .post .ds-row.ds-plots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+  .post .ds-plots .ds-t {
+    font-size: 0.9rem;
+  }
+  .post .ds-plots .ds-t b {
+    margin-right: 0.45rem;
+  }
 }
 /* Design project, gap-sweep table: plain rows, numbers in line, no wider than the text. */
 .ds-tablecard {
