@@ -11,5 +11,7 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   src = "#{base}/assets/js/figzoom.js?v=#{stamp}"
   # notes.css: only on the note pages (front matter "note: true").
   notes = doc.data['note'] ? %(<link rel="stylesheet" href="#{base}/assets/css/notes.css?v=#{stamp}">\n) : ""
-  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n</head>))
+  # visits.js: the visitor counter, shown in the footer.
+  visits = "#{base}/assets/js/visits.js?v=#{stamp}"
+  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n</head>))
 end
