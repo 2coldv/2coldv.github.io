@@ -964,3 +964,14 @@ html.fz-frame body {
 .fz-frame .fz-btn {
   display: none !important;
 }
+
+/* Projects menu (wide screens): as wide as its longest entry, so no empty space is left of the right-aligned text. */
+@media (min-width: 576px) {
+  .navbar .dropdown-menu {
+    min-width: 0;
+    width: max-content;
+  }
+  .navbar .dropdown-item {
+    white-space: nowrap;
+  }
+}
