@@ -1,0 +1,4 @@
+// The number goes in the footer after the copyright line; if the counter cannot be reached the footer stays as it is.
+!function(){var t="https://chanseunglee.goatcounter.com";window.goatcounter={path:"/",title:"Chanseung Lee"};var e=document.createElement("script");e.async=!0,e.src="https://gc.zgo.at/count.js",e.setAttribute("data-goatcounter",t+"/count"),document.head.appendChild(e),window.fetch&&fetch(t+"/counter/TOTAL.json").then(function(t){return t.ok?t.json():null}).then(function(t){if(t&&null!=t.count){var e=document.querySelector("footer[role='contentinfo'] .container");if(e&&!e.querySelector(".ft-visits")){
+// "© Copyright 2026 Chanseung Lee." becomes "© Copyright 2026 Chanseung Lee · 1,234 visitors"
+var n=e.lastChild;n&&3===n.nodeType&&(n.nodeValue=n.nodeValue.replace(/\.?\s*$/,""));var o=document.createElement("span");o.className="ft-visits",o.textContent=" \xb7 "+t.count+" visitors",e.appendChild(o)}}}).catch(function(){})}();
