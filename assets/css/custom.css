@@ -755,6 +755,57 @@ ul.ex-desc li + li {
   width: 100%;
   height: auto;
 }
+.ds-cc .ds-fig > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ds-cc + .ds-fig {
+  margin-top: 2rem;
+}
+/* Design project, gap-sweep table: plain rows, numbers in line, no wider than the text. */
+.ds-tablecard {
+  margin: 1.6rem 0 0;
+  overflow-x: auto;
+}
+.post .ds-tablecard table {
+  width: 100%;
+  max-width: 620px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.post .ds-tablecard table th,
+.post .ds-tablecard table td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.post .ds-tablecard table th {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  white-space: normal;
+}
+.post .ds-tablecard table th:last-child,
+.post .ds-tablecard table td:last-child {
+  padding-right: 0;
+}
+.ds-tcap {
+  margin-bottom: 0.4rem;
+}
+@media (max-width: 576px) {
+  .post .ds-tablecard table th,
+  .post .ds-tablecard table td {
+    padding-right: 0.5rem;
+    font-size: 0.82rem;
+  }
+  .post .ds-tablecard table th {
+    font-size: 0.75rem;
+  }
+}
 @media (min-width: 992px) {
   .post .ds-cc {
     width: var(--fig-w);

@@ -11,7 +11,41 @@ nav: false
   <li>Designed the photon-source section of a LIGENTEC SiN MPW tape-out with the team, covering single- and double-ring and racetrack devices.</li>
 </ul>
 
-<h2 class="ds-h">Simulation method</h2>
+<h2 class="ds-h">Whole-ring simulation in varFDTD</h2>
+<p>A small silicon ring was simulated as a whole, loss included, to see how the gap sets the depth and the width of a resonance. This is a summary of Q-SPIN Lab's ring-resonator simulation manual, which I led with two interns.</p>
+<div class="ds-cc">
+  <ol class="ds-steps">
+    <li><b>Structure.</b> A silicon rib ring, 0.5 µm wide, and its bus waveguide, clad in oxide.</li>
+    <li><b>Run.</b> varFDTD sends a 1.5–1.6 µm pulse along the bus, and a monitor after the ring records the transmission.</li>
+    <li><b>Q factors.</b> The width of a dip gives the loaded Q. With the depth of the dip, it separates into the intrinsic Q (loss in the ring) and the coupling Q (light leaving to the bus).</li>
+    <li><b>Gap sweep.</b> Running several gaps shows whether the ring is under-, critically or over-coupled.</li>
+  </ol>
+  <figure class="ds-fig">
+    <img src="{{ '/assets/img/vfdtd-spectrum.png' | relative_url }}" alt="Simulated transmission of the 8 µm silicon ring from 1500 to 1600 nm: five resonance dips reaching about 0.38, with 1549.39 nm marked on a resonance and 1557.13 nm marked between two">
+    <figcaption class="pf-cap"><b>Simulated transmission of a ring of 8 µm radius with a 250 nm gap.</b> Each dip is a resonance: 1549.39 nm is on one, and 1557.13 nm lies between two.</figcaption>
+  </figure>
+</div>
+<figure class="ds-fig">
+  <div class="ds-row ds-2">
+    <div><p class="ds-t"><b>a</b> Between resonances, 1557.13 nm</p><img src="{{ '/assets/img/vfdtd-field-off.png' | relative_url }}" alt="Simulated field at 1557.13 nm: the light runs along the bus and the ring is nearly dark"></div>
+    <div><p class="ds-t"><b>b</b> On resonance, 1549.39 nm</p><img src="{{ '/assets/img/vfdtd-field-on.png' | relative_url }}" alt="Simulated field at 1549.39 nm: the ring is bright and the bus is dimmer after the ring"></div>
+  </div>
+  <figcaption class="pf-cap"><b>Field in the same ring.</b> <b>a</b>, The light stays in the bus. <b>b</b>, The light builds up in the ring, and less of it continues along the bus.</figcaption>
+</figure>
+<div class="ds-tablecard">
+  <table>
+    <thead><tr><th>Gap</th><th>Dip transmission</th><th>Loaded Q</th><th>Intrinsic Q</th><th>Coupling Q</th></tr></thead>
+    <tbody>
+      <tr><td>250 nm</td><td>0.11</td><td>2.3 × 10³</td><td>7.0 × 10³</td><td>3.5 × 10³</td></tr>
+      <tr><td>270 nm</td><td>0.06</td><td>2.7 × 10³</td><td>7.1 × 10³</td><td>4.3 × 10³</td></tr>
+      <tr><td>290 nm</td><td>0.04</td><td>3.0 × 10³</td><td>7.5 × 10³</td><td>5.0 × 10³</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="pf-cap ds-tcap"><b>Gap sweep of a ring of 10 µm radius</b>, at its 1552.09 nm resonance. The dip deepens as the gap widens, and the coupling Q stays below the intrinsic Q: the ring is over-coupled and moves toward critical coupling.</p>
+
+<h2 class="ds-h">Circuit simulation in INTERCONNECT</h2>
+<p>The tape-out rings, 50–60 µm in radius, are too large for a practical whole-ring run. Each part is simulated on its own, and INTERCONNECT assembles the ring.</p>
 <ol class="ds-steps">
   <li><b>Coupling.</b> 3D FDTD of the bus–ring coupler gives the power coupling coefficient versus frequency.</li>
   <li><b>Waveguide.</b> MODE (FDE) gives the effective index, group index and dispersion of the straight and the bent waveguide (1 µm wide, 350 nm thick).</li>
