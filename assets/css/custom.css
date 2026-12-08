@@ -119,27 +119,11 @@ strong {
 .post .lg .mfig-cap {
   margin: 0.9rem 0 0;
 }
-/* QFC page, limitation: the field plot on the left and the explanation beside it; one under the other on narrow screens. */
-.post .lg .rp-side {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.4rem;
-  align-items: start;
-  margin-top: 1.1rem;
-}
-.post .lg .rp-side .rp-figs {
-  width: auto;
-  margin-top: 0;
-  grid-template-columns: minmax(0, 1fr);
-}
-.post .lg .xp .rp-side > ul {
-  margin-top: 0;
-}
-@media (max-width: 820px) {
-  .post .lg .rp-side {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.3rem;
-  }
+/* QFC page: a simulation picture inside a lettered panel fills the panel's width. */
+.post .lg .rp-lite > img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 /* The two headings drawn inside the right-hand drawing of Approach 1 match the panel titles beside them. */
 .post .lg #qfcp .qh {
@@ -178,8 +162,7 @@ strong {
   .post .cf,
   .post .ds-fig,
   .post .sv-fig,
-  .post .lg .rp-figs,
-  .post .lg .rp-side {
+  .post .lg .rp-figs {
     width: var(--fig-w);
     max-width: none;
   }
