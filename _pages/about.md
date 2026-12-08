@@ -40,7 +40,7 @@ B.S. in Applied Physics and B.Eng. in Electronic Engineering (double major)
 
 ## Skills
 
-<p class="kv"><span class="kv-k">Simulation</span><span class="kv-i">Ansys Lumerical FDTD</span> · <span class="kv-i">Lumerical FDE</span> · <span class="kv-i">Lumerical MODE</span> · <span class="kv-i">Silvaco TCAD</span> · <span class="kv-i">Sentaurus TCAD</span> · <span class="kv-i">LTspice</span></p>
+<p class="kv"><span class="kv-k">Simulation</span><span class="kv-i">Ansys Lumerical FDTD</span> · <span class="kv-i">Lumerical FDE</span> · <span class="kv-i">Lumerical MODE</span> · <span class="kv-i">COMSOL Multiphysics</span> · <span class="kv-i">Silvaco TCAD</span> · <span class="kv-i">Sentaurus TCAD</span> · <span class="kv-i">LTspice</span></p>
 
 <p class="kv"><span class="kv-k">Fabrication</span><span class="kv-i">Thermal evaporator</span> · <span class="kv-i">Maskless photolithography</span></p>
 
