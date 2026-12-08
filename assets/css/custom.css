@@ -119,12 +119,6 @@ strong {
 .post .lg .mfig-cap {
   margin: 0.9rem 0 0;
 }
-/* QFC page: a simulation picture inside a lettered panel fills the panel's width. */
-.post .lg .rp-lite > img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 /* The two headings drawn inside the right-hand drawing of Approach 1 match the panel titles beside them. */
 .post .lg #qfcp .qh {
   font-size: 20px;
