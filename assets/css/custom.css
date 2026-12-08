@@ -37,8 +37,6 @@ strong {
 .post .post-title {
   font-size: var(--fs-title);
   line-height: 1.2;
-  /* Lines run the full width; where the browser can, the last line is not left with a single word. */
-  text-wrap: pretty;
 }
 .post .post-description {
   font-size: var(--fs-small);
