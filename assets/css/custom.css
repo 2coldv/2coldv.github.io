@@ -12,8 +12,8 @@
   --fs-h2: 1.5rem; /* section heading */
   --fs-h3: 1.15rem; /* item title */
   --fs-small: 0.9rem; /* captions and meta lines */
-  /* Text column and the width figures may take on wide screens. */
-  --text-w: 780px;
+  /* Text column and figures share one width on wide screens, so both end at the same right edge. */
+  --text-w: 900px;
   --fig-w: 900px;
 }
 
@@ -152,7 +152,7 @@ strong {
   margin: 2.6rem 0 0;
 }
 
-/* Wide screens: everything starts at the same left edge as the nav. Text runs 780px wide, figures use the full 900px. */
+/* Wide screens: everything starts at the same left edge as the nav, and text and figures both run 900px wide. */
 @media (min-width: 992px) {
   .post .post-header,
   .post article {
@@ -172,7 +172,7 @@ strong {
   .post .sv-fig > figcaption {
     max-width: var(--text-w);
   }
-  /* The QFC page lays its sections out in a grid: keep its column at the text width so only the figures run wide. */
+  /* The QFC page lays its sections out in a grid of one column. */
   .post .lg .rp-item {
     grid-template-columns: minmax(0, 1fr);
   }
