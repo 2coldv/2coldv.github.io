@@ -24,7 +24,7 @@ nav_order: 1
       <div class="ex-meta"><span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – May 2026</span></div>
     </div>
     <h3 class="ex-title">Microring Resonator Photon-Pair Sources Based on SFWM</h3>
-    <p class="ex-org">KAIST, Q-SPIN Lab</p>
+    <p class="ex-org"><span class="ex-org-full">Korea Advanced Institute of Science and Technology (KAIST)</span><span class="ex-org-short">KAIST</span>, Q-SPIN Lab</p>
     <p class="ex-desc">Studied silicon nitride microrings for high-purity photon-pair generation by spontaneous four-wave mixing, including ring–bus coupling regimes and MZI-based structures. <a href="{{ '/projects/microring-survey/' | relative_url }}">Project details →</a></p>
   </div>
 
@@ -34,7 +34,7 @@ nav_order: 1
       <div class="ex-meta"><span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – Feb 2026</span></div>
     </div>
     <h3 class="ex-title">Photonic Integrated Circuit Design and Tape-Out</h3>
-    <p class="ex-org">KAIST, Q-SPIN Lab</p>
+    <p class="ex-org"><span class="ex-org-full">Korea Advanced Institute of Science and Technology (KAIST)</span><span class="ex-org-short">KAIST</span>, Q-SPIN Lab</p>
     <p class="ex-desc">Designed single, racetrack and coupled double-ring SiN microrings for photon-pair sources in a LIGENTEC tape-out, and found the critical-coupling gap of the squeezed-light ring by gap sweeps. <a href="{{ '/projects/microring-design/' | relative_url }}">Project details →</a></p>
   </div>
 

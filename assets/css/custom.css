@@ -343,6 +343,22 @@ strong {
   margin: 0;
   font-size: var(--fs-small);
 }
+/* Experience: KAIST written out in full on computer screens, as SNU is; phones keep the short name. */
+.ex-org-full,
+.ex-org-short {
+  color: inherit;
+}
+.ex-org-short {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .ex-org-full {
+    display: none;
+  }
+  .ex-org-short {
+    display: inline;
+  }
+}
 .ex-desc {
   margin: 0.55rem 0 0;
 }
