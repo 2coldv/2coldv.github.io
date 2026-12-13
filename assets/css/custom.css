@@ -1058,7 +1058,7 @@ html.fz-frame body {
   }
 }
 
-/* The thin blue line under the top menu (assets/js/nav-ink.js): under the current page's
+/* The thin blue line under the top menu (assets/js/nav-menu.js): under the current page's
    link, gliding to the link being pointed at. */
 .nav-ink {
   position: absolute;
