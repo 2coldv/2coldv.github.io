@@ -6,6 +6,9 @@
    waveform, so they open and close a little. The pointer pushes nearby lines aside;
    the bend then travels along each line and dies out.
 
+   Wide screens only: on phones (the site's phone layout, up to 576px) the straight rule
+   stays and nothing moves.
+
    Loaded only on pages with "wave_lines: true" in their front matter
    (see _plugins/custom_css.rb). Styles: ".wave-lines" in assets/css/custom.css. */
 (function () {
@@ -28,6 +31,7 @@
   var REACH_Y = 26;          // px, how far above and below
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia('(max-width: 576px)'); // same limit as the phone layout in custom.css
   var canvas = document.createElement('canvas');
   canvas.className = 'wave-lines';
   canvas.setAttribute('aria-hidden', 'true');
@@ -152,7 +156,7 @@
     window.requestAnimationFrame(frame);
   }
   function start() {
-    if (running || reduceMotion || !visible || document.hidden) return;
+    if (running || reduceMotion || phone.matches || !visible || document.hidden) return;
     running = true;
     lastTime = performance.now();
     window.requestAnimationFrame(frame);
@@ -165,11 +169,15 @@
     var dt = Math.max(8, now - pointer.last) / 1000;
     if (pointer.active) pointer.vy = 0.6 * pointer.vy + 0.4 * Math.max(-900, Math.min(900, (y - pointer.y) / dt));
     pointer.x = e.clientX; pointer.y = y; pointer.last = now;
-    pointer.active = Math.abs(y - centerY) < half + 4 * REACH_Y;
+    pointer.active = !phone.matches && Math.abs(y - centerY) < half + 4 * REACH_Y;
   }
   function onLeave() { pointer.active = false; pointer.vy = 0; }
 
-  function refresh() { measure(); draw(time); }
+  function refresh() {
+    if (phone.matches) return; // nothing is shown on phones
+    measure();
+    draw(time);
+  }
 
   refresh();
 
@@ -199,6 +207,10 @@
     refreshTimer = window.setTimeout(function () { if (ruleMoved()) refresh(); }, 120);
   }
   window.addEventListener('resize', refreshSoon);
+  // Crossing the phone limit, e.g. a window dragged narrower or a tablet turned.
+  phone.addEventListener('change', function () {
+    if (phone.matches) stop(); else { refresh(); start(); }
+  });
   window.addEventListener('load', function () { refreshSoon(); window.setTimeout(refreshSoon, 1500); });
   if ('ResizeObserver' in window) new ResizeObserver(refreshSoon).observe(document.body);
 })();
