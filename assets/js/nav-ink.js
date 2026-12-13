@@ -1,9 +1,11 @@
 /* nav-ink.js: the thin blue line under the top menu.
 
    It rests under the link of the page you are on and glides to whichever link the
-   pointer (or keyboard focus) is on, then back. On pages that are not in the menu
-   it only shows while a link is pointed at. Nothing is drawn while the menu is
-   folded into the phone button. Styles: ".nav-ink" in assets/css/custom.css. */
+   pointer (or keyboard focus) is on, then back. A page inside a menu's folder, such
+   as a project page under Projects, counts as that menu (_plugins/nav_section.rb).
+   On a page outside the menu the line only shows while a link is pointed at. Nothing
+   is drawn while the menu is folded into the phone button.
+   Styles: ".nav-ink" in assets/css/custom.css. */
 (function () {
   'use strict';
 
