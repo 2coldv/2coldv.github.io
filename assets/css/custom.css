@@ -1060,3 +1060,33 @@ html.fz-frame body {
     white-space: nowrap;
   }
 }
+
+/* The thin blue line under the top menu (assets/js/nav-ink.js): under the current page's
+   link, gliding to the link being pointed at. */
+.nav-ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--global-theme-color);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-ink--glide {
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.16s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-ink--glide {
+    transition: none;
+  }
+}
+@media print {
+  .nav-ink {
+    display: none;
+  }
+}

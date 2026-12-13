@@ -13,5 +13,7 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   notes = doc.data['note'] ? %(<link rel="stylesheet" href="#{base}/assets/css/notes.css?v=#{stamp}">\n) : ""
   # visits.js: the visitor counter, shown in the footer.
   visits = "#{base}/assets/js/visits.js?v=#{stamp}"
-  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n</head>))
+  # nav-ink.js: the thin blue line under the top menu, which glides to the link being pointed at.
+  ink = "#{base}/assets/js/nav-ink.js?v=#{stamp}"
+  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n<script defer src="#{ink}"></script>\n</head>))
 end
