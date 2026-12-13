@@ -1057,30 +1057,3 @@ html.fz-frame body {
     white-space: nowrap;
   }
 }
-
-/* Home: the divider under the introduction is drawn by assets/js/wave-lines.js as a few thin
-   lines that move like a plucked string, on wide screens. The script marks the heading
-   "wave-rule" once it has taken over; without the script the straight rule stays. */
-.wave-lines {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-.wave-lines ~ .container[role="main"] {
-  position: relative;
-  z-index: 1;
-}
-.post:has(.profile) article h2.wave-rule {
-  border-top-color: transparent;
-}
-/* On phones and on paper: the straight rule, no lines. */
-@media (max-width: 576px), print {
-  .wave-lines {
-    display: none;
-  }
-  .post:has(.profile) article h2.wave-rule {
-    border-top-color: var(--global-divider-color);
-  }
-}
