@@ -5,7 +5,7 @@
 # sit in the same folder but are not listed, so on them nothing in the top menu was marked.
 # This marks the dropdown as current on every page whose address starts with the folder of one
 # of its entries, the way a note page already counts under Notes. The link then gets the
-# current-page color, and the line under the menu (assets/js/nav-ink.js) rests under it.
+# current-page color, and the line under the menu (assets/js/nav-menu.js) rests under it.
 Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   next unless doc.output_ext == ".html"
   next unless doc.output && doc.url
