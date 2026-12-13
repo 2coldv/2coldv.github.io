@@ -13,5 +13,7 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   notes = doc.data['note'] ? %(<link rel="stylesheet" href="#{base}/assets/css/notes.css?v=#{stamp}">\n) : ""
   # visits.js: the visitor counter, shown in the footer.
   visits = "#{base}/assets/js/visits.js?v=#{stamp}"
-  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n</head>))
+  # wave-lines.js: only on pages with "wave_lines: true" (Home). The divider under the introduction moves like a plucked string.
+  wave = doc.data['wave_lines'] ? %(<script defer src="#{base}/assets/js/wave-lines.js?v=#{stamp}"></script>\n) : ""
+  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n#{wave}</head>))
 end
