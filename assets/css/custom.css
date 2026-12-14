@@ -1239,6 +1239,20 @@ html.fz-frame body {
   width: 100%;
   height: auto;
 }
+/* Phones get their own drawing: the device centred, with the labels as a key under it. */
+.tf-svg-p {
+  display: none;
+}
+@media (max-width: 767px) {
+  .tf-svg-w {
+    display: none;
+  }
+  .tf-svg-p {
+    display: block;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
 .tf-si,
 .tf-fin {
   fill: #f1dcc8;
@@ -1631,6 +1645,11 @@ html.fz-frame body {
 }
 h2.ds-h + .tf-fig {
   margin-top: 0.6rem;
+}
+@media (max-width: 767px) {
+  .post .tf-fig .ds-t {
+    text-align: center;
+  }
 }
 .tf-pts {
   padding-left: 1.2rem;
