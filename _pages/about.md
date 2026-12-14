@@ -46,6 +46,14 @@ B.S. in Applied Physics and B.Eng. in Electronic Engineering (double major)
 
 <p class="kv"><span class="kv-k">Characterization</span><span class="kv-i">Ellipsometer</span> · <span class="kv-i">Probe station</span></p>
 
+## News
+
+<div class="nw-list">
+  <p class="nw"><span class="nw-d">Dec 14, 2026</span>Defended my B.Eng. thesis in Electronic Engineering, on the radiation response of FinFET gate stacks.</p>
+  <p class="nw"><span class="nw-d">Dec 11, 2026</span>Defended my B.S. thesis in Applied Physics, on quantum frequency conversion in TFLN-on-SiN waveguides.</p>
+</div>
+<script defer src="{{ '/assets/js/news-list.js' | relative_url }}"></script>
+
 ## Outside the lab
 
 Away from the lab, I love to keep moving! I swim, go for runs, and play basketball with friends whenever I can. I'm also a big café person, so if you know a good spot, I'd love to hear about it!
