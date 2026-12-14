@@ -3,7 +3,7 @@ layout: about
 title: Home
 permalink: /
 subtitle: >
-  <span class="home-sub">Integrated Photonics · Quantum Computing · Nonlinear Optics</span>
+  <span class="home-sub">Integrated Photonics · Nonlinear Optics · Quantum Computing</span>
   <span class="home-links"><a href="https://chanseunglee.com/Chanseung%20Lee-CV.pdf" title="CV" aria-label="CV"><i class="ai ai-cv"></i></a><a href="mailto:cslee20a@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="https://www.linkedin.com/in/chanseung-lee-37251732a" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></span>
 
 profile:
