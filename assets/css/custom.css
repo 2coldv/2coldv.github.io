@@ -1169,3 +1169,66 @@ html.fz-frame body {
     transform: none;
   }
 }
+
+/* Home, News: date in the same left column as the Education and Skills labels, the item to its right.
+   With more than four items the list becomes a small scrolling area: four show in full and the top
+   of the next one shows faded, so it is clear there is more (assets/js/news-list.js sets the height). */
+.nw-list {
+  margin-bottom: 0.7rem;
+}
+.nw {
+  padding-left: 10.5rem;
+  text-indent: -10.5rem;
+  margin-bottom: 0.7rem;
+  color: var(--cap-color);
+}
+.nw-list .nw:last-child {
+  margin-bottom: 0;
+}
+.nw-d {
+  display: inline-block;
+  width: 10.5rem;
+  text-indent: 0;
+  font-weight: 500;
+  color: var(--global-text-color);
+}
+.nw-list--more {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c9ced6 transparent;
+}
+.nw-list--more::-webkit-scrollbar {
+  width: 6px;
+}
+.nw-list--more::-webkit-scrollbar-thumb {
+  background: #c9ced6;
+  border-radius: 3px;
+}
+.nw-list--below {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8rem), transparent);
+}
+.nw-list:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
+}
+@media (max-width: 576px) {
+  /* Phones: the date sits on its own line above the item. */
+  .nw {
+    padding-left: 0;
+    text-indent: 0;
+  }
+  .nw-d {
+    display: block;
+    width: auto;
+    margin-bottom: 0.1rem;
+  }
+}
+@media print {
+  .nw-list--more {
+    max-height: none !important;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
