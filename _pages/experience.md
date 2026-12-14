@@ -45,7 +45,7 @@ nav_order: 1
     </div>
     <h3 class="ex-title">HfO₂ and HfSiON Gate-Stack FinFET TID Simulation for Space Applications</h3>
     <p class="ex-org">Kyung Hee University (KHU), EDNC Lab · Advisor: Prof. Seung Hwan Lee</p>
-    <p class="ex-desc">Simulated six single-fin nMOS FinFETs (SiO₂, HfSiON and HfO₂ gate stacks at equal EOT, on bulk and SOI) in Sentaurus 3D TCAD, and modeled total ionizing dose (TID) up to 0.3 Mrad(SiO₂).</p>
+    <p class="ex-desc">Simulated six single-fin nMOS FinFETs (SiO₂, HfSiON and HfO₂ gate stacks at equal EOT, on bulk and SOI) in Sentaurus 3D TCAD, and modeled total ionizing dose (TID) up to 0.3 Mrad(SiO₂). The final design adds a grounded STI shielding plate that suppresses the TID leakage. <a href="{{ '/projects/finfet-tid/' | relative_url }}">Project details →</a></p>
   </div>
 
 </div>

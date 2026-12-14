@@ -49,8 +49,8 @@ B.S. in Applied Physics and B.Eng. in Electronic Engineering (double major)
 ## News
 
 <div class="nw-list">
-  <p class="nw"><span class="nw-d">Dec 14, 2026</span>Defended my B.Eng. thesis in Electronic Engineering, on the radiation response of FinFET gate stacks.</p>
-  <p class="nw"><span class="nw-d">Dec 11, 2026</span>Defended my B.S. thesis in Applied Physics, on quantum frequency conversion in TFLN-on-SiN waveguides.</p>
+  <p class="nw"><span class="nw-d">Dec 14, 2026</span>Defended my B.Eng. thesis in Electronic Engineering, on <a href="{{ '/projects/finfet-tid/' | relative_url }}">a grounded STI shielding plate against radiation-induced leakage in bulk FinFETs</a>.</p>
+  <p class="nw"><span class="nw-d">Dec 11, 2026</span>Defended my B.S. thesis in Applied Physics, on <a href="{{ '/projects/qfc/' | relative_url }}">quantum frequency conversion in TFLN-on-SiN waveguides</a>.</p>
 </div>
 <script defer src="{{ '/assets/js/news-list.js' | relative_url }}"></script>
 
