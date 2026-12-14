@@ -196,8 +196,8 @@ strong {
 .home-links {
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
-  font-size: 1.35rem;
+  gap: 1.05rem;
+  font-size: 1.6rem;
   line-height: 1;
   white-space: nowrap;
 }
