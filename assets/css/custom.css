@@ -208,6 +208,31 @@ strong {
   text-decoration: none;
   opacity: 0.7;
 }
+/* With a mouse, the icon under the pointer hops up a little. Only the icon moves, not its link, so the
+   pointer never slips off it. Touch screens are unchanged. */
+@media (hover: hover) and (pointer: fine) and (min-width: 577px) {
+  .home-links a {
+    transition: opacity 0.2s ease;
+  }
+  .home-links a i {
+    display: inline-block;
+    transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .home-links a:hover i,
+  .home-links a:focus-visible i {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-links a,
+  .home-links a i {
+    transition: none;
+  }
+  .home-links a:hover i,
+  .home-links a:focus-visible i {
+    transform: none;
+  }
+}
 /* The icons come from two fonts: no fixed-width box, and the CV letters a little larger, so the three look evenly sized and spaced. */
 .home-links {
   --fa-width: auto;
