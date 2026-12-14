@@ -15,7 +15,7 @@ nav_order: 1
     </div>
     <h3 class="ex-title">On-Chip Quantum Frequency Conversion in TFLN-on-SiN Waveguides</h3>
     <p class="ex-org">Seoul National University (SNU), Q-SPIN Lab · Project with Samsung Advanced Institute of Technology (SAIT)</p>
-    <p class="ex-desc">Designed two TFLN-on-SiN waveguide platforms for quantum frequency conversion: a modal phase-matched design with laterally split-poled domains and a quasi-phase-matched design. <a href="{{ '/projects/qfc/' | relative_url }}">Project details →</a></p>
+    <p class="ex-desc">Designed two TFLN-on-SiN waveguide platforms for quantum frequency conversion, aiming for foundry-compatible, mass-producible devices: a modal phase-matched design with laterally split-poled domains and a quasi-phase-matched design. <a href="{{ '/projects/qfc/' | relative_url }}">Project details →</a></p>
   </div>
 
   <div class="ex-item">
