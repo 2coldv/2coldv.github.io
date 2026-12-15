@@ -44,7 +44,7 @@ nav: false
   </div>
 
   <div class="pj-row">
-    <a class="pj-imglink" href="{{ '/projects/finfet-tid/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-finfet.jpg' | relative_url }}" alt="Two 3D views of a FinFET with a grounded TiN plate in the isolation oxide on each side of the fin"></a>
+    <a class="pj-imglink" href="{{ '/projects/finfet-tid/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-finfet-cover.jpg' | relative_url }}" alt="Illustration of Earth, a satellite on its orbit, and a bulk FinFET with a grounded plate beside the fin, with radiation arriving from space"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/finfet-tid/' | relative_url }}"><span class="pj-tx">TCAD Design of a Grounded STI Shielding Plate for TID-Induced Leakage Suppression in 14-nm Bulk FinFETs</span></a></h3>
       <p class="pj-m">KHU, EDNC Lab · 2026</p>
