@@ -22,6 +22,19 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   # page has finished loading, so every page's content moved a moment after it appeared (2 px down on a computer, where
   # the stylesheet reserves 57 px for a 59 px bar; up to 17 px up on a phone). This measures the bar the same way as
   # soon as it has been read, before the content below it is drawn, so the later script finds nothing left to change.
+  # Roboto comes from this site (assets/fonts/roboto, with the @font-face rules in custom.css), not from Google Fonts.
+  # The theme's Google stylesheet draws text in a fallback font and then swaps Roboto in, which showed as a change of
+  # typeface on every load; its other two families (Roboto Slab, Material Icons) are not used on this site.
+  # The four weights every page's first screen uses are fetched before the stylesheets, so they are there when the
+  # text is first drawn; the math and arrow characters' files are fetched early only on pages that contain them.
+  doc.output = doc.output.sub(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/, "")
+  faces = %w[latin-400 latin-500 latin-300 latin-700]
+  text = doc.output.gsub(/<script.*?<\/script>|<style.*?<\/style>|<[^>]+>/m, " ")
+  faces << "math-400" if text.match?(/[Α-Ωα-ω⁰-ₜ∀-∑∓∔∖-⋿⟨⟩]/)
+  faces << "symbols-400" if text.match?(/[←→↔-⇿]/)
+  preload = faces.map { |f| %(<link rel="preload" href="#{base}/assets/fonts/roboto/roboto-#{f}-normal.woff2" as="font" type="font/woff2" crossorigin>) }.join("\n")
+  doc.output = doc.output.sub('<link rel="stylesheet"', %(#{preload}\n<link rel="stylesheet"))
+
   early = %(<script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script>)
   doc.output = doc.output.sub("</header>", "</header>#{early}")
 end
