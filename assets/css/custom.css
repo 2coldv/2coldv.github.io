@@ -969,10 +969,16 @@ ul.ex-desc li + li {
   width: 100%;
   height: auto;
 }
-.ds-cc .ds-fig > img {
+.ds-cc .ds-fig > img,
+.ds-cc .ds-fig > .wp > img {
   display: block;
   width: 100%;
   height: auto;
+}
+/* Pictures offered as WebP are wrapped in <picture class="wp"> by _plugins/custom_css.rb.
+   The wrapper makes no box of its own, so each picture is laid out exactly as it was without it. */
+.wp {
+  display: contents;
 }
 .ds-cc + .ds-fig {
   margin-top: 2rem;

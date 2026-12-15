@@ -35,6 +35,24 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   preload = faces.map { |f| %(<link rel="preload" href="#{base}/assets/fonts/roboto/roboto-#{f}-normal.woff2" as="font" type="font/woff2" crossorigin>) }.join("\n")
   doc.output = doc.output.sub('<link rel="stylesheet"', %(#{preload}\n<link rel="stylesheet"))
 
+  # Pictures: the build already makes WebP copies of everything in assets/img (NAME-480/-800/-1400.webp, never larger
+  # than the original), several times smaller than the PNG or JPEG the pages name. Each such picture is offered to the
+  # browser as WebP, with the original as the fallback for a browser that cannot read WebP. The list thumbnails
+  # (230 px wide slots) get the two small copies; everything else gets the largest copy, which is the original's own
+  # size up to 1400 px. A <picture> written by hand in a page is left as it is, and so is an <img> marked data-full.
+  doc.output = doc.output.gsub(/<picture\b.*?<\/picture>|<img\b[^>]*>/m) do |tag|
+    next tag if tag.start_with?("<picture") || tag.include?("data-full")
+    m = tag.match(/\bsrc="([^"]*\/assets\/img\/)([^"\/]+)\.(png|jpe?g)"/)
+    next tag unless m && File.exist?(File.join(doc.site.source, "assets/img", "#{m[2]}.#{m[3]}"))
+    stem = "#{m[1]}#{m[2]}"
+    set = if tag.match?(/\bclass="[^"]*\bpj-img\b/)
+            %(srcset="#{stem}-480.webp 480w, #{stem}-800.webp 800w" sizes="(max-width: 576px) 140px, 320px")
+          else
+            %(srcset="#{stem}-1400.webp")
+          end
+    %(<picture class="wp"><source type="image/webp" #{set}>#{tag}</picture>)
+  end
+
   early = %(<script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script>)
   doc.output = doc.output.sub("</header>", "</header>#{early}")
 end
