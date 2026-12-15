@@ -807,6 +807,10 @@ ul.ex-desc li + li {
     width: 46%;
     margin: 0 auto 1.2rem;
   }
+  /* Phones show the photo as it is, square; wide screens keep the round crop. */
+  .post .profile img {
+    border-radius: 0;
+  }
 
   /* Experience */
   .ex-item {
