@@ -34,6 +34,13 @@ strong {
 .navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
   font-weight: 500;
 }
+/* The top bar is 59 px tall on a computer, 2 px more than the theme reserves above the page.
+   Other widths, where the bar's height varies, are measured as the page is read (_plugins/custom_css.rb). */
+@media (min-width: 992px) {
+  body.fixed-top-nav {
+    padding-top: 59px;
+  }
+}
 .post .post-title {
   font-size: var(--fs-title);
   line-height: 1.2;
