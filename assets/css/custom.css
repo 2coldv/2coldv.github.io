@@ -1841,3 +1841,65 @@ h2.ds-h + .tf-fig {
 .tf-pts li + li {
   margin-top: 0.5rem;
 }
+
+/* Panels c and d: the two devices sliced level through the sub-fin and seen from above. Source and drain are tinted; the gate above is an outline. */
+.tf-row2 {
+  margin-top: 1.6rem;
+}
+.tf-np {
+  fill: #d3e6cf;
+  stroke: #9dbb97;
+  stroke-width: 1;
+}
+.tf-over {
+  fill: #c3c8cf;
+  fill-opacity: 0.16;
+  stroke: #8f96a1;
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+/* The lines under panels c and d change with the stage; at rest only the last one shows. */
+.tf-m0,
+.tf-m1 {
+  opacity: 0;
+}
+.tf-cv {
+  fill: #334155;
+  stroke: #ffffff;
+  stroke-width: 0.9;
+  transform: translate(0, calc(var(--fy) * var(--f0)));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tf-cv {
+    animation: tf-cv 1.5s linear infinite;
+    animation-delay: var(--dl);
+  }
+  .tf-m0 {
+    animation: tf-m0 12s linear infinite;
+  }
+  .tf-m1 {
+    animation: tf-m1 12s linear infinite;
+  }
+}
+@keyframes tf-cv {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0, var(--fy)); }
+}
+@keyframes tf-m0 {
+  0% { opacity: 1; }
+  24% { opacity: 1; }
+  25% { opacity: 0; }
+  97% { opacity: 0; }
+  99% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes tf-m1 {
+  0% { opacity: 0; }
+  25% { opacity: 0; }
+  26% { opacity: 1; }
+  50.5% { opacity: 1; }
+  51.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
