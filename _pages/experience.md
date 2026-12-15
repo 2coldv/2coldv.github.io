@@ -24,7 +24,7 @@ nav_order: 1
       <div class="ex-meta"><span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – May 2026</span></div>
     </div>
     <h3 class="ex-title">Microring Resonator Photon-Pair Sources Based on SFWM</h3>
-    <p class="ex-org">KAIST → Seoul National University (SNU), Q-SPIN Lab · the lab relocated to SNU in Mar 2026</p>
+    <p class="ex-org">KAIST → SNU, Q-SPIN Lab · the lab relocated to SNU in Mar 2026</p>
     <p class="ex-desc">Studied silicon nitride microrings for high-purity photon-pair generation by spontaneous four-wave mixing, including ring–bus coupling regimes and MZI-based structures. <a href="{{ '/projects/microring-survey/' | relative_url }}">Project details →</a></p>
   </div>
 
