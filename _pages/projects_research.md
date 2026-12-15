@@ -8,7 +8,7 @@ nav: false
 <div class="pj-rows">
 
   <div class="pj-row">
-    <a class="pj-imglink" href="{{ '/projects/qfc/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-qfc-mode.png' | relative_url }}" alt="Simulated 1950 nm pump mode of the TFLN-on-SiN waveguide"></a>
+    <a class="pj-imglink" href="{{ '/projects/qfc/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-qfc-cover.jpg' | relative_url }}" alt="Illustration of the TFLN-on-SiN chip: a 780 nm photon and the pump enter the waveguide, and a 1300 nm photon leaves"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/qfc/' | relative_url }}"><span class="pj-tx">On-Chip Quantum Frequency Conversion in TFLN-on-SiN Waveguides</span></a></h3>
       <p class="pj-m">SNU, Q-SPIN Lab · with SAIT · 2026</p>
