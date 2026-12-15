@@ -38,7 +38,7 @@ nav: false
     <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-survey.png' | relative_url }}" alt="A microring coupled to its two bus waveguides through interferometers"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">Survey of Microring Quantum Light Sources: Photon Pairs and Squeezed Light</span></a></h3>
-      <p class="pj-m">KAIST, Q-SPIN Lab · 2026</p>
+      <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2026</p>
       <p class="pj-d">Surveyed microring sources of photon pairs and squeezed light, including dual-AMZI-coupled rings for high-purity pairs.</p>
     </div>
   </div>
