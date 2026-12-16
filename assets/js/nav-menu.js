@@ -7,8 +7,9 @@
       link is pointed at. Styles: ".nav-ink" in assets/css/custom.css.
 
    2. Projects opens when the mouse is over it, and closes shortly after the mouse leaves
-      the link and its list. Clicking, tapping and the keyboard work as before (the theme's
-      nav-toggle.js): this only adds the mouse.
+      the link and its list. A mouse click on "Projects" itself goes to the first page in
+      its list (Research projects). A tap or the keyboard still opens the list (the theme's
+      nav-toggle.js), so Academic projects stays reachable without a mouse.
 
    Neither does anything while the menu is folded into the phone button. */
 (function () {
@@ -123,13 +124,18 @@
         openedByMouse = false;
       }, CLOSE_DELAY);
     });
-    // The mouse is already holding the list open, so a click on the label would only close it
-    // under the pointer. Keep it open instead. (Runs before the theme's own click handler.)
+    // A mouse click on the label goes to the first page in the list. The label becomes a real
+    // link to it, so the browser follows it (and Cmd/Ctrl-click opens a new tab); stopping the
+    // event here keeps the theme's handler from cancelling it to open the list. Taps and the
+    // keyboard are left to the theme, which opens the list. (Capture phase: runs first.)
+    var first = menu.querySelector('a.dropdown-item[href]');
+    var lastPointer = '';
+    if (first) label.setAttribute('href', first.getAttribute('href'));
+    item.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; }, true);
     item.addEventListener('click', function (e) {
-      if (openedByMouse && menu.classList.contains('show') && label.contains(e.target)) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
+      if (!first || folded() || !label.contains(e.target)) return;
+      if (e.detail === 0 || lastPointer !== 'mouse') return; // keyboard or touch: open the list as before
+      e.stopPropagation();
     }, true);
     // If something else closed it (a click elsewhere on the page), forget that the mouse opened it.
     document.addEventListener('click', function () {
