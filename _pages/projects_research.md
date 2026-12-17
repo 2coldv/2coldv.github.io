@@ -17,7 +17,7 @@ nav: false
   </div>
 
   <div class="pj-row">
-    <a class="pj-imglink" href="{{ '/projects/ingap/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ingap-cover.jpg' | relative_url }}" alt="Illustration of an InGaP strip waveguide on a chip: a wave polarized in the plane of the chip enters, and a wave at twice its frequency, polarized normal to the chip, leaves"></a>
+    <a class="pj-imglink" href="{{ '/projects/ingap/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ingap-cover.jpg' | relative_url }}" alt="Illustration of an InGaP strip waveguide on a thin membrane over a trench: a wave polarized in the plane of the chip enters, and a wave at twice its frequency, polarized normal to the chip, leaves"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/ingap/' | relative_url }}"><span class="pj-tx">InGaP for Integrated Nonlinear Devices: A Simulation Study</span></a></h3>
       <p class="pj-m">Independent study · 2026</p>
