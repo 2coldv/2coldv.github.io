@@ -21,7 +21,7 @@ nav: false
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/ingap/' | relative_url }}"><span class="pj-tx">InGaP for Integrated Nonlinear Devices: A Simulation Study</span></a></h3>
       <p class="pj-m">Independent study · 2026</p>
-      <p class="pj-d">Simulated χ⁽²⁾ conversion in thin-film InGaP waveguides: reproduced a published SHG waveguide and designed a 780 → 1300 nm converter.</p>
+      <p class="pj-d">Simulated χ⁽²⁾ conversion in thin-film InGaP waveguides: reproduced two published SHG waveguides, one suspended and one on insulator, and designed a 780 → 1300 nm converter in both.</p>
     </div>
   </div>
 
