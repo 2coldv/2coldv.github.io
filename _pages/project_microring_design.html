@@ -57,7 +57,7 @@ nav: false
 <ol class="ds-steps">
   <li><b>Target.</b> Critical coupling: the fraction of the power coupled to the bus in one round trip equals the fraction lost in the ring.</li>
   <li><b>Loss.</b> The foundry-provided propagation loss over the 1.26 mm round trip is a loss of 0.22%.</li>
-  <li><b>Coupling.</b> A simulated sweep of the gap from 100 to 500 nm gives the coupled power at 1550 nm; it falls exponentially with the gap, to 2.3% at 500 nm.</li>
+  <li><b>Coupling.</b> A Lumerical sweep of the gap from 100 to 500 nm gives the coupled power at 1550 nm; it falls exponentially with the gap, to 2.3% at 500 nm.</li>
   <li><b>Gap.</b> The exponential fit reaches 0.22% at a gap of about 820 nm.</li>
 </ol>
 <figure class="ds-fig">
@@ -707,6 +707,653 @@ z
 {% endraw %}</div></div>
   </div>
   <figcaption class="pf-cap"><b>Coupling between the bus and the ring against their gap</b>, at 1550 nm. <b>a</b>, Simulated sweep: the power that stays in the bus and the power coupled to the ring. <b>b</b>, The coupled power on a logarithmic scale. Points: simulated gaps. Line: exponential fit, dashed where it is extended beyond them.</figcaption>
+</figure>
+
+<h2 class="ds-h">Verification with Tidy3D</h2>
+<p>The 820 nm gap comes from extending the fit beyond the simulated gaps. The same coupler was therefore simulated again in a second 3D FDTD solver, Tidy3D, with the gap taken out to 900 nm.</p>
+<ol class="ds-steps">
+  <li><b>Structure.</b> The part of the ring next to the bus: two SiN waveguides, 1.7 µm wide and 350 nm thick, in SiO₂.</li>
+  <li><b>Run.</b> The fundamental TE mode enters the bus. After the coupler, the power left in the bus and the power in the ring are read at 1550 nm.</li>
+  <li><b>Gap sweep.</b> The run is repeated for 19 gaps from 100 to 900 nm, and around the critical gap on finer meshes.</li>
+  <li><b>Result.</b> Tidy3D reproduces all eleven gaps of the Lumerical sweep to within 3%. The coupled power equals the 0.22% round-trip loss at a gap of about 825 nm, 5 nm from the extrapolated value.</li>
+</ol>
+<figure class="ds-fig">
+  <div class="ds-row ds-2 ds-plots">
+    <div><p class="ds-t"><b>a</b> Gap 100 nm: 44% goes to the ring</p><img src="{{ '/assets/img/sq-coupler-100.png' | relative_url }}" alt="Simulated light intensity seen from above at a gap of 100 nm: the light enters along the straight bus and nearly half of it moves into the curved ring where the two are closest"></div>
+    <div><p class="ds-t"><b>b</b> Gap 820 nm: 0.23% goes to the ring</p><img src="{{ '/assets/img/sq-coupler-820.png' | relative_url }}" alt="Simulated light intensity seen from above at a gap of 820 nm: almost all the light stays in the bus and the ring carries several hundred times less"></div>
+    <div><p class="ds-t"><b>c</b> Coupled power</p><div class="ds-plot">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Power coupled from the bus to the ring at 1550 nm against their gap, on a logarithmic scale. The eleven points of the Lumerical sweep, from 100 to 500 nm, and the nineteen Tidy3D points, from 100 to 900 nm, lie on the same falling line. It crosses the round-trip loss of 0.22 percent near 820 nm." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 44.712 183.366 
+L 318.6144 183.366 
+L 318.6144 9.882 
+L 44.712 9.882 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <path d="M 73.543832 29.128562 
+L 77.599835 31.486172 
+L 81.655838 33.843783 
+L 85.711842 36.201393 
+L 89.767845 38.559004 
+L 93.823849 40.916614 
+L 97.879852 43.274225 
+L 101.935856 45.631836 
+L 105.991859 47.989446 
+L 110.047862 50.347057 
+L 114.103866 52.704667 
+L 118.159869 55.062278 
+L 122.215873 57.419888 
+L 126.271876 59.777499 
+L 130.32788 62.135109 
+L 134.383883 64.49272 
+L 138.439886 66.850331 
+L 142.49589 69.207941 
+L 146.551893 71.565552 
+L 150.607897 73.923162 
+L 154.6639 76.280773 
+L 158.719904 78.638383 
+L 162.775907 80.995994 
+L 166.83191 83.353605 
+L 170.887914 85.711215 
+L 174.943917 88.068826 
+L 178.999921 90.426436 
+L 183.055924 92.784047 
+L 187.111927 95.141657 
+L 191.167931 97.499268 
+L 195.223934 99.856879 
+L 199.279938 102.214489 
+L 203.335941 104.5721 
+L 207.391945 106.92971 
+L 211.447948 109.287321 
+L 215.503951 111.644931 
+L 219.559955 114.002542 
+L 223.615958 116.360153 
+L 227.671962 118.717763 
+L 231.727965 121.075374 
+L 235.783969 123.432984 
+L 239.839972 125.790595 
+L 243.895975 128.148205 
+L 247.951979 130.505816 
+L 252.007982 132.863427 
+L 256.063986 135.221037 
+L 260.119989 137.578648 
+L 264.175993 139.936258 
+L 268.231996 142.293869 
+L 272.287999 144.651479 
+L 276.344003 147.00909 
+L 280.400006 149.366701 
+L 284.45601 151.724311 
+L 288.512013 154.081922 
+L 292.568017 156.439532 
+L 296.62402 158.797143 
+L 300.680023 161.154753 
+L 304.736027 163.512364 
+L 308.79203 165.869975 
+L 312.848034 168.227585 
+" clip-path="url(#sc-p3a207c2b22)" style="fill: none; stroke-dasharray: 4,2.4; stroke-dashoffset: 0; stroke: #9aa0a8"/>
+   </g>
+   <g>
+    <path d="M 44.712 149.821009 
+L 318.6144 149.821009 
+" clip-path="url(#sc-p3a207c2b22)" style="fill: none; stroke-dasharray: 1.28,1.28; stroke-dashoffset: 0; stroke: #1f5fd1; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="sc-mac582fcf23" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="44.712" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="44.712" y="195.866" transform="rotate(-0 44.712 195.866)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="73.543832" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="73.543832" y="195.866" transform="rotate(-0 73.543832 195.866)">100</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="102.375663" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="102.375663" y="195.866" transform="rotate(-0 102.375663 195.866)">200</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="131.207495" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="131.207495" y="195.866" transform="rotate(-0 131.207495 195.866)">300</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="160.039326" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="160.039326" y="195.866" transform="rotate(-0 160.039326 195.866)">400</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="188.871158" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="188.871158" y="195.866" transform="rotate(-0 188.871158 195.866)">500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="217.702989" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="217.702989" y="195.866" transform="rotate(-0 217.702989 195.866)">600</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="246.534821" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="246.534821" y="195.866" transform="rotate(-0 246.534821 195.866)">700</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="275.366653" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="275.366653" y="195.866" transform="rotate(-0 275.366653 195.866)">800</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mac582fcf23" x="304.198484" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="304.198484" y="195.866" transform="rotate(-0 304.198484 195.866)">900</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="181.6632" y="209.887875" transform="rotate(-0 181.6632 209.887875)">Gap between bus and ring (nm)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="sc-mf404a12f5c" d="M 0 0 
+L -3 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#sc-mf404a12f5c" x="44.712" y="167.545517" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="170.545517" transform="rotate(-0 38.212 170.545517)">0.1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mf404a12f5c" x="44.712" y="114.991012" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="117.991012" transform="rotate(-0 38.212 117.991012)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mf404a12f5c" x="44.712" y="62.436506" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="65.436506" transform="rotate(-0 38.212 65.436506)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sc-mf404a12f5c" x="44.712" y="9.882" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="12.882" transform="rotate(-0 38.212 12.882)">100</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="20.22325" y="96.624" transform="rotate(-90 20.22325 96.624)">Power coupled to the ring (%)</text>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="sc-m7c12c38367" d="M 0 3.1 
+C 0.82213 3.1 1.610698 2.773364 2.192031 2.192031 
+C 2.773364 1.610698 3.1 0.82213 3.1 0 
+C 3.1 -0.82213 2.773364 -1.610698 2.192031 -2.192031 
+C 1.610698 -2.773364 0.82213 -3.1 0 -3.1 
+C -0.82213 -3.1 -1.610698 -2.773364 -2.192031 -2.192031 
+C -2.773364 -1.610698 -3.1 -0.82213 -3.1 0 
+C -3.1 0.82213 -2.773364 1.610698 -2.192031 2.192031 
+C -1.610698 2.773364 -0.82213 3.1 0 3.1 
+z
+" style="stroke: #59616d; stroke-width: 0.9"/>
+    </defs>
+    <g clip-path="url(#sc-p3a207c2b22)">
+     <use xlink:href="#sc-m7c12c38367" x="73.543832" y="28.793562" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="85.076564" y="35.749935" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="96.609297" y="42.707148" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="108.14203" y="49.254018" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="119.674762" y="56.210733" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="131.207494" y="62.758301" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="142.740227" y="69.305883" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="154.27296" y="76.260759" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="165.805693" y="82.808735" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="177.338425" y="89.359974" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+     <use xlink:href="#sc-m7c12c38367" x="188.871158" y="95.901335" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g>
+    <g clip-path="url(#sc-p3a207c2b22)">
+     <use xlink:href="#sc-m7c12c38367" x="158.597735" y="43.426078" style="fill: #ffffff; stroke: #59616d; stroke-width: 0.9"/>
+    </g>
+   </g>
+   <g>
+    <defs>
+     <path id="sc-m5e8795fcc3" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: #c8102e"/>
+    </defs>
+    <g clip-path="url(#sc-p3a207c2b22)">
+     <use xlink:href="#sc-m5e8795fcc3" x="158.597735" y="59.048948" style="fill: #c8102e; stroke: #c8102e"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 44.712 183.366 
+L 44.712 9.882 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 44.712 183.366 
+L 318.6144 183.366 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <g clip-path="url(#sc-p3a207c2b22)">
+     <use xlink:href="#sc-m5e8795fcc3" x="73.543832" y="28.385358" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="85.076564" y="35.28955" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="96.609297" y="42.158013" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="102.375663" y="45.529618" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="108.142029" y="48.882989" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="119.674762" y="55.674964" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="131.207495" y="62.318128" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="142.740227" y="69.045244" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="154.27296" y="75.633707" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="160.039326" y="79.022893" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="165.805693" y="82.307209" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="177.338425" y="88.853323" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="188.871158" y="95.480984" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="209.05344" y="106.96187" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="232.118905" y="120.010864" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="258.067554" y="134.611249" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="281.133019" y="148.985063" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="285.457794" y="150.871592" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sc-m5e8795fcc3" x="304.198484" y="160.493906" style="fill: #c8102e; stroke: #c8102e"/>
+    </g>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #59616d" x="165.805693" y="45.50243" transform="rotate(-0 165.805693 45.50243)">Lumerical sweep, and its fit extended</text>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #c8102e" x="165.805693" y="61.322913" transform="rotate(-0 165.805693 61.322913)">Tidy3D</text>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #1f5fd1" x="49.90173" y="146.433451" transform="rotate(-0 49.90173 146.433451)">round-trip loss, 0.22%</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="sc-p3a207c2b22">
+   <rect x="44.712" y="9.882" width="273.9024" height="173.484"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+    <div><p class="ds-t"><b>d</b> Transmission on resonance</p><div class="ds-plot">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Power left in the bus on resonance against the gap, computed from the coupling and a round-trip loss of 0.22 percent. It falls from 84 percent at 400 nm to zero near 820 nm and rises again at 900 nm; the Tidy3D points follow the curve from the Lumerical fit." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 44.712 183.366 
+L 318.6144 183.366 
+L 318.6144 9.882 
+L 44.712 9.882 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <path d="M 58.879366 37.198137 
+L 65.725341 40.044113 
+L 72.571316 43.143165 
+L 79.417291 46.509965 
+L 86.263267 50.158245 
+L 93.109242 54.100279 
+L 99.955217 58.346293 
+L 106.801193 62.903769 
+L 113.647168 67.776667 
+L 120.493143 72.964557 
+L 127.339118 78.461688 
+L 134.185094 84.256014 
+L 141.031069 90.328208 
+L 149.588538 98.266382 
+L 158.146007 106.521106 
+L 170.126464 118.418302 
+L 187.241402 135.436587 
+L 195.798871 143.593879 
+L 202.644846 149.779755 
+L 207.779328 154.153974 
+L 212.913809 158.252787 
+L 218.048291 162.033674 
+L 223.182772 165.455736 
+L 226.60576 167.518671 
+L 230.028748 169.394412 
+L 233.451735 171.073157 
+L 236.874723 172.545986 
+L 240.297711 173.804965 
+L 243.720698 174.843227 
+L 247.143686 175.65506 
+L 250.566673 176.235968 
+L 253.989661 176.582725 
+L 257.412649 176.693415 
+L 260.835636 176.567452 
+L 264.258624 176.205591 
+L 267.681612 175.609913 
+L 271.104599 174.783807 
+L 274.527587 173.731924 
+L 277.950575 172.460125 
+L 281.373562 170.975411 
+L 284.79655 169.285845 
+L 288.219538 167.400457 
+L 291.642525 165.329148 
+L 296.777007 161.897094 
+L 301.911488 158.109482 
+L 307.04597 154.007352 
+L 312.180451 149.633284 
+L 313.891945 148.122306 
+L 313.891945 148.122306 
+" clip-path="url(#sd-p3a207c2b22)" style="fill: none; stroke-dasharray: 4,2.4; stroke-dashoffset: 0; stroke: #9aa0a8"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="sd-mac582fcf23" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#sd-mac582fcf23" x="58.879366" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="58.879366" y="195.866" transform="rotate(-0 58.879366 195.866)">400</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mac582fcf23" x="106.103917" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="106.103917" y="195.866" transform="rotate(-0 106.103917 195.866)">500</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mac582fcf23" x="153.328469" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="153.328469" y="195.866" transform="rotate(-0 153.328469 195.866)">600</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mac582fcf23" x="200.553021" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="200.553021" y="195.866" transform="rotate(-0 200.553021 195.866)">700</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mac582fcf23" x="247.777572" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="247.777572" y="195.866" transform="rotate(-0 247.777572 195.866)">800</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mac582fcf23" x="295.002124" y="183.366" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="295.002124" y="195.866" transform="rotate(-0 295.002124 195.866)">900</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="181.6632" y="209.887875" transform="rotate(-0 181.6632 209.887875)">Gap between bus and ring (nm)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="sd-mf404a12f5c" d="M 0 0 
+L -3 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#sd-mf404a12f5c" x="44.712" y="176.693538" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="179.693538" transform="rotate(-0 38.212 179.693538)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mf404a12f5c" x="44.712" y="143.331231" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="146.331231" transform="rotate(-0 38.212 146.331231)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mf404a12f5c" x="44.712" y="109.968923" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="112.968923" transform="rotate(-0 38.212 112.968923)">40</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mf404a12f5c" x="44.712" y="76.606615" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="79.606615" transform="rotate(-0 38.212 79.606615)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mf404a12f5c" x="44.712" y="43.244308" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="46.244308" transform="rotate(-0 38.212 46.244308)">80</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#sd-mf404a12f5c" x="44.712" y="9.882" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.212" y="12.882" transform="rotate(-0 38.212 12.882)">100</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="20.22325" y="96.624" transform="rotate(-90 20.22325 96.624)">Power left in the bus (%)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 44.712 183.366 
+L 44.712 9.882 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 44.712 183.366 
+L 318.6144 183.366 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <defs>
+     <path id="sd-m0a18c03303" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #c8102e"/>
+    </defs>
+    <g clip-path="url(#sd-p3a207c2b22)">
+     <use xlink:href="#sd-m0a18c03303" x="58.879366" y="36.772214" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="68.324276" y="40.626434" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="87.214097" y="49.738622" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="106.103917" y="61.120723" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="139.161103" y="86.306075" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="176.940745" y="121.599526" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="219.442841" y="159.413843" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="257.222483" y="176.637485" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="264.306166" y="176.605025" style="fill: #c8102e; stroke: #c8102e"/>
+     <use xlink:href="#sd-m0a18c03303" x="295.002124" y="167.882206" style="fill: #c8102e; stroke: #c8102e"/>
+    </g>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #59616d" x="195.830566" y="99.960231" transform="rotate(-0 195.830566 99.960231)">from the Lumerical fit</text>
+   </g>
+   <g>
+    <path d="M 191.027866 96.971796 
+Q 174.108406 99.96003 157.188947 102.948265 
+" style="fill: none; stroke: #59616d; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #c8102e" x="132.549666" y="74.606615" transform="rotate(-0 132.549666 74.606615)">Tidy3D</text>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: middle; fill: #1b1e24" x="261.000447" y="155.008038" transform="rotate(-0 261.000447 155.008038)">critical coupling</text>
+   </g>
+   <g>
+    <path d="M 260.820242 158.670643 
+Q 260.29209 164.516175 259.763937 170.361707 
+" style="fill: none; stroke: #1b1e24; stroke-width: 0.6; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="sd-p3a207c2b22">
+   <rect x="44.712" y="9.882" width="273.9024" height="173.484"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+  </div>
+  <figcaption class="pf-cap"><b>The same coupler simulated in Tidy3D</b>, at 1550 nm. <b>a</b>, <b>b</b>, Light intensity seen from above, relative to the input. The vertical direction is stretched about three times. <b>c</b>, Power coupled to the ring in both solvers. <b>d</b>, Power left in the bus on resonance, computed from the coupled power and the round-trip loss of 0.22%. It reaches zero at critical coupling.</figcaption>
 </figure>
 
 <p class="pj-back"><a href="{{ '/projects/research/' | relative_url }}">← Research projects</a></p>
