@@ -1907,3 +1907,245 @@ h2.ds-h + .tf-fig {
   51.5% { opacity: 0; }
   100% { opacity: 0; }
 }
+
+/* ---- Titles, home covers, list pictures and the small things around them (December 22, 2026) ---- */
+
+/* Titles. The name is the largest thing on the site, section titles come next; a long title breaks into even lines. */
+.post .post-title {
+  text-wrap: balance;
+}
+.home-sub span {
+  color: inherit;
+  white-space: nowrap;
+}
+@media (min-width: 577px) {
+  .post:has(.profile) .post-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+  .post-header:has(.post-description:empty) .post-title {
+    font-size: 2.6rem;
+    letter-spacing: -0.008em;
+  }
+}
+@media (min-width: 768px) {
+  .post .profile.float-right {
+    margin-top: -5.1rem;
+  }
+}
+/* The empty line under a title takes no room, so the title stands closer to what it names. */
+.post-header .post-description:empty {
+  display: none;
+}
+.post-header:has(.post-description:empty) {
+  margin-bottom: 1.9rem;
+}
+
+/* Top bar: the last item ends on the right edge of the page; on phones the bar is one height on every page. */
+@media (min-width: 992px) {
+  .navbar .navbar-menu-list {
+    margin-right: -0.5rem;
+  }
+}
+@media (max-width: 576px) {
+  .navbar .navbar-toggler-main {
+    min-height: 35px;
+  }
+}
+/* Nothing shows through the bar or the open phone menu. */
+.navbar {
+  opacity: 1;
+}
+
+/* Short pages: the footer stays at the bottom of the window. */
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+body.sticky-bottom-footer > .container {
+  flex: 1 0 auto;
+  width: 100%;
+}
+footer.sticky-bottom {
+  padding-block: 28px;
+}
+footer.sticky-bottom .container {
+  color: var(--global-text-color-light);
+}
+
+/* Home: the university and the degree read as one entry. */
+h2#education + p {
+  margin-bottom: 0.15rem;
+}
+
+/* Home covers: the title answers with its picture, as in the lists. */
+.pc-i .pj-t a {
+  transition: color 0.16s ease;
+}
+.pj-img {
+  transition: border-color 0.16s ease;
+}
+@media (hover: hover) {
+  .pc-i:hover .pj-t a {
+    color: var(--global-theme-color);
+  }
+  .pj-row:hover .pj-img,
+  .pc-i:hover .pj-img {
+    border-color: #b9c6dc;
+  }
+}
+/* Notes: a little room between the opening line and the first row. Drawings from the notes stand on white. */
+.nl {
+  margin-top: 1.4rem;
+}
+.pj-img.pj-draw {
+  height: auto;
+  background: #ffffff;
+}
+
+/* Home: three projects with their covers, between the introduction and Education. */
+@media (min-width: 577px) {
+  .post:has(.profile) article h2#research-projects {
+    clear: both;
+  }
+}
+/* Link arrow: drawn to the weight of the letters and centered on them; it leans forward under the pointer. */
+.arr {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.56em;
+  margin-left: 0.42em;
+  vertical-align: 0.01em;
+  background: var(--global-theme-color);
+  -webkit-mask: var(--arr) center / 100% 100% no-repeat;
+  mask: var(--arr) center / 100% 100% no-repeat;
+  --arr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h18M13 1l6 6-6 6'/%3E%3C/svg%3E");
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+a:hover > .arr {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arr {
+    transition: none;
+  }
+  a:hover > .arr {
+    transform: none;
+  }
+}
+.pc-h a {
+  color: inherit;
+}
+.pc-h a:hover {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+.pc {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 0.4rem;
+}
+.pc .pj-img {
+  display: block;
+  width: 100%;
+}
+.pc .pj-t {
+  margin: 0.8rem 0 0.25rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.pc .pj-m {
+  margin: 0;
+}
+
+/* Covers: the light plays on a canvas laid exactly over the picture. */
+.pj-imglink {
+  position: relative;
+}
+.pc .pj-imglink {
+  display: block;
+}
+.pj-imglink > canvas {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  border-radius: 7px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.pj-imglink > canvas.on {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+
+/* Publications: a drawing under the line of text until the first paper is listed. */
+.pub-fig {
+  max-width: 520px;
+  margin: -2rem auto 0;
+  --hairline-plate: #ffffff;
+  --hairline-hi: var(--global-theme-color);
+  --hairline-edge: #7d8591;
+  --hairline-mid: #a7aeb8;
+  --hairline-lo: #d5dae0;
+  --hairline-stroke: 1.15;
+}
+.pub-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Narrow windows: a slightly smaller title keeps to its line. */
+@media (min-width: 721px) and (max-width: 860px) {
+  .pc .pj-t {
+    font-size: 0.875rem;
+  }
+}
+
+/* Phones and very narrow windows: the small picture beside its title. */
+@media (max-width: 720px) {
+  .pc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .pc-i {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 0.9rem;
+    align-items: center;
+  }
+  .pc .pj-img {
+    width: 96px;
+    aspect-ratio: 4 / 3;
+  }
+  .pc .pj-t {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 576px) {
+  .pj-row .pj-img.pj-draw {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Icons drawn in the page itself, so they are there with the text and need no icon fonts. */
+.home-links .ic {
+  display: inline-block;
+  line-height: 0;
+}
+.home-links .ic svg {
+  display: block;
+  width: auto;
+  height: 1em;
+}
+.home-links .ic-cv {
+  font-size: 1.22em;
+}

@@ -36,7 +36,7 @@
     overlay.setAttribute("aria-label", "Enlarged figure");
     overlay.innerHTML =
       '<div class="fz-bar"><span>Swipe to move around, pinch to zoom</span>' +
-      '<button type="button" class="fz-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>' +
+      '<button type="button" class="fz-close" aria-label="Close"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>' +
       '<div class="fz-scroll"><iframe title="Enlarged figure" scrolling="no"></iframe></div>';
     var frame = overlay.querySelector("iframe");
     function fit() {
@@ -70,7 +70,7 @@
     button.type = "button";
     button.className = "fz-btn";
     button.setAttribute("aria-label", "Enlarge figure");
-    button.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i><span>Enlarge</span>';
+    button.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg><span>Enlarge</span>';
     figure.insertBefore(button, figure.firstChild);
     figure.addEventListener("click", function (e) {
       if (!phone.matches || e.target.closest("a")) return;

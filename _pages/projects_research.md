@@ -62,3 +62,4 @@ nav: false
   </div>
 
 </div>
+<script defer src="{{ '/assets/js/covers.js' | relative_url }}"></script>

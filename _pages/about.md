@@ -3,7 +3,7 @@ layout: about
 title: Home
 permalink: /
 subtitle: >
-  <span class="home-sub">Integrated Photonics · Nonlinear Optics · Quantum Computing</span>
+  <span class="home-sub"><span>Integrated Photonics</span> · <span>Nonlinear Optics</span> · <span>Quantum Computing</span></span>
   <span class="home-links"><a href="https://chanseunglee.com/Chanseung%20Lee-CV.pdf" title="CV" aria-label="CV"><i class="ai ai-cv"></i></a><a href="mailto:cslee20a@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="https://www.linkedin.com/in/chanseung-lee-37251732a" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></span>
 
 profile:
@@ -28,6 +28,23 @@ Hello, I'm a senior at [Kyung Hee University](https://www.khu.ac.kr/eng/user/mai
 
 I aim to build scalable, manufacturable photonic chips for quantum computing and optical I/O in AI hardware.
 {: .intro}
+
+<h2 id="research-projects" class="pc-h"><a href="{{ '/projects/research/' | relative_url }}">Research projects<span class="arr" aria-hidden="true"></span></a></h2>
+<div class="pc">
+  <div class="pc-i">
+    <a class="pj-imglink" href="{{ '/projects/qfc/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-qfc-cover.jpg' | relative_url }}" alt="Illustration of the TFLN-on-SiN chip: a 780 nm photon and the pump enter the waveguide, and a 1300 nm photon leaves"></a>
+    <h3 class="pj-t"><a href="{{ '/projects/qfc/' | relative_url }}"><span class="pj-tx">Quantum Frequency Conversion</span></a></h3>
+  </div>
+  <div class="pc-i">
+    <a class="pj-imglink" href="{{ '/projects/ingap/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ingap-cover.jpg' | relative_url }}" alt="Illustration of an InGaP strip waveguide on a thin membrane over a trench: a wave polarized in the plane of the chip enters, and a wave at twice its frequency, polarized normal to the chip, leaves"></a>
+    <h3 class="pj-t"><a href="{{ '/projects/ingap/' | relative_url }}"><span class="pj-tx">InGaP Nonlinear Devices</span></a></h3>
+  </div>
+  <div class="pc-i">
+    <a class="pj-imglink" href="{{ '/projects/finfet-tid/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-finfet-cover.jpg' | relative_url }}" alt="Illustration of Earth, a satellite on its orbit, and a bulk FinFET with a grounded plate beside the fin, with radiation arriving from space"></a>
+    <h3 class="pj-t"><a href="{{ '/projects/finfet-tid/' | relative_url }}"><span class="pj-tx">FinFET TID Leakage Suppression</span></a></h3>
+  </div>
+</div>
+<script defer src="{{ '/assets/js/covers.js' | relative_url }}"></script>
 
 ## Education
 
