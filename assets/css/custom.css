@@ -1888,9 +1888,15 @@ h2.ds-h + .tf-fig {
 
 /* ---- Titles, home covers, list pictures and the small things around them (December 22, 2026) ---- */
 
-/* Titles. The name is the largest thing on the site, section titles come next; a long title breaks into even lines. */
+/* Titles. The name is the largest thing on the site, section titles come next; a long title breaks into even lines, or,
+   on a computer, where its page says so (title_break in the front matter). */
 .post .post-title {
   text-wrap: balance;
+}
+@media (min-width: 992px) {
+  .post-title .tl {
+    display: block;
+  }
 }
 .home-sub span {
   color: inherit;
