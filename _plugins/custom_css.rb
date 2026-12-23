@@ -7,8 +7,6 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   base = doc.site.config['baseurl']
   stamp = doc.site.time.to_i
   href = "#{base}/assets/css/custom.css?v=#{stamp}"
-  # figzoom.js: on phones, tapping a figure opens it enlarged.
-  src = "#{base}/assets/js/figzoom.js?v=#{stamp}"
   # notes.css: only on the note pages (front matter "note: true").
   notes = doc.data['note'] ? %(<link rel="stylesheet" href="#{base}/assets/css/notes.css?v=#{stamp}">\n) : ""
   # visits.js: the visitor counter, shown in the footer.
@@ -16,7 +14,7 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   # nav-menu.js: the thin blue line under the top menu, which glides to the link being pointed at,
   # and Projects opening under the mouse.
   ink = "#{base}/assets/js/nav-menu.js?v=#{stamp}"
-  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n<script defer src="#{ink}"></script>\n</head>))
+  doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{visits}"></script>\n<script defer src="#{ink}"></script>\n</head>))
 
   # The next page is fetched while the visitor is still pointing at its link (on a phone, as the finger touches it), so it
   # opens almost at once. Browsers with speculation rules do this by themselves; the script does it in the others, whose
