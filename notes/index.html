@@ -880,33 +880,13 @@ height: auto;
 margin: 0 0 0.4rem;
 font-size: 0.95rem;
 }
-.ds-cc {
-display: grid;
-grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-gap: 2.4rem;
-align-items: center;
-margin-top: 1rem;
-}
-.post .ds-cc .ds-fig {
-width: auto;
-margin: 0;
-}
 .ds-plot svg {
-display: block;
-width: 100%;
-height: auto;
-}
-.ds-cc .ds-fig > img,
-.ds-cc .ds-fig > .wp > img {
 display: block;
 width: 100%;
 height: auto;
 }
 .wp {
 display: contents;
-}
-.ds-cc + .ds-fig {
-margin-top: 2rem;
 }
 .ds-steps + .ds-fig {
 margin-top: 1.8rem;
@@ -925,62 +905,6 @@ font-size: 0.9rem;
 .post .ds-plots .ds-t b {
 margin-right: 0.45rem;
 }
-}
-.ds-tablecard {
-margin: 1.6rem 0 0;
-overflow-x: auto;
-}
-.post .ds-tablecard table {
-width: 100%;
-max-width: 620px;
-border-collapse: collapse;
-font-variant-numeric: tabular-nums;
-}
-.post .ds-tablecard table th,
-.post .ds-tablecard table td {
-padding: 0.5rem 1rem 0.5rem 0;
-border: 0;
-border-bottom: 1px solid var(--global-divider-color);
-text-align: left;
-vertical-align: bottom;
-white-space: nowrap;
-}
-.post .ds-tablecard table th {
-font-weight: 500;
-font-size: 0.9rem;
-color: var(--global-text-color-light);
-white-space: normal;
-}
-.post .ds-tablecard table th:last-child,
-.post .ds-tablecard table td:last-child {
-padding-right: 0;
-}
-.ds-tcap {
-margin-bottom: 0.4rem;
-}
-@media (max-width: 576px) {
-.post .ds-tablecard table th,
-.post .ds-tablecard table td {
-padding-right: 0.5rem;
-font-size: 0.82rem;
-}
-.post .ds-tablecard table th {
-font-size: 0.75rem;
-}
-}
-@media (min-width: 992px) {
-.post .ds-cc {
-width: var(--fig-w);
-}
-}
-@media (max-width: 767px) {
-.ds-cc {
-grid-template-columns: minmax(0, 1fr);
-gap: 1.2rem;
-}
-}
-.fz-frame .ds-cc {
-display: block;
 }
 .ds-t b {
 margin-right: 0.45rem;
@@ -2062,6 +1986,104 @@ height: 1em;
 }
 .home-links .ic-cv {
 font-size: 1.22em;
+}
+ul.ap-list + .ds-fig {
+margin-top: 1.8rem;
+}
+.ly {
+position: relative;
+}
+.ly img {
+display: block;
+width: 100%;
+height: auto;
+}
+.ly svg {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+}
+.ly path {
+fill: none;
+stroke-linejoin: round;
+vector-effect: non-scaling-stroke;
+}
+.ly .ly-w {
+stroke: #fff;
+stroke-width: 4.5px;
+}
+.ly .ly-r {
+stroke: #e3202a;
+stroke-width: 2px;
+stroke-dasharray: 7 4;
+}
+.ly-t {
+display: flex;
+align-items: center;
+gap: 0.5rem;
+margin: 0 0 0.5rem;
+font-size: 0.95rem;
+}
+.ly-t span {
+width: 1.5rem;
+border-top: 2px dashed #e3202a;
+}
+.post .on-ph {
+display: none;
+}
+@media (max-width: 767px) {
+.post .ds-row.ds-duo {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 1.1rem 0.8rem;
+}
+}
+@media (max-width: 576px) {
+.post .on-pc {
+display: none;
+}
+.post .on-ph {
+display: block;
+}
+.post span.on-ph {
+display: inline;
+}
+.post .ds-row.ds-duo {
+gap: 0.9rem 0.6rem;
+}
+.post .ds-duo .ds-t,
+.post .cf-duo .ds-t {
+margin: 0 0 0.3rem;
+font-size: 0.72rem;
+white-space: nowrap;
+}
+.post .ds-duo .ds-t b,
+.post .cf-duo .ds-t b {
+margin-right: 0.25rem;
+}
+.post .cf-duo {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 0.6rem;
+margin-bottom: 0.5rem;
+}
+.post .ds-bar {
+display: flex;
+grid-column: 1 / -1;
+align-items: center;
+gap: 0.4rem;
+margin: -0.45rem 0 0.1rem;
+font-size: 0.66rem;
+line-height: 1;
+}
+.ds-bar i {
+flex: 1;
+height: 6px;
+}
+.ds-bar sup {
+font-size: 0.75em;
+line-height: 0;
+}
 }</style>    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script> <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Chanseung</span> Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-interests/">Research Interests </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">Projects </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/research/">Research projects</a> <a class="dropdown-item " href="/projects/academic/">Academic projects</a> </div> </li> <li class="nav-item active"> <a class="nav-link" href="/notes/">Notes <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/contact/">Contact </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header><script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Notes</h1> <p class="post-description"></p> </header> <article> <p>New to photonic integrated circuits? These notes walk through the physics step by step, with pictures before equations.</p> <div class="nl"> <div class="pj-row"> <a class="pj-imglink" href="/notes/ring-resonators/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-ring-resonators.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/ring-resonators/"><span class="pj-tx">Ring resonators and critical coupling</span></a></h3> <p class="pj-d">What a ring resonator does, what critical coupling means, and where its condition comes from.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/mzi/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-mzi.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/mzi/"><span class="pj-tx">Mach–Zehnder interferometers: MZI and AMZI</span></a></h3> <p class="pj-d">How an MZI switches light between two outputs, what the phase shifter does, and how unequal arms make it depend on wavelength.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/lithium-niobate/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-lithium-niobate.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/lithium-niobate/"><span class="pj-tx">Lithium niobate as a χ⁽²⁾ material: x-cut and z-cut</span></a></h3> <p class="pj-d">Why one crystal axis decides everything: which polarizations mix (the d-matrix), how domains are flipped, and what changes between an x-cut and a z-cut chip.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/quantum-frequency-conversion/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-quantum-frequency-conversion.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/quantum-frequency-conversion/"><span class="pj-tx">Quantum frequency conversion: how a single photon changes color</span></a></h3> <p class="pj-d">Why quantum networks need it, how a strong pump turns a χ⁽²⁾ waveguide into a beam splitter between two colors, and the equations behind full conversion.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/squeezed-light/"><span class="pj-tx">What is squeezed light? Picture the waves, then write the equations</span></a></h3> <p class="pj-d">Noise as a cloud: the round vacuum cloud, the squeezed ellipse, how an OPA makes it slice by slice, how a homodyne detector reads it, and how loss limits it.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/why-squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-why-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/why-squeezed-light/"><span class="pj-tx">Why squeezed light? Catch a gravitational wave</span></a></h3> <p class="pj-d">A short game in four steps: watch a detector mirror move, see why ordinary laser light hides a weak wave, then switch on squeezed light.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/measuring-squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-measuring-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/measuring-squeezed-light/"><span class="pj-tx">Measuring squeezed light on a chip</span></a></h3> <p class="pj-d">A simulated thin-film lithium niobate chip that makes squeezed vacuum and measures it with an on-chip balanced homodyne detector.</p> </div> </div> </div> <p class="nl-more">More coming soon!</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Chanseung Lee. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
