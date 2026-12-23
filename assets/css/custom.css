@@ -2241,3 +2241,10 @@ ul.ap-list + .ds-fig {
 .tf-key .tf-mk {
   width: 8px;
 }
+
+/* Survey project: the headings inside the section on the SiN sources, one step below a section heading. */
+.post h3.ds-sub {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}

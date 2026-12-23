@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Survey of Microring Quantum Light Sources: Photon Pairs and Squeezed Light"
-title_break: "Photon Pairs and Squeezed Light"
+title: "Survey and Design of Microring Quantum Light Sources"
+title_break: "Microring Quantum Light Sources"
 description: KAIST → SNU, Q-SPIN Lab · 2026
 permalink: /projects/microring-survey/
 nav: false
@@ -121,6 +121,2825 @@ nav: false
   <li>Vernon et al. calculate a purity of 0.999 when the pump Q is 6.6 times lower than the signal and idler Q.</li>
   <li><a href="https://doi.org/10.1364/OL.45.000073">Liu et al. 2020</a> built the scheme in a silicon ring and measured a purity of 95 ± 1.5%.</li>
 </ul>
+
+<h2 class="ds-h">Four photon-pair sources designed in SiN</h2>
+<p>The scheme of Liu et al. was moved from silicon to SiN and laid out as the input side of a boson-sampling chip, which needs identical photons from several rings. The couplers were simulated in Tidy3D, the circuit in PhotonForge and the heaters in COMSOL. The layout passes the foundry's design-rule check; it has not been fabricated. The tape-out deadline left no time to simulate this structure, so it unfortunately did not make it onto the chip.</p>
+<figure class="ds-fig">
+  <div class="ds-row ds-2 ds-plots ds-duo">
+    <div><p class="ds-t"><b>a</b> Four sources</p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-layout-ph.webp' | relative_url }}" width="640" height="705"><source type="image/webp" srcset="{{ '/assets/img/amzi-layout-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-layout.png' | relative_url }}" alt="Layout of the four-source block: four rings one above another on the left, three pump splitters in the middle, fiber couplers at the right edge, and bond pads along the top and bottom"></picture></div>
+    <div><p class="ds-t"><b>b</b> Sources S1 and S2</p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-layout-two-ph.webp' | relative_url }}" width="640" height="705"><source type="image/webp" srcset="{{ '/assets/img/amzi-layout-two-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-layout-two.png' | relative_url }}" alt="Layout of two sources, one above the other: each has a ring in the middle with a loop on either side, a heater on the ring and on each loop, and rows of trenches between the two"></picture></div>
+  </div>
+  <figcaption class="pf-cap"><b>Layout in KLayout.</b> <b>a</b>, The pump enters on the right, is split in four by tunable interferometers and feeds the rings S1 to S4. The photons leave on the left, where an interferometer mesh can be attached. <b>b</b>, Two of the sources, each 1.3 mm wide. The pump loop is AMZI 1 of the figure above and the pair loop is AMZI 2. Waveguides are purple, heaters bright green, metal wiring dark green and trenches orange; hatched boxes are foundry components.</figcaption>
+</figure>
+
+<h3 class="ds-sub">One ring</h3>
+<ol class="ds-steps">
+  <li><b>Couplers.</b> 3D FDTD in Tidy3D gives the power that crosses at each contact: 2.5% for the pump (gap 900 nm) and 0.46% for the photons (gap 1200 nm).</li>
+  <li><b>Spectrum.</b> The couplings and the foundry-provided loss go into a circuit model in PhotonForge. The pump resonance comes out five times broader (loaded Q = 1.2 × 10⁵) than those of the signal and idler (Q = 5.9 × 10⁵).</li>
+  <li><b>Photons.</b> The joint spectrum of signal and idler then gives a purity of 99.5%, for a pump pulse much broader than the resonance, and 87% of the photons leave through the pair bus.</li>
+</ol>
+<figure class="ds-fig">
+  <div class="ds-row ds-2 ds-plots ds-duo">
+    <div><p class="ds-t"><b>a</b> <span class="on-pc">Pump coupler: 2.5% crosses</span><span class="on-ph">Pump coupler: 2.5%</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-coupler-900-ph.webp' | relative_url }}" width="637" height="330"><source type="image/webp" srcset="{{ '/assets/img/amzi-coupler-900-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-coupler-900.png' | relative_url }}" alt="Simulated light intensity seen from above at the pump coupler: the light follows the curved bus and a small part moves into the ring where the two are closest"></picture></div>
+    <div><p class="ds-t"><b>b</b> <span class="on-pc">Pair coupler: 0.46% crosses</span><span class="on-ph">Pair coupler: 0.46%</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-coupler-1200-ph.webp' | relative_url }}" width="637" height="330"><source type="image/webp" srcset="{{ '/assets/img/amzi-coupler-1200-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-coupler-1200.png' | relative_url }}" alt="Simulated light intensity seen from above at the pair coupler: the gap is wider and less light moves into the ring"></picture></div>
+    <p class="ds-bar on-ph"><span>10<sup>−5</sup></span><i style="background:linear-gradient(90deg,#000003,#1c1046,#50127b,#822581,#b63679,#e65162,#fb8861,#fec488,#fbfcbf)"></i><span>1</span></p>
+    <div><p class="ds-t"><b>c</b> <span class="on-pc">Transmission of the two buses</span><span class="on-ph">Bus transmission</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Transmission of the two buses of the ring near 1550 nm. The pump bus has one wide dip at the pump wavelength in the middle; the pair bus has two narrow dips at the signal and idler wavelengths on either side." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 14 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="asp-m83ef17d923" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#asp-m83ef17d923" x="27.845455" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="27.845455" y="195.9" transform="rotate(-0 27.845455 195.9)">1549</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#asp-m83ef17d923" x="97.072727" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="97.072727" y="195.9" transform="rotate(-0 97.072727 195.9)">1549.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#asp-m83ef17d923" x="166.3" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="166.3" y="195.9" transform="rotate(-0 166.3 195.9)">1550</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#asp-m83ef17d923" x="235.527273" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="235.527273" y="195.9" transform="rotate(-0 235.527273 195.9)">1550.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#asp-m83ef17d923" x="304.754545" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="304.754545" y="195.9" transform="rotate(-0 304.754545 195.9)">1551</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="166.3" y="209.921875" transform="rotate(-0 166.3 209.921875)">Wavelength (nm)</text>
+    </g>
+   </g>
+   <g id="asp-matplotlib.axis_2"/>
+   <g>
+    <path d="M 316.090458 28.85802 
+L 176.785332 28.936892 
+L 171.798968 29.118836 
+L 170.084701 29.38361 
+L 169.156002 29.737373 
+L 168.536868 30.205598 
+L 168.057539 30.854519 
+L 167.641455 31.817521 
+L 167.242015 33.355638 
+L 166.716084 36.451314 
+L 166.359916 37.935731 
+L 166.260056 37.956659 
+L 166.230098 37.922179 
+L 166.083636 37.504718 
+L 165.770741 35.741213 
+L 165.134964 32.405364 
+L 164.665621 31.089553 
+L 164.16632 30.317138 
+L 163.583803 29.819724 
+L 162.821536 29.472389 
+L 161.689788 29.221484 
+L 159.739185 29.045122 
+L 155.814668 28.936892 
+L 142.708003 28.878837 
+L 38.229158 28.854876 
+L 16.509542 28.85802 
+L 16.509542 28.85802 
+" clip-path="url(#asp-p8ac2fb2f17)" style="fill: none; stroke: #f08a1c; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 166.3 86.993634 
+L 59.002317 87.109175 
+L 57.491099 87.305434 
+L 56.875295 87.591544 
+L 56.509141 88.0081 
+L 56.239518 88.675809 
+L 56.013168 89.90669 
+L 55.820105 92.375393 
+L 55.653672 97.805456 
+L 55.493895 111.926755 
+L 55.344105 128.303795 
+L 55.290846 125.008394 
+L 54.901391 93.056099 
+L 54.645084 89.670113 
+L 54.348832 88.365734 
+L 54.00265 87.766156 
+L 53.556607 87.437748 
+L 52.867572 87.232082 
+L 51.522788 87.101179 
+L 47.965538 87.031363 
+L 27.36935 87.007213 
+L 16.509542 87.006162 
+L 16.509542 87.006162 
+" clip-path="url(#asp-p8ac2fb2f17)" style="fill: none; stroke: #2466d8; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 316.090458 87.006162 
+L 280.754331 87.119545 
+L 279.349631 87.321615 
+L 278.760455 87.612668 
+L 278.404287 88.036042 
+L 278.137993 88.721154 
+L 277.914972 89.978393 
+L 277.725238 92.478548 
+L 277.558804 98.070254 
+L 277.399028 112.592652 
+L 277.255895 128.303795 
+L 277.199308 124.824635 
+L 276.819839 93.250666 
+L 276.563531 89.727083 
+L 276.270608 88.394431 
+L 275.927754 87.781068 
+L 275.48837 87.446718 
+L 274.815978 87.238052 
+L 273.514466 87.10462 
+L 270.404369 87.035065 
+L 253.178466 87.007783 
+L 166.303329 86.993634 
+L 166.303329 86.993634 
+" clip-path="url(#asp-p8ac2fb2f17)" style="fill: none; stroke: #dc4a2a; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: start; fill: #1b1e24" x="16.769091" y="23.02973" transform="rotate(-0 16.769091 23.02973)">Pump bus</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: start; fill: #1b1e24" x="16.769091" y="81.175676" transform="rotate(-0 16.769091 81.175676)">Pair bus</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: start; fill: #b85f06" x="170.453636" y="70.295946" transform="rotate(-0 170.453636 70.295946)">pump resonance, Q = 1.2 × 10⁵</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: start; fill: #2466d8" x="60.382273" y="156.577027" transform="rotate(-0 60.382273 156.577027)">signal, Q = 5.9 × 10⁵</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: end; fill: #dc4a2a" x="272.217727" y="156.577027" transform="rotate(-0 272.217727 156.577027)">idler, Q = 5.9 × 10⁵</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="asp-p8ac2fb2f17">
+   <rect x="14" y="9.9" width="304.6" height="173.5"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Transmission of the two buses of the ring near 1550 nm. The pump bus has one wide dip at the pump wavelength in the middle; the pair bus has two narrow dips at the signal and idler wavelengths on either side." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 8 113 
+L 165 113 
+L 165 5 
+L 8 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="aspp-m0319168805" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#aspp-m0319168805" x="15.136364" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="15.136364" y="123.85" transform="rotate(-0 15.136364 123.85)">1549</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#aspp-m0319168805" x="50.818182" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#aspp-m0319168805" x="86.5" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="86.5" y="123.85" transform="rotate(-0 86.5 123.85)">1550</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#aspp-m0319168805" x="122.181818" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#aspp-m0319168805" x="157.863636" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="157.863636" y="123.85" transform="rotate(-0 157.863636 123.85)">1551</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="86.5" y="135.45925" transform="rotate(-0 86.5 135.45925)">Wavelength (nm)</text>
+    </g>
+   </g>
+   <g id="aspp-matplotlib.axis_2"/>
+   <g>
+    <path d="M 163.706507 16.800958 
+L 90.360325 16.891882 
+L 88.600015 17.086151 
+L 87.944618 17.367081 
+L 87.553439 17.776507 
+L 87.253192 18.437384 
+L 86.976964 19.651152 
+L 86.496569 22.474838 
+L 86.417646 22.312196 
+L 86.239214 21.177871 
+L 85.787985 18.571077 
+L 85.434551 17.758407 
+L 85.022784 17.344922 
+L 84.448025 17.098734 
+L 83.44091 16.941575 
+L 81.095545 16.850054 
+L 71.444731 16.810388 
+L 9.293493 16.800958 
+L 9.293493 16.800958 
+" clip-path="url(#aspp-p1eea2fb592)" style="fill: none; stroke: #f08a1c; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 86.5 52.989121 
+L 30.776917 53.103022 
+L 30.172991 53.302249 
+L 29.910489 53.620604 
+L 29.730341 54.239892 
+L 29.587938 55.676886 
+L 29.471271 59.613286 
+L 29.35975 73.219867 
+L 29.309995 78.703803 
+L 29.255093 72.160362 
+L 29.05264 56.054642 
+L 28.843325 54.012422 
+L 28.591117 53.435182 
+L 28.249693 53.200281 
+L 27.611454 53.076461 
+L 25.878598 53.016256 
+L 13.732867 52.997391 
+L 9.293493 52.996919 
+L 9.293493 52.996919 
+" clip-path="url(#aspp-p1eea2fb592)" style="fill: none; stroke: #2466d8; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 163.706507 52.996919 
+L 145.117466 53.109469 
+L 144.539276 53.312503 
+L 144.281921 53.637997 
+L 144.103488 54.276296 
+L 143.962801 55.754881 
+L 143.846134 59.884078 
+L 143.731182 74.543504 
+L 143.690005 78.703803 
+L 143.635103 72.314621 
+L 143.43265 56.070374 
+L 143.223335 54.014304 
+L 142.971127 53.435011 
+L 142.629703 53.199768 
+L 141.991464 53.076009 
+L 140.158522 53.014911 
+L 126.8404 52.997174 
+L 86.501716 52.989121 
+L 86.501716 52.989121 
+" clip-path="url(#aspp-p1eea2fb592)" style="fill: none; stroke: #dc4a2a; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 8 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: start; fill: #1b1e24" x="9.427273" y="12.005405" transform="rotate(-0 9.427273 12.005405)">Pump bus</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: start; fill: #1b1e24" x="37.972727" y="48.2" transform="rotate(-0 37.972727 48.2)">Pair bus</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: start; fill: #b85f06" x="90.068182" y="42.362162" transform="rotate(-0 90.068182 42.362162)">pump</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: start; fill: #2466d8" x="32.263636" y="93.735135" transform="rotate(-0 32.263636 93.735135)">signal</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: end; fill: #dc4a2a" x="140.736364" y="93.735135" transform="rotate(-0 140.736364 93.735135)">idler</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="aspp-p1eea2fb592">
+   <rect x="8" y="5" width="157" height="108"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+    <div><p class="ds-t"><b>d</b> <span class="on-pc">Photons that leave through the pair bus</span><span class="on-ph">Photons collected</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Share of the photons that leave through the pair bus against the phase error of one loop. With no error it is 87 percent. An error of 40 degrees in the pump loop lowers it to 57 percent; the same error in the pair loop hardly changes it." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 44.7 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 44.7 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="ash-m83ef17d923" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#ash-m83ef17d923" x="44.7" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="44.7" y="195.9" transform="rotate(-0 44.7 195.9)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-m83ef17d923" x="111.504878" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="111.504878" y="195.9" transform="rotate(-0 111.504878 195.9)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-m83ef17d923" x="178.309756" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="178.309756" y="195.9" transform="rotate(-0 178.309756 195.9)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-m83ef17d923" x="245.114634" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="245.114634" y="195.9" transform="rotate(-0 245.114634 195.9)">30</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-m83ef17d923" x="311.919512" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="311.919512" y="195.9" transform="rotate(-0 311.919512 195.9)">40</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="181.65" y="209.921875" transform="rotate(-0 181.65 209.921875)">Phase error of one loop (degrees)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="ash-mffbdae373b" d="M 0 0 
+L -3 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#ash-mffbdae373b" x="44.7" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="186.4" transform="rotate(-0 38.2 186.4)">50</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-mffbdae373b" x="44.7" y="148.7" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="151.7" transform="rotate(-0 38.2 151.7)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-mffbdae373b" x="44.7" y="114" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="117" transform="rotate(-0 38.2 117)">70</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-mffbdae373b" x="44.7" y="79.3" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="82.3" transform="rotate(-0 38.2 82.3)">80</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-mffbdae373b" x="44.7" y="44.6" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="47.6" transform="rotate(-0 38.2 47.6)">90</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ash-mffbdae373b" x="44.7" y="9.9" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="12.9" transform="rotate(-0 38.2 12.9)">100</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="21.21125" y="96.65" transform="rotate(-90 21.21125 96.65)">Photons in the pair bus (%)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 44.7 53.69111 
+L 58.060976 54.10793 
+L 78.102439 56.276296 
+L 111.504878 63.756655 
+L 144.907317 75.376531 
+L 178.309756 90.078302 
+L 245.114634 124.236869 
+L 311.919512 158.736268 
+" style="fill: none; stroke: #f08a1c; stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="ash-ma63af9b119" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #f08a1c"/>
+    </defs>
+    <g>
+     <use xlink:href="#ash-ma63af9b119" x="44.7" y="53.69111" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="58.060976" y="54.10793" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="78.102439" y="56.276296" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="111.504878" y="63.756655" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="144.907317" y="75.376531" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="178.309756" y="90.078302" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="245.114634" y="124.236869" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ash-ma63af9b119" x="311.919512" y="158.736268" style="fill: #f08a1c; stroke: #f08a1c"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 44.7 53.69111 
+L 58.060976 53.702824 
+L 78.102439 53.764384 
+L 111.504878 53.98511 
+L 144.907317 54.356028 
+L 178.309756 54.881778 
+L 245.114634 56.426547 
+L 311.919512 58.700091 
+" style="fill: none; stroke: #1f5fd1; stroke-width: 1.4; stroke-linecap: square"/>
+    <defs>
+     <path id="ash-m4cf56e0b81" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #1f5fd1"/>
+    </defs>
+    <g>
+     <use xlink:href="#ash-m4cf56e0b81" x="44.7" y="53.69111" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="58.060976" y="53.702824" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="78.102439" y="53.764384" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="111.504878" y="53.98511" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="144.907317" y="54.356028" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="178.309756" y="54.881778" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="245.114634" y="56.426547" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ash-m4cf56e0b81" x="311.919512" y="58.700091" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 44.7 183.4 
+L 44.7 9.9 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 44.7 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1f5fd1" x="218.392683" y="41.13" transform="rotate(-0 218.392683 41.13)">pair loop</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: end; fill: #b85f06" x="171.629268" y="138.29" transform="rotate(-0 171.629268 138.29)">pump loop</text>
+   </g>
+  </g>
+ </g>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Share of the photons that leave through the pair bus against the phase error of one loop. With no error it is 87 percent. An error of 40 degrees in the pump loop lowers it to 57 percent; the same error in the pair loop hardly changes it." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 31 113 
+L 165 113 
+L 165 5 
+L 31 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="ashp-m0319168805" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#ashp-m0319168805" x="31" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="31" y="123.85" transform="rotate(-0 31 123.85)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-m0319168805" x="63.682927" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="63.682927" y="123.85" transform="rotate(-0 63.682927 123.85)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-m0319168805" x="96.365854" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="96.365854" y="123.85" transform="rotate(-0 96.365854 123.85)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-m0319168805" x="129.04878" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="129.04878" y="123.85" transform="rotate(-0 129.04878 123.85)">30</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-m0319168805" x="161.731707" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="161.731707" y="123.85" transform="rotate(-0 161.731707 123.85)">40</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="98" y="135.45925" transform="rotate(-0 98 135.45925)">Phase error (degrees)</text>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="ashp-mace164b948" d="M 0 0 
+L -2.5 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#ashp-mace164b948" x="31" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="116.075" transform="rotate(-0 26.5 116.075)">50</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-mace164b948" x="31" y="91.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="94.475" transform="rotate(-0 26.5 94.475)">60</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-mace164b948" x="31" y="69.8" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="72.875" transform="rotate(-0 26.5 72.875)">70</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-mace164b948" x="31" y="48.2" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="51.275" transform="rotate(-0 26.5 51.275)">80</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-mace164b948" x="31" y="26.6" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="29.675" transform="rotate(-0 26.5 29.675)">90</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#ashp-mace164b948" x="31" y="5" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="8.075" transform="rotate(-0 26.5 8.075)">100</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="9.474031" y="59" transform="rotate(-90 9.474031 59)">In pair bus (%)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 31 32.25902 
+L 37.536585 32.518481 
+L 47.341463 33.868242 
+L 63.682927 38.524604 
+L 80.02439 45.757725 
+L 96.365854 54.90926 
+L 129.04878 76.172229 
+L 161.731707 97.64736 
+" style="fill: none; stroke: #f08a1c; stroke-width: 1.1; stroke-linecap: square"/>
+    <defs>
+     <path id="ashp-me31ae6e5fd" d="M 0 1.4 
+C 0.371284 1.4 0.727412 1.252487 0.989949 0.989949 
+C 1.252487 0.727412 1.4 0.371284 1.4 0 
+C 1.4 -0.371284 1.252487 -0.727412 0.989949 -0.989949 
+C 0.727412 -1.252487 0.371284 -1.4 0 -1.4 
+C -0.371284 -1.4 -0.727412 -1.252487 -0.989949 -0.989949 
+C -1.252487 -0.727412 -1.4 -0.371284 -1.4 0 
+C -1.4 0.371284 -1.252487 0.727412 -0.989949 0.989949 
+C -0.727412 1.252487 -0.371284 1.4 0 1.4 
+z
+" style="stroke: #f08a1c"/>
+    </defs>
+    <g>
+     <use xlink:href="#ashp-me31ae6e5fd" x="31" y="32.25902" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="37.536585" y="32.518481" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="47.341463" y="33.868242" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="63.682927" y="38.524604" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="80.02439" y="45.757725" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="96.365854" y="54.90926" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="129.04878" y="76.172229" style="fill: #f08a1c; stroke: #f08a1c"/>
+     <use xlink:href="#ashp-me31ae6e5fd" x="161.731707" y="97.64736" style="fill: #f08a1c; stroke: #f08a1c"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 31 32.25902 
+L 37.536585 32.266311 
+L 47.341463 32.304631 
+L 63.682927 32.442028 
+L 80.02439 32.672917 
+L 96.365854 33.000184 
+L 129.04878 33.96177 
+L 161.731707 35.377002 
+" style="fill: none; stroke: #1f5fd1; stroke-width: 1.1; stroke-linecap: square"/>
+    <defs>
+     <path id="ashp-mbfe45445bc" d="M 0 1.4 
+C 0.371284 1.4 0.727412 1.252487 0.989949 0.989949 
+C 1.252487 0.727412 1.4 0.371284 1.4 0 
+C 1.4 -0.371284 1.252487 -0.727412 0.989949 -0.989949 
+C 0.727412 -1.252487 0.371284 -1.4 0 -1.4 
+C -0.371284 -1.4 -0.727412 -1.252487 -0.989949 -0.989949 
+C -1.252487 -0.727412 -1.4 -0.371284 -1.4 0 
+C -1.4 0.371284 -1.252487 0.727412 -0.989949 0.989949 
+C -0.727412 1.252487 -0.371284 1.4 0 1.4 
+z
+" style="stroke: #1f5fd1"/>
+    </defs>
+    <g>
+     <use xlink:href="#ashp-mbfe45445bc" x="31" y="32.25902" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="37.536585" y="32.266311" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="47.341463" y="32.304631" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="63.682927" y="32.442028" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="80.02439" y="32.672917" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="96.365854" y="33.000184" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="129.04878" y="33.96177" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+     <use xlink:href="#ashp-mbfe45445bc" x="161.731707" y="35.377002" style="fill: #1f5fd1; stroke: #1f5fd1"/>
+    </g>
+   </g>
+   <g>
+    <path d="M 31 113 
+L 31 5 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 31 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #1f5fd1" x="115.97561" y="22.28" transform="rotate(-0 115.97561 22.28)">pair loop</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: end; fill: #b85f06" x="88.195122" y="84.92" transform="rotate(-0 88.195122 84.92)">pump loop</text>
+   </g>
+  </g>
+ </g>
+</svg>
+{% endraw %}</div></div>
+  </div>
+  <figcaption class="pf-cap"><b>Simulated couplers and ring.</b> <b>a</b>, <b>b</b>, Light intensity seen from above, relative to the input. The vertical direction is stretched about three times. <b>c</b>, Transmission of the pump bus and the pair bus. <b>d</b>, Share of the signal and idler photons that leave through the pair bus when one loop is out of phase.</figcaption>
+</figure>
+
+<h3 class="ds-sub">Four rings at the same frequency</h3>
+<p>Photons from different rings interfere fully only if their frequencies agree to a small part of their 0.33 GHz linewidth. A change of 1 nm in waveguide width already moves a ring by about 13 GHz, so each ring is tuned with its own heater, and the heat also reaches the others.</p>
+<ol class="ds-steps">
+  <li><b>Crosstalk.</b> With the chip on ordinary thermal paste, 100 mW on ring S2 moves it by 18 GHz and its two neighbors by 0.41 and 0.46 GHz.</li>
+  <li><b>Trenches.</b> Trenches etched into the silicon between the sources lower the relative shift of a neighbor by 6% on thermal paste and by 35% on an ideal heat sink. How the chip is mounted matters more than the trenches.</li>
+  <li><b>Tuning.</b> As an example, take four rings whose resonances come out offset by 0, 20, 10 and 30 GHz. Tuning each ring on its own still leaves them up to 0.6 GHz apart. Measuring how every heater moves every ring, and solving for all the heaters at once, brings the four together.</li>
+</ol>
+<figure class="ds-fig">
+  <div class="ds-row ds-2 ds-plots ds-duo">
+    <div><p class="ds-t"><b>a</b> <span class="on-pc">Ring S2 heated with 100 mW</span><span class="on-ph">Ring S2 heated</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-heat-four-ph.webp' | relative_url }}" width="637" height="420"><source type="image/webp" srcset="{{ '/assets/img/amzi-heat-four-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-heat-four.png' | relative_url }}" alt="Simulated temperature rise of the four-source block seen from above with the heater of ring S2 on, and the resonance shift of each ring"></picture></div>
+    <div><p class="ds-t"><b>b</b> <span class="on-pc">Shift of a neighbor, relative to S2</span><span class="on-ph">Shift of a neighbor</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Shift of the neighboring ring, in percent of the shift of the heated ring, for three ways of mounting the chip, with and without trenches. It is largest on thermal paste and smallest on an ideal heat sink, and the trenches lower it in every case." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 44.7 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 44.7 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <path d="M 65.021613 183.4 
+L 91.528065 183.4 
+L 91.528065 34.586461 
+L 65.021613 34.586461 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1"/>
+   </g>
+   <g>
+    <path d="M 153.376452 183.4 
+L 179.882903 183.4 
+L 179.882903 129.510995 
+L 153.376452 129.510995 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1"/>
+   </g>
+   <g>
+    <path d="M 241.73129 183.4 
+L 268.237742 183.4 
+L 268.237742 160.515787 
+L 241.73129 160.515787 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1"/>
+   </g>
+   <g>
+    <path d="M 95.062258 183.4 
+L 121.56871 183.4 
+L 121.56871 43.756176 
+L 95.062258 43.756176 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a"/>
+   </g>
+   <g>
+    <path d="M 183.417097 183.4 
+L 209.923548 183.4 
+L 209.923548 139.421842 
+L 183.417097 139.421842 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a"/>
+   </g>
+   <g>
+    <path d="M 271.771935 183.4 
+L 298.278387 183.4 
+L 298.278387 168.629049 
+L 271.771935 168.629049 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a"/>
+   </g>
+   <g>
+    <path d="M 203.73871 31.167742 
+L 215.224839 31.167742 
+L 215.224839 19.974194 
+L 203.73871 19.974194 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1; stroke: #b4b9c1; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <path d="M 203.73871 51.316129 
+L 215.224839 51.316129 
+L 215.224839 40.122581 
+L 203.73871 40.122581 
+z
+" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a; stroke: #f0a94a; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <g>
+     <g id="amt-line2d_1"/>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="93.295161" y="192.9" transform="rotate(-0 93.295161 192.9)">thermal paste</text>
+     </g>
+    </g>
+    <g>
+     <g id="amt-line2d_2"/>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="181.65" y="192.9" transform="rotate(-0 181.65 192.9)">thin bond</text>
+     </g>
+    </g>
+    <g>
+     <g id="amt-line2d_3"/>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="270.004839" y="192.9" transform="rotate(-0 270.004839 192.9)">ideal heat sink</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="amt-mffbdae373b" d="M 0 0 
+L -3 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#amt-mffbdae373b" x="44.7" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="186.4" transform="rotate(-0 38.2 186.4)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#amt-mffbdae373b" x="44.7" y="127.432258" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="130.432258" transform="rotate(-0 38.2 130.432258)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#amt-mffbdae373b" x="44.7" y="71.464516" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="74.464516" transform="rotate(-0 38.2 74.464516)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#amt-mffbdae373b" x="44.7" y="15.496774" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: end" x="38.2" y="18.496774" transform="rotate(-0 38.2 18.496774)">3</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="29.20375" y="96.65" transform="rotate(-90 29.20375 96.65)">Neighbor shift (%)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 44.7 183.4 
+L 44.7 9.9 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 44.7 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="78.274839" y="31.228396" transform="rotate(-0 78.274839 31.228396)">2.7</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="166.629677" y="126.152931" transform="rotate(-0 166.629677 126.152931)">0.96</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="254.984516" y="157.157723" transform="rotate(-0 254.984516 157.157723)">0.41</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="108.315484" y="40.398112" transform="rotate(-0 108.315484 40.398112)">2.5</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="196.670323" y="136.063778" transform="rotate(-0 196.670323 136.063778)">0.79</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="285.025161" y="165.270984" transform="rotate(-0 285.025161 165.270984)">0.26</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: start; fill: #1b1e24" x="221.409677" y="27.820968" transform="rotate(-0 221.409677 27.820968)">no trenches</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: start; fill: #1b1e24" x="221.409677" y="47.969355" transform="rotate(-0 221.409677 47.969355)">trenches</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="amt-p7407fdf897">
+   <rect x="44.7" y="9.9" width="273.9" height="173.5"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Shift of the neighboring ring, in percent of the shift of the heated ring, for three ways of mounting the chip, with and without trenches. It is largest on thermal paste and smallest on an ideal heat sink, and the trenches lower it in every case." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 31 113 
+L 165 113 
+L 165 5 
+L 31 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <path d="M 40.941935 113 
+L 53.909677 113 
+L 53.909677 20.366788 
+L 40.941935 20.366788 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1"/>
+   </g>
+   <g>
+    <path d="M 84.167742 113 
+L 97.135484 113 
+L 97.135484 79.455259 
+L 84.167742 79.455259 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1"/>
+   </g>
+   <g>
+    <path d="M 127.393548 113 
+L 140.36129 113 
+L 140.36129 98.755072 
+L 127.393548 98.755072 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1"/>
+   </g>
+   <g>
+    <path d="M 55.63871 113 
+L 68.606452 113 
+L 68.606452 26.074738 
+L 55.63871 26.074738 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a"/>
+   </g>
+   <g>
+    <path d="M 98.864516 113 
+L 111.832258 113 
+L 111.832258 85.624547 
+L 98.864516 85.624547 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a"/>
+   </g>
+   <g>
+    <path d="M 142.090323 113 
+L 155.058065 113 
+L 155.058065 103.805402 
+L 142.090323 103.805402 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a"/>
+   </g>
+   <g>
+    <path d="M 100.16129 18.23871 
+L 105.780645 18.23871 
+L 105.780645 11.270968 
+L 100.16129 11.270968 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1; stroke: #b4b9c1; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <path d="M 100.16129 30.780645 
+L 105.780645 30.780645 
+L 105.780645 23.812903 
+L 100.16129 23.812903 
+z
+" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a; stroke: #f0a94a; stroke-linejoin: miter"/>
+   </g>
+   <g>
+    <g>
+     <g id="amtp-line2d_1"/>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="54.774194" y="121.35" transform="rotate(-0 54.774194 121.35)">paste</text>
+     </g>
+    </g>
+    <g>
+     <g id="amtp-line2d_2"/>
+     <g>
+      <text style="font-size: 8.2px" transform="translate(91.139547 121.554199)">thin</text>
+      <text style="font-size: 8.2px" transform="translate(88.783328 130.162598)">bond</text>
+     </g>
+    </g>
+    <g>
+     <g id="amtp-line2d_3"/>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="141.225806" y="121.35" transform="rotate(-0 141.225806 121.35)">ideal</text>
+     </g>
+    </g>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="amtp-mace164b948" d="M 0 0 
+L -2.5 0 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#amtp-mace164b948" x="31" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="116.075" transform="rotate(-0 26.5 116.075)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#amtp-mace164b948" x="31" y="78.16129" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="81.23629" transform="rotate(-0 26.5 81.23629)">1</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#amtp-mace164b948" x="31" y="43.322581" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="46.397581" transform="rotate(-0 26.5 46.397581)">2</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#amtp-mace164b948" x="31" y="8.483871" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="11.558871" transform="rotate(-0 26.5 11.558871)">3</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="17.691344" y="59" transform="rotate(-90 17.691344 59)">Neighbor shift (%)</text>
+    </g>
+   </g>
+   <g>
+    <path d="M 31 113 
+L 31 5 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 31 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="47.425806" y="18.276466" transform="rotate(-0 47.425806 18.276466)">2.7</text>
+   </g>
+   <g>
+    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="90.651613" y="77.364937" transform="rotate(-0 90.651613 77.364937)">0.96</text>
+   </g>
+   <g>
+    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="133.877419" y="96.66475" transform="rotate(-0 133.877419 96.66475)">0.41</text>
+   </g>
+   <g>
+    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="62.122581" y="23.984415" transform="rotate(-0 62.122581 23.984415)">2.5</text>
+   </g>
+   <g>
+    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="105.348387" y="83.534225" transform="rotate(-0 105.348387 83.534225)">0.79</text>
+   </g>
+   <g>
+    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="148.574194" y="101.71508" transform="rotate(-0 148.574194 101.71508)">0.26</text>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #1b1e24" x="108.806452" y="16.754839" transform="rotate(-0 108.806452 16.754839)">no trenches</text>
+   </g>
+   <g>
+    <text style="font-size: 8px; text-anchor: start; fill: #1b1e24" x="108.806452" y="29.296774" transform="rotate(-0 108.806452 29.296774)">trenches</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="amtp-p72a4df9edd">
+   <rect x="31" y="5" width="134" height="108"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+    <p class="ds-bar on-ph"><span>0.1 K</span><i style="background:linear-gradient(90deg,#fdf6ec,#fbd9ae,#f5a566,#e2662f,#a83415,#5c1608)"></i><span>30 K</span></p>
+    <div><p class="ds-t"><b>c</b> <span class="on-pc">Rings tuned one at a time</span><span class="on-ph">Tuned one at a time</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Spectra of the photons from the four sources after tuning each ring on its own: the four lines do not coincide." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 14 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atune1-m83ef17d923" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atune1-m83ef17d923" x="59.125926" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="59.125926" y="195.9" transform="rotate(-0 59.125926 195.9)">−1.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1-m83ef17d923" x="115.533333" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="115.533333" y="195.9" transform="rotate(-0 115.533333 195.9)">−1.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1-m83ef17d923" x="171.940741" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="171.940741" y="195.9" transform="rotate(-0 171.940741 195.9)">−0.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1-m83ef17d923" x="228.348148" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="228.348148" y="195.9" transform="rotate(-0 228.348148 195.9)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1-m83ef17d923" x="284.755556" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="284.755556" y="195.9" transform="rotate(-0 284.755556 195.9)">0.5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="166.3" y="209.921875" transform="rotate(-0 166.3 209.921875)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atune1-matplotlib.axis_2"/>
+   <g>
+    <path d="M 14 177.616581 
+L 20.776418 176.641025 
+L 26.875195 175.540565 
+L 31.957508 174.410059 
+L 36.701001 173.126503 
+L 40.766852 171.80199 
+L 44.493882 170.358349 
+L 47.882091 168.809256 
+L 50.931479 167.178395 
+L 53.642047 165.500784 
+L 56.352614 163.565478 
+L 58.72436 161.620736 
+L 61.096107 159.398101 
+L 63.467853 156.847721 
+L 65.500779 154.355931 
+L 67.533704 151.535647 
+L 69.56663 148.336066 
+L 71.599555 144.699325 
+L 73.632481 140.560715 
+L 75.665406 135.849979 
+L 77.698331 130.494475 
+L 79.731257 124.425419 
+L 81.764182 117.588903 
+L 83.797108 109.963797 
+L 86.168854 100.127361 
+L 89.218242 86.388634 
+L 92.945273 69.644657 
+L 94.639377 62.994164 
+L 95.994661 58.535145 
+L 97.011123 55.845727 
+L 98.027586 53.813756 
+L 98.705228 52.859008 
+L 99.38287 52.242164 
+L 100.060512 51.972989 
+L 100.738154 52.055786 
+L 101.415795 52.489229 
+L 102.093437 53.266413 
+L 102.771079 54.375127 
+L 103.787542 56.621368 
+L 104.804004 59.499807 
+L 106.159288 64.164797 
+L 107.853393 70.993943 
+L 110.56396 83.168725 
+L 114.629811 101.501241 
+L 117.001557 111.209758 
+L 119.034483 118.71197 
+L 121.067408 125.425763 
+L 123.100334 131.378928 
+L 125.133259 136.628684 
+L 127.166185 141.245002 
+L 129.19911 145.300467 
+L 131.232036 148.864617 
+L 133.264961 152.001137 
+L 135.297887 154.766782 
+L 137.669633 157.590578 
+L 140.041379 160.044602 
+L 142.413126 162.18561 
+L 145.123693 164.309642 
+L 147.83426 166.144848 
+L 150.883648 167.922935 
+L 153.933037 169.44971 
+L 157.321246 170.903899 
+L 161.048276 172.262952 
+L 165.114127 173.51348 
+L 169.85762 174.728995 
+L 174.939933 175.80287 
+L 181.03871 176.851484 
+L 187.815128 177.784078 
+L 195.608009 178.632447 
+L 205.094994 179.431259 
+L 216.276085 180.141206 
+L 230.167742 180.787694 
+L 247.447608 181.356009 
+L 269.470968 181.847519 
+L 298.948387 182.270296 
+L 318.6 182.463101 
+L 318.6 182.463101 
+" clip-path="url(#atune1-p8ac2fb2f17)" style="fill: none; stroke: #1f5fd1; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 179.364783 
+L 23.825806 178.511391 
+L 31.957508 177.586061 
+L 38.733927 176.602604 
+L 44.832703 175.492589 
+L 49.915017 174.35162 
+L 54.658509 173.055468 
+L 58.72436 171.717228 
+L 62.45139 170.257862 
+L 65.8396 168.691095 
+L 68.888988 167.040817 
+L 71.599555 165.342451 
+L 74.310122 163.382323 
+L 76.681869 161.411796 
+L 79.053615 159.158788 
+L 81.425362 156.572541 
+L 83.458287 154.044833 
+L 85.491212 151.183062 
+L 87.524138 147.935613 
+L 89.557063 144.243795 
+L 91.589989 140.04216 
+L 93.622914 135.259963 
+L 95.65584 129.824617 
+L 97.688765 123.668393 
+L 99.721691 116.740129 
+L 101.754616 109.024075 
+L 104.126363 99.094999 
+L 107.514572 83.731672 
+L 110.56396 70.072838 
+L 112.258065 63.363499 
+L 113.613348 58.837288 
+L 114.629811 56.086557 
+L 115.646274 53.985383 
+L 116.323915 52.981077 
+L 117.001557 52.312759 
+L 117.679199 51.990985 
+L 118.356841 52.020894 
+L 119.034483 52.402008 
+L 119.712125 53.128247 
+L 120.389766 54.188171 
+L 121.406229 56.366745 
+L 122.422692 59.185754 
+L 123.777976 63.786363 
+L 125.47208 70.560229 
+L 127.843826 81.1408 
+L 132.587319 102.51418 
+L 134.959066 112.125147 
+L 136.991991 119.535465 
+L 139.024917 126.158357 
+L 141.057842 132.02617 
+L 143.090768 137.198322 
+L 145.123693 141.745509 
+L 147.156618 145.740185 
+L 149.189544 149.251307 
+L 151.222469 152.341785 
+L 153.255395 155.067544 
+L 155.627141 157.851523 
+L 157.998888 160.271868 
+L 160.370634 162.384332 
+L 163.081201 164.480945 
+L 165.791769 166.293284 
+L 168.841157 168.050037 
+L 171.890545 169.559216 
+L 175.278754 170.997332 
+L 179.005784 172.342033 
+L 183.071635 173.579982 
+L 187.815128 174.783906 
+L 193.236263 175.912077 
+L 199.335039 176.939309 
+L 206.111457 177.854134 
+L 214.243159 178.719395 
+L 223.730145 179.49758 
+L 235.250056 180.20881 
+L 249.141713 180.836413 
+L 266.7604 181.39886 
+L 289.461402 181.887876 
+L 318.6 182.291756 
+L 318.6 182.291756 
+" clip-path="url(#atune1-p8ac2fb2f17)" style="fill: none; stroke: #c8102e; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 160.330269 
+L 16.371746 157.918561 
+L 18.743493 155.144794 
+L 20.776418 152.429263 
+L 22.809344 149.350594 
+L 24.842269 145.853075 
+L 26.875195 141.874001 
+L 28.90812 137.344569 
+L 30.941046 132.192373 
+L 32.973971 126.346549 
+L 35.006897 119.747142 
+L 37.039822 112.360682 
+L 39.411568 102.77529 
+L 42.122136 90.778917 
+L 47.204449 67.990757 
+L 48.898554 61.587627 
+L 50.253838 57.405019 
+L 51.2703 54.964569 
+L 52.286763 53.21082 
+L 52.964405 52.453772 
+L 53.642047 52.041027 
+L 54.319689 51.979163 
+L 54.99733 52.269174 
+L 55.674972 52.906422 
+L 56.352614 53.880829 
+L 57.030256 55.177267 
+L 58.046719 57.681805 
+L 59.063181 60.784774 
+L 60.418465 65.689661 
+L 62.11257 72.719844 
+L 65.161958 86.574286 
+L 68.550167 101.761045 
+L 70.921913 111.444799 
+L 72.954839 118.923543 
+L 74.987764 125.614054 
+L 77.02069 131.545319 
+L 79.053615 136.775141 
+L 81.086541 141.37369 
+L 83.119466 145.413523 
+L 85.152392 148.964032 
+L 87.185317 152.088708 
+L 89.218242 154.844091 
+L 91.589989 157.657643 
+L 93.961735 160.103003 
+L 96.333482 162.236669 
+L 99.044049 164.353648 
+L 101.754616 166.182974 
+L 104.804004 167.955575 
+L 107.853393 169.477827 
+L 111.241602 170.927884 
+L 114.968632 172.283249 
+L 119.034483 173.530545 
+L 123.777976 174.743083 
+L 128.860289 175.814475 
+L 134.959066 176.860811 
+L 141.735484 177.791514 
+L 149.867186 178.670707 
+L 159.354171 179.460424 
+L 170.535261 180.162977 
+L 184.426919 180.803367 
+L 201.706785 181.366886 
+L 224.068966 181.860819 
+L 253.885206 182.282341 
+L 295.560178 182.632795 
+L 318.6 182.760009 
+L 318.6 182.760009 
+" clip-path="url(#atune1-p8ac2fb2f17)" style="fill: none; stroke: #12805c; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 179.549718 
+L 24.164627 178.724815 
+L 32.63515 177.820119 
+L 39.750389 176.844722 
+L 45.849166 175.794456 
+L 51.2703 174.639281 
+L 56.013793 173.404748 
+L 60.079644 172.133568 
+L 63.806674 170.750931 
+L 67.194883 169.270314 
+L 70.244271 167.714583 
+L 73.29366 165.901371 
+L 76.004227 164.02849 
+L 78.714794 161.859261 
+L 81.086541 159.671181 
+L 83.458287 157.161598 
+L 85.491212 154.710658 
+L 87.524138 151.937559 
+L 89.557063 148.792436 
+L 91.589989 145.21838 
+L 93.622914 141.151563 
+L 95.65584 136.522346 
+L 97.688765 131.258126 
+L 99.721691 125.28908 
+L 101.754616 118.558422 
+L 103.787542 111.03924 
+L 106.159288 101.312881 
+L 109.208676 87.653829 
+L 113.274527 69.375725 
+L 114.968632 62.763251 
+L 116.323915 58.347329 
+L 117.340378 55.697067 
+L 118.356841 53.709144 
+L 119.034483 52.78586 
+L 119.712125 52.201631 
+L 120.389766 51.965716 
+L 121.067408 52.081891 
+L 121.74505 52.548293 
+L 122.422692 53.357501 
+L 123.100334 54.496822 
+L 124.116796 56.785401 
+L 125.133259 59.700899 
+L 126.488543 64.405851 
+L 128.182647 71.269042 
+L 130.893215 83.464857 
+L 134.959066 101.776465 
+L 137.330812 111.458743 
+L 139.363737 118.936092 
+L 141.396663 125.62522 
+L 143.429588 131.555186 
+L 145.462514 136.783826 
+L 147.495439 141.38132 
+L 149.528365 145.420226 
+L 151.56129 148.969928 
+L 153.594216 152.093901 
+L 155.627141 154.848676 
+L 157.998888 157.66162 
+L 160.370634 160.106467 
+L 162.74238 162.239697 
+L 165.452948 164.356259 
+L 168.163515 166.185235 
+L 171.212903 167.957511 
+L 174.262291 169.479495 
+L 177.650501 170.929307 
+L 181.377531 172.284453 
+L 185.443382 173.531558 
+L 190.186874 174.743919 
+L 195.269188 175.815163 
+L 201.367964 176.861364 
+L 208.144383 177.791955 
+L 216.276085 178.67105 
+L 225.76307 179.460685 
+L 236.94416 180.163173 
+L 250.835818 180.803507 
+L 268.115684 181.366984 
+L 290.477864 181.860883 
+L 318.6 182.263349 
+L 318.6 182.263349 
+" clip-path="url(#atune1-p8ac2fb2f17)" style="fill: none; stroke: #7a3fb5; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #12805c" x="54.099834" y="45.388636" transform="rotate(-0 54.099834 45.388636)">S3</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1f5fd1" x="100.240099" y="45.388636" transform="rotate(-0 100.240099 45.388636)">S1</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #c8102e" x="117.960506" y="28.301515" transform="rotate(-0 117.960506 28.301515)">S2</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #7a3fb5" x="120.505131" y="45.388636" transform="rotate(-0 120.505131 45.388636)">S4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atune1-p8ac2fb2f17">
+   <rect x="14" y="9.9" width="304.6" height="173.5"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Spectra of the photons from the four sources after tuning each ring on its own: the four lines do not coincide." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+L 165 5 
+L 6 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atune1p-m0319168805" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atune1p-m0319168805" x="29.555556" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="29.555556" y="123.85" transform="rotate(-0 29.555556 123.85)">−1.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1p-m0319168805" x="59" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="59" y="123.85" transform="rotate(-0 59 123.85)">−1.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1p-m0319168805" x="88.444444" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="88.444444" y="123.85" transform="rotate(-0 88.444444 123.85)">−0.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1p-m0319168805" x="117.888889" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="117.888889" y="123.85" transform="rotate(-0 117.888889 123.85)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune1p-m0319168805" x="147.333333" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="147.333333" y="123.85" transform="rotate(-0 147.333333 123.85)">0.5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="85.5" y="135.45925" transform="rotate(-0 85.5 135.45925)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atune1p-matplotlib.axis_2"/>
+   <g>
+    <path d="M 6 109.399947 
+L 10.598443 108.580949 
+L 14.31257 107.702209 
+L 17.496107 106.728934 
+L 20.325918 105.628196 
+L 22.802002 104.419206 
+L 24.92436 103.141559 
+L 26.869855 101.716903 
+L 28.638487 100.154041 
+L 30.230256 98.473989 
+L 31.822024 96.47178 
+L 33.23693 94.359699 
+L 34.651835 91.865715 
+L 36.066741 88.909666 
+L 37.481646 85.397827 
+L 38.896552 81.22603 
+L 40.311457 76.289598 
+L 41.726363 70.506177 
+L 43.318131 62.972833 
+L 45.440489 51.639565 
+L 47.562848 40.46078 
+L 48.624027 35.914333 
+L 49.508343 33.130772 
+L 50.038932 32.012423 
+L 50.569522 31.357082 
+L 50.923248 31.189526 
+L 51.276974 31.241066 
+L 51.630701 31.510874 
+L 52.16129 32.31453 
+L 52.69188 33.570717 
+L 53.399333 35.874808 
+L 54.283648 39.581417 
+L 55.521691 45.801466 
+L 59.766407 68.063135 
+L 61.358176 74.883546 
+L 62.773081 80.031898 
+L 64.187987 84.39095 
+L 65.602892 88.062507 
+L 67.017798 91.152207 
+L 68.432703 93.756955 
+L 70.024472 96.211344 
+L 71.61624 98.25623 
+L 73.384872 100.143753 
+L 75.153504 101.708338 
+L 77.098999 103.134494 
+L 79.221357 104.413419 
+L 81.520578 105.545578 
+L 84.173526 106.601192 
+L 87.1802 107.553086 
+L 90.717464 108.428657 
+L 94.785317 109.201278 
+L 99.737486 109.906556 
+L 105.750834 110.529545 
+L 113.355951 111.082283 
+L 123.083426 111.55653 
+L 136.171301 111.960941 
+L 154.741935 112.296784 
+L 165 112.4168 
+L 165 112.4168 
+" clip-path="url(#atune1p-pf672d5e248)" style="fill: none; stroke: #1f5fd1; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 110.488165 
+L 12.367075 109.803834 
+L 17.496107 109.030728 
+L 21.56396 108.203985 
+L 25.101224 107.261685 
+L 28.107898 106.231447 
+L 30.760845 105.08266 
+L 33.060067 103.844024 
+L 35.182425 102.437615 
+L 37.12792 100.861397 
+L 38.896552 99.12391 
+L 40.48832 97.24787 
+L 42.080089 95.00292 
+L 43.494994 92.626345 
+L 44.9099 89.812177 
+L 46.324805 86.470463 
+L 47.739711 82.49941 
+L 49.154616 77.79286 
+L 50.569522 72.258622 
+L 51.984427 65.855708 
+L 53.753059 56.76427 
+L 57.113459 39.064737 
+L 58.174638 34.849892 
+L 58.882091 32.830293 
+L 59.412681 31.817039 
+L 59.94327 31.273631 
+L 60.296997 31.182609 
+L 60.650723 31.310793 
+L 61.004449 31.656131 
+L 61.535039 32.568429 
+L 62.065628 33.924545 
+L 62.773081 36.343527 
+L 63.657397 40.1588 
+L 65.072303 47.417772 
+L 68.609566 66.144656 
+L 70.201335 73.245707 
+L 71.61624 78.636474 
+L 73.031146 83.212734 
+L 74.446051 87.070979 
+L 75.860957 90.317536 
+L 77.275862 93.052534 
+L 78.867631 95.626574 
+L 80.459399 97.767867 
+L 82.051168 99.560266 
+L 83.8198 101.223297 
+L 85.765295 102.734974 
+L 87.887653 104.08663 
+L 90.186874 105.279607 
+L 92.839822 106.388509 
+L 95.846496 107.38527 
+L 99.206897 108.258793 
+L 103.27475 109.072244 
+L 108.050056 109.788801 
+L 113.886541 110.42906 
+L 121.137931 110.990968 
+L 130.51168 111.482096 
+L 143.068966 111.901869 
+L 160.57842 112.248557 
+L 165 112.310142 
+L 165 112.310142 
+" clip-path="url(#atune1p-pf672d5e248)" style="fill: none; stroke: #c8102e; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 98.639591 
+L 7.591769 96.669704 
+L 9.183537 94.30837 
+L 10.598443 91.804981 
+L 12.013348 88.837574 
+L 13.428254 85.312142 
+L 14.843159 81.124359 
+L 16.258065 76.169738 
+L 17.67297 70.366831 
+L 19.264739 62.812861 
+L 21.387097 51.465445 
+L 23.509455 40.310429 
+L 24.570634 35.797011 
+L 25.278087 33.512831 
+L 25.985539 31.96005 
+L 26.516129 31.333214 
+L 26.869855 31.185201 
+L 27.223582 31.256352 
+L 27.577308 31.545528 
+L 28.107898 32.377115 
+L 28.638487 33.659078 
+L 29.34594 35.992927 
+L 30.230256 39.727858 
+L 31.645161 46.919821 
+L 35.536151 67.38626 
+L 37.12792 74.307173 
+L 38.542825 79.541415 
+L 39.957731 83.977033 
+L 41.372636 87.714214 
+L 42.787542 90.858967 
+L 44.202447 93.509397 
+L 45.794216 96.00574 
+L 47.385984 98.084433 
+L 49.154616 100.00196 
+L 50.923248 101.590348 
+L 52.868743 103.037201 
+L 54.991101 104.333748 
+L 57.290323 105.480661 
+L 59.94327 106.549219 
+L 62.949944 107.512027 
+L 66.487208 108.396922 
+L 70.555061 109.177128 
+L 75.50723 109.888737 
+L 81.520578 110.516782 
+L 89.125695 111.073528 
+L 98.85317 111.550798 
+L 111.941046 111.957433 
+L 130.51168 112.294827 
+L 158.632925 112.56238 
+L 165 112.601619 
+L 165 112.601619 
+" clip-path="url(#atune1p-pf672d5e248)" style="fill: none; stroke: #12805c; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 110.603283 
+L 12.543938 109.946591 
+L 17.849833 109.197485 
+L 22.094549 108.384919 
+L 25.631813 107.496489 
+L 28.638487 106.529539 
+L 31.291435 105.456067 
+L 33.590656 104.303549 
+L 35.713014 103.000304 
+L 37.658509 101.545579 
+L 39.427141 99.948135 
+L 41.01891 98.229323 
+L 42.610679 96.17915 
+L 44.025584 94.014818 
+L 45.440489 91.457539 
+L 46.855395 88.425091 
+L 48.2703 84.821882 
+L 49.685206 80.54281 
+L 51.100111 75.484659 
+L 52.515017 69.571535 
+L 54.106785 61.902543 
+L 56.406007 49.511344 
+L 58.351502 39.475962 
+L 59.412681 35.157415 
+L 60.120133 33.047071 
+L 60.650723 31.95699 
+L 61.181313 31.331851 
+L 61.535039 31.184999 
+L 61.888765 31.257315 
+L 62.242492 31.547641 
+L 62.773081 32.380885 
+L 63.303671 33.664374 
+L 64.011123 35.999983 
+L 64.895439 39.736585 
+L 66.310345 46.929963 
+L 70.201335 67.39508 
+L 71.793103 74.314694 
+L 73.208009 79.547819 
+L 74.622914 83.982439 
+L 76.03782 87.718763 
+L 77.452725 90.862797 
+L 78.867631 93.51263 
+L 80.459399 96.008424 
+L 82.051168 98.086675 
+L 83.8198 100.00381 
+L 85.588432 101.591887 
+L 87.533927 103.03847 
+L 89.656285 104.334786 
+L 91.955506 105.481507 
+L 94.608454 106.549896 
+L 97.615128 107.512562 
+L 101.152392 108.397335 
+L 105.220245 109.177442 
+L 110.172414 109.888968 
+L 116.185762 110.516948 
+L 123.790879 111.073641 
+L 133.518354 111.550873 
+L 146.606229 111.957479 
+L 165 112.292459 
+L 165 112.292459 
+" clip-path="url(#atune1p-pf672d5e248)" style="fill: none; stroke: #7a3fb5; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #12805c" x="26.931955" y="27.090909" transform="rotate(-0 26.931955 27.090909)">S3</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #1f5fd1" x="51.016992" y="27.090909" transform="rotate(-0 51.016992 27.090909)">S1</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #c8102e" x="60.266975" y="16.454545" transform="rotate(-0 60.266975 16.454545)">S2</text>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #7a3fb5" x="61.595259" y="27.090909" transform="rotate(-0 61.595259 27.090909)">S4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atune1p-pf672d5e248">
+   <rect x="6" y="5" width="159" height="108"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+    <div><p class="ds-t"><b>d</b> <span class="on-pc">All heaters solved together</span><span class="on-ph">Solved together</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Spectra of the photons from the four sources after solving for all the heaters together: the four lines coincide." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 14 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atune2-m83ef17d923" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atune2-m83ef17d923" x="59.125926" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="59.125926" y="195.9" transform="rotate(-0 59.125926 195.9)">−1.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2-m83ef17d923" x="115.533333" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="115.533333" y="195.9" transform="rotate(-0 115.533333 195.9)">−1.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2-m83ef17d923" x="171.940741" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="171.940741" y="195.9" transform="rotate(-0 171.940741 195.9)">−0.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2-m83ef17d923" x="228.348148" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="228.348148" y="195.9" transform="rotate(-0 228.348148 195.9)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2-m83ef17d923" x="284.755556" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="284.755556" y="195.9" transform="rotate(-0 284.755556 195.9)">0.5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="166.3" y="209.921875" transform="rotate(-0 166.3 209.921875)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atune2-matplotlib.axis_2"/>
+   <g>
+    <path d="M 14 182.427964 
+L 51.2703 181.98061 
+L 77.359511 181.455605 
+L 96.672303 180.855264 
+L 111.580423 180.180924 
+L 123.439155 179.435228 
+L 133.264961 178.604895 
+L 141.396663 177.706745 
+L 148.511902 176.700753 
+L 154.610679 175.615094 
+L 160.031813 174.418331 
+L 164.775306 173.136555 
+L 168.841157 171.813981 
+L 172.568187 170.37256 
+L 175.956396 168.825962 
+L 179.005784 167.197841 
+L 181.716352 165.523158 
+L 184.426919 163.591353 
+L 186.798665 161.650247 
+L 189.170412 159.431893 
+L 191.542158 156.88657 
+L 193.575083 154.399842 
+L 195.608009 151.585406 
+L 197.640934 148.392575 
+L 199.67386 144.7636 
+L 201.706785 140.633881 
+L 203.739711 135.933234 
+L 205.772636 130.589017 
+L 207.805562 124.532307 
+L 209.838487 117.708825 
+L 211.871413 110.096704 
+L 214.243159 100.27364 
+L 217.292547 86.544214 
+L 221.019577 69.786402 
+L 222.713682 63.116201 
+L 224.068966 58.634746 
+L 225.085428 55.924892 
+L 226.101891 53.869887 
+L 226.779533 52.89866 
+L 227.457175 52.264715 
+L 228.134816 51.978079 
+L 228.812458 52.043333 
+L 229.4901 52.459433 
+L 230.167742 53.219746 
+L 230.845384 54.312317 
+L 231.861846 56.536192 
+L 232.878309 59.395015 
+L 234.233593 64.038795 
+L 235.927697 70.849787 
+L 238.638265 83.013165 
+L 242.704116 101.356379 
+L 245.075862 111.078627 
+L 247.108788 118.593893 
+L 249.141713 125.320658 
+L 251.174638 131.286035 
+L 253.207564 136.546914 
+L 255.240489 141.173152 
+L 257.273415 145.237345 
+L 259.30634 148.809112 
+L 261.339266 151.952248 
+L 263.372191 154.723624 
+L 265.743938 157.553141 
+L 268.115684 160.012005 
+L 270.48743 162.157114 
+L 273.197998 164.285084 
+L 275.908565 166.123574 
+L 278.957953 167.904723 
+L 282.007341 169.434024 
+L 285.395551 170.890518 
+L 289.122581 172.25163 
+L 293.188432 173.503961 
+L 297.931924 174.721139 
+L 303.014238 175.796399 
+L 309.113014 176.846284 
+L 315.889433 177.779933 
+L 318.6 178.099033 
+L 318.6 178.099033 
+" clip-path="url(#atune2-p8ac2fb2f17)" style="fill: none; stroke: #1f5fd1; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 182.427964 
+L 51.2703 181.98061 
+L 77.359511 181.455605 
+L 96.672303 180.855264 
+L 111.580423 180.180924 
+L 123.439155 179.435228 
+L 133.264961 178.604895 
+L 141.396663 177.706745 
+L 148.511902 176.700753 
+L 154.610679 175.615094 
+L 160.031813 174.418331 
+L 164.775306 173.136555 
+L 168.841157 171.813981 
+L 172.568187 170.37256 
+L 175.956396 168.825962 
+L 179.005784 167.197841 
+L 181.716352 165.523158 
+L 184.426919 163.591353 
+L 186.798665 161.650247 
+L 189.170412 159.431893 
+L 191.542158 156.88657 
+L 193.575083 154.399842 
+L 195.608009 151.585406 
+L 197.640934 148.392575 
+L 199.67386 144.7636 
+L 201.706785 140.633881 
+L 203.739711 135.933234 
+L 205.772636 130.589017 
+L 207.805562 124.532307 
+L 209.838487 117.708825 
+L 211.871413 110.096704 
+L 214.243159 100.27364 
+L 217.292547 86.544214 
+L 221.019577 69.786402 
+L 222.713682 63.116201 
+L 224.068966 58.634746 
+L 225.085428 55.924892 
+L 226.101891 53.869887 
+L 226.779533 52.89866 
+L 227.457175 52.264715 
+L 228.134816 51.978079 
+L 228.812458 52.043333 
+L 229.4901 52.459433 
+L 230.167742 53.219746 
+L 230.845384 54.312317 
+L 231.861846 56.536192 
+L 232.878309 59.395015 
+L 234.233593 64.038795 
+L 235.927697 70.849787 
+L 238.638265 83.013165 
+L 242.704116 101.356379 
+L 245.075862 111.078627 
+L 247.108788 118.593893 
+L 249.141713 125.320658 
+L 251.174638 131.286035 
+L 253.207564 136.546914 
+L 255.240489 141.173152 
+L 257.273415 145.237345 
+L 259.30634 148.809112 
+L 261.339266 151.952248 
+L 263.372191 154.723624 
+L 265.743938 157.553141 
+L 268.115684 160.012005 
+L 270.48743 162.157114 
+L 273.197998 164.285084 
+L 275.908565 166.123574 
+L 278.957953 167.904723 
+L 282.007341 169.434024 
+L 285.395551 170.890518 
+L 289.122581 172.25163 
+L 293.188432 173.503961 
+L 297.931924 174.721139 
+L 303.014238 175.796399 
+L 309.113014 176.846284 
+L 315.889433 177.779933 
+L 318.6 178.099033 
+L 318.6 178.099033 
+" clip-path="url(#atune2-p8ac2fb2f17)" style="fill: none; stroke-dasharray: 8.4,4.2; stroke-dashoffset: 0; stroke: #c8102e; stroke-width: 1.4"/>
+   </g>
+   <g>
+    <path d="M 14 182.427964 
+L 51.2703 181.98061 
+L 77.359511 181.455605 
+L 96.672303 180.855264 
+L 111.580423 180.180924 
+L 123.439155 179.435228 
+L 133.264961 178.604895 
+L 141.396663 177.706745 
+L 148.511902 176.700753 
+L 154.610679 175.615094 
+L 160.031813 174.418331 
+L 164.775306 173.136555 
+L 168.841157 171.813981 
+L 172.568187 170.37256 
+L 175.956396 168.825962 
+L 179.005784 167.197841 
+L 181.716352 165.523158 
+L 184.426919 163.591353 
+L 186.798665 161.650247 
+L 189.170412 159.431893 
+L 191.542158 156.88657 
+L 193.575083 154.399842 
+L 195.608009 151.585406 
+L 197.640934 148.392575 
+L 199.67386 144.7636 
+L 201.706785 140.633881 
+L 203.739711 135.933234 
+L 205.772636 130.589017 
+L 207.805562 124.532307 
+L 209.838487 117.708825 
+L 211.871413 110.096704 
+L 214.243159 100.27364 
+L 217.292547 86.544214 
+L 221.019577 69.786402 
+L 222.713682 63.116201 
+L 224.068966 58.634746 
+L 225.085428 55.924892 
+L 226.101891 53.869887 
+L 226.779533 52.89866 
+L 227.457175 52.264715 
+L 228.134816 51.978079 
+L 228.812458 52.043333 
+L 229.4901 52.459433 
+L 230.167742 53.219746 
+L 230.845384 54.312317 
+L 231.861846 56.536192 
+L 232.878309 59.395015 
+L 234.233593 64.038795 
+L 235.927697 70.849787 
+L 238.638265 83.013165 
+L 242.704116 101.356379 
+L 245.075862 111.078627 
+L 247.108788 118.593893 
+L 249.141713 125.320658 
+L 251.174638 131.286035 
+L 253.207564 136.546914 
+L 255.240489 141.173152 
+L 257.273415 145.237345 
+L 259.30634 148.809112 
+L 261.339266 151.952248 
+L 263.372191 154.723624 
+L 265.743938 157.553141 
+L 268.115684 160.012005 
+L 270.48743 162.157114 
+L 273.197998 164.285084 
+L 275.908565 166.123574 
+L 278.957953 167.904723 
+L 282.007341 169.434024 
+L 285.395551 170.890518 
+L 289.122581 172.25163 
+L 293.188432 173.503961 
+L 297.931924 174.721139 
+L 303.014238 175.796399 
+L 309.113014 176.846284 
+L 315.889433 177.779933 
+L 318.6 178.099033 
+L 318.6 178.099033 
+" clip-path="url(#atune2-p8ac2fb2f17)" style="fill: none; stroke-dasharray: 4.2,4.2; stroke-dashoffset: 0; stroke: #12805c; stroke-width: 1.4"/>
+   </g>
+   <g>
+    <path d="M 14 182.427964 
+L 51.2703 181.98061 
+L 77.359511 181.455605 
+L 96.672303 180.855264 
+L 111.580423 180.180924 
+L 123.439155 179.435228 
+L 133.264961 178.604895 
+L 141.396663 177.706745 
+L 148.511902 176.700753 
+L 154.610679 175.615094 
+L 160.031813 174.418331 
+L 164.775306 173.136555 
+L 168.841157 171.813981 
+L 172.568187 170.37256 
+L 175.956396 168.825962 
+L 179.005784 167.197841 
+L 181.716352 165.523158 
+L 184.426919 163.591353 
+L 186.798665 161.650247 
+L 189.170412 159.431893 
+L 191.542158 156.88657 
+L 193.575083 154.399842 
+L 195.608009 151.585406 
+L 197.640934 148.392575 
+L 199.67386 144.7636 
+L 201.706785 140.633881 
+L 203.739711 135.933234 
+L 205.772636 130.589017 
+L 207.805562 124.532307 
+L 209.838487 117.708825 
+L 211.871413 110.096704 
+L 214.243159 100.27364 
+L 217.292547 86.544214 
+L 221.019577 69.786402 
+L 222.713682 63.116201 
+L 224.068966 58.634746 
+L 225.085428 55.924892 
+L 226.101891 53.869887 
+L 226.779533 52.89866 
+L 227.457175 52.264715 
+L 228.134816 51.978079 
+L 228.812458 52.043333 
+L 229.4901 52.459433 
+L 230.167742 53.219746 
+L 230.845384 54.312317 
+L 231.861846 56.536192 
+L 232.878309 59.395015 
+L 234.233593 64.038795 
+L 235.927697 70.849787 
+L 238.638265 83.013165 
+L 242.704116 101.356379 
+L 245.075862 111.078627 
+L 247.108788 118.593893 
+L 249.141713 125.320658 
+L 251.174638 131.286035 
+L 253.207564 136.546914 
+L 255.240489 141.173152 
+L 257.273415 145.237345 
+L 259.30634 148.809112 
+L 261.339266 151.952248 
+L 263.372191 154.723624 
+L 265.743938 157.553141 
+L 268.115684 160.012005 
+L 270.48743 162.157114 
+L 273.197998 164.285084 
+L 275.908565 166.123574 
+L 278.957953 167.904723 
+L 282.007341 169.434024 
+L 285.395551 170.890518 
+L 289.122581 172.25163 
+L 293.188432 173.503961 
+L 297.931924 174.721139 
+L 303.014238 175.796399 
+L 309.113014 176.846284 
+L 315.889433 177.779933 
+L 318.6 178.099033 
+L 318.6 178.099033 
+" clip-path="url(#atune2-p8ac2fb2f17)" style="fill: none; stroke-dasharray: 1.4,2.8; stroke-dashoffset: 0; stroke: #7a3fb5; stroke-width: 1.4"/>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="228.348148" y="45.388636" transform="rotate(-0 228.348148 45.388636)">S1–S4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atune2-p8ac2fb2f17">
+   <rect x="14" y="9.9" width="304.6" height="173.5"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Spectra of the photons from the four sources after solving for all the heaters together: the four lines coincide." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+L 165 5 
+L 6 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atune2p-m0319168805" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atune2p-m0319168805" x="29.555556" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="29.555556" y="123.85" transform="rotate(-0 29.555556 123.85)">−1.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2p-m0319168805" x="59" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="59" y="123.85" transform="rotate(-0 59 123.85)">−1.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2p-m0319168805" x="88.444444" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="88.444444" y="123.85" transform="rotate(-0 88.444444 123.85)">−0.5</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2p-m0319168805" x="117.888889" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="117.888889" y="123.85" transform="rotate(-0 117.888889 123.85)">0.0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atune2p-m0319168805" x="147.333333" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="147.333333" y="123.85" transform="rotate(-0 147.333333 123.85)">0.5</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="85.5" y="135.45925" transform="rotate(-0 85.5 135.45925)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atune2p-matplotlib.axis_2"/>
+   <g>
+    <path d="M 6 112.394929 
+L 29.699666 112.030393 
+L 45.086763 111.585054 
+L 55.875417 111.062577 
+L 63.83426 110.469003 
+L 70.024472 109.799279 
+L 74.976641 109.055581 
+L 79.044494 108.236804 
+L 82.581758 107.304356 
+L 85.588432 106.285718 
+L 88.241379 105.150764 
+L 90.540601 103.927976 
+L 92.662959 102.540585 
+L 94.608454 100.986801 
+L 96.377086 99.275209 
+L 97.968854 97.42827 
+L 99.560623 95.219395 
+L 100.975528 92.882131 
+L 102.390434 90.11551 
+L 103.805339 86.830926 
+L 105.220245 82.927556 
+L 106.63515 78.299088 
+L 108.050056 72.850649 
+L 109.464961 66.533719 
+L 111.233593 57.525387 
+L 114.770857 38.904991 
+L 115.832036 34.731889 
+L 116.539488 32.748499 
+L 117.070078 31.765737 
+L 117.600667 31.254623 
+L 117.954394 31.185582 
+L 118.30812 31.335699 
+L 118.661846 31.702574 
+L 119.192436 32.645707 
+L 119.899889 34.581875 
+L 120.784205 37.928818 
+L 121.845384 42.939925 
+L 123.967742 54.398403 
+L 126.0901 65.461971 
+L 127.681869 72.659599 
+L 129.096774 78.13581 
+L 130.51168 82.789496 
+L 131.926585 86.7147 
+L 133.341491 90.017701 
+L 134.756396 92.799645 
+L 136.348165 95.416838 
+L 137.939933 97.592898 
+L 139.531702 99.413357 
+L 141.300334 101.101378 
+L 143.245829 102.634729 
+L 145.368187 104.004786 
+L 147.667408 105.213118 
+L 150.143493 106.268186 
+L 152.973304 107.236924 
+L 156.333704 108.143184 
+L 160.224694 108.952785 
+L 164.823137 109.676359 
+L 165 109.700262 
+L 165 109.700262 
+" clip-path="url(#atune2p-pf672d5e248)" style="fill: none; stroke: #1f5fd1; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 112.394929 
+L 29.699666 112.030393 
+L 45.086763 111.585054 
+L 55.875417 111.062577 
+L 63.83426 110.469003 
+L 70.024472 109.799279 
+L 74.976641 109.055581 
+L 79.044494 108.236804 
+L 82.581758 107.304356 
+L 85.588432 106.285718 
+L 88.241379 105.150764 
+L 90.540601 103.927976 
+L 92.662959 102.540585 
+L 94.608454 100.986801 
+L 96.377086 99.275209 
+L 97.968854 97.42827 
+L 99.560623 95.219395 
+L 100.975528 92.882131 
+L 102.390434 90.11551 
+L 103.805339 86.830926 
+L 105.220245 82.927556 
+L 106.63515 78.299088 
+L 108.050056 72.850649 
+L 109.464961 66.533719 
+L 111.233593 57.525387 
+L 114.770857 38.904991 
+L 115.832036 34.731889 
+L 116.539488 32.748499 
+L 117.070078 31.765737 
+L 117.600667 31.254623 
+L 117.954394 31.185582 
+L 118.30812 31.335699 
+L 118.661846 31.702574 
+L 119.192436 32.645707 
+L 119.899889 34.581875 
+L 120.784205 37.928818 
+L 121.845384 42.939925 
+L 123.967742 54.398403 
+L 126.0901 65.461971 
+L 127.681869 72.659599 
+L 129.096774 78.13581 
+L 130.51168 82.789496 
+L 131.926585 86.7147 
+L 133.341491 90.017701 
+L 134.756396 92.799645 
+L 136.348165 95.416838 
+L 137.939933 97.592898 
+L 139.531702 99.413357 
+L 141.300334 101.101378 
+L 143.245829 102.634729 
+L 145.368187 104.004786 
+L 147.667408 105.213118 
+L 150.143493 106.268186 
+L 152.973304 107.236924 
+L 156.333704 108.143184 
+L 160.224694 108.952785 
+L 164.823137 109.676359 
+L 165 109.700262 
+L 165 109.700262 
+" clip-path="url(#atune2p-pf672d5e248)" style="fill: none; stroke-dasharray: 6.6,3.3; stroke-dashoffset: 0; stroke: #c8102e; stroke-width: 1.1"/>
+   </g>
+   <g>
+    <path d="M 6 112.394929 
+L 29.699666 112.030393 
+L 45.086763 111.585054 
+L 55.875417 111.062577 
+L 63.83426 110.469003 
+L 70.024472 109.799279 
+L 74.976641 109.055581 
+L 79.044494 108.236804 
+L 82.581758 107.304356 
+L 85.588432 106.285718 
+L 88.241379 105.150764 
+L 90.540601 103.927976 
+L 92.662959 102.540585 
+L 94.608454 100.986801 
+L 96.377086 99.275209 
+L 97.968854 97.42827 
+L 99.560623 95.219395 
+L 100.975528 92.882131 
+L 102.390434 90.11551 
+L 103.805339 86.830926 
+L 105.220245 82.927556 
+L 106.63515 78.299088 
+L 108.050056 72.850649 
+L 109.464961 66.533719 
+L 111.233593 57.525387 
+L 114.770857 38.904991 
+L 115.832036 34.731889 
+L 116.539488 32.748499 
+L 117.070078 31.765737 
+L 117.600667 31.254623 
+L 117.954394 31.185582 
+L 118.30812 31.335699 
+L 118.661846 31.702574 
+L 119.192436 32.645707 
+L 119.899889 34.581875 
+L 120.784205 37.928818 
+L 121.845384 42.939925 
+L 123.967742 54.398403 
+L 126.0901 65.461971 
+L 127.681869 72.659599 
+L 129.096774 78.13581 
+L 130.51168 82.789496 
+L 131.926585 86.7147 
+L 133.341491 90.017701 
+L 134.756396 92.799645 
+L 136.348165 95.416838 
+L 137.939933 97.592898 
+L 139.531702 99.413357 
+L 141.300334 101.101378 
+L 143.245829 102.634729 
+L 145.368187 104.004786 
+L 147.667408 105.213118 
+L 150.143493 106.268186 
+L 152.973304 107.236924 
+L 156.333704 108.143184 
+L 160.224694 108.952785 
+L 164.823137 109.676359 
+L 165 109.700262 
+L 165 109.700262 
+" clip-path="url(#atune2p-pf672d5e248)" style="fill: none; stroke-dasharray: 3.3,3.3; stroke-dashoffset: 0; stroke: #12805c; stroke-width: 1.1"/>
+   </g>
+   <g>
+    <path d="M 6 112.394929 
+L 29.699666 112.030393 
+L 45.086763 111.585054 
+L 55.875417 111.062577 
+L 63.83426 110.469003 
+L 70.024472 109.799279 
+L 74.976641 109.055581 
+L 79.044494 108.236804 
+L 82.581758 107.304356 
+L 85.588432 106.285718 
+L 88.241379 105.150764 
+L 90.540601 103.927976 
+L 92.662959 102.540585 
+L 94.608454 100.986801 
+L 96.377086 99.275209 
+L 97.968854 97.42827 
+L 99.560623 95.219395 
+L 100.975528 92.882131 
+L 102.390434 90.11551 
+L 103.805339 86.830926 
+L 105.220245 82.927556 
+L 106.63515 78.299088 
+L 108.050056 72.850649 
+L 109.464961 66.533719 
+L 111.233593 57.525387 
+L 114.770857 38.904991 
+L 115.832036 34.731889 
+L 116.539488 32.748499 
+L 117.070078 31.765737 
+L 117.600667 31.254623 
+L 117.954394 31.185582 
+L 118.30812 31.335699 
+L 118.661846 31.702574 
+L 119.192436 32.645707 
+L 119.899889 34.581875 
+L 120.784205 37.928818 
+L 121.845384 42.939925 
+L 123.967742 54.398403 
+L 126.0901 65.461971 
+L 127.681869 72.659599 
+L 129.096774 78.13581 
+L 130.51168 82.789496 
+L 131.926585 86.7147 
+L 133.341491 90.017701 
+L 134.756396 92.799645 
+L 136.348165 95.416838 
+L 137.939933 97.592898 
+L 139.531702 99.413357 
+L 141.300334 101.101378 
+L 143.245829 102.634729 
+L 145.368187 104.004786 
+L 147.667408 105.213118 
+L 150.143493 106.268186 
+L 152.973304 107.236924 
+L 156.333704 108.143184 
+L 160.224694 108.952785 
+L 164.823137 109.676359 
+L 165 109.700262 
+L 165 109.700262 
+" clip-path="url(#atune2p-pf672d5e248)" style="fill: none; stroke-dasharray: 1.1,2.2; stroke-dashoffset: 0; stroke: #7a3fb5; stroke-width: 1.1"/>
+   </g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #1b1e24" x="117.888889" y="27.090909" transform="rotate(-0 117.888889 27.090909)">S1–S4</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atune2p-pf672d5e248">
+   <rect x="6" y="5" width="159" height="108"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+  </div>
+  <figcaption class="pf-cap"><b>Four sources on one chip.</b> <b>a</b>, Temperature rise at the waveguides, with the shift of each ring. <b>b</b>, Shift of ring S1 in percent of the shift of S2, for a chip on thermal paste (2 × 10⁴ W/m²K), on a thin bond (1.5 × 10⁵ W/m²K) and on an ideal heat sink. <b>c</b>, <b>d</b>, Spectra of the signal photons from the four sources after tuning.</figcaption>
+</figure>
 
 <h2 class="ds-h">Squeezed light</h2>
 <p>Loss erases squeezing, so the signal and idler light has to leave the ring before it is absorbed or scattered; the fraction that leaves is the escape efficiency. The squeezer of <a href="https://doi.org/10.1038/s41566-026-01868-5">Jia et al. 2026</a> couples the pump critically through one interferometer and strongly over-couples the signal and idler through a second one, and an auxiliary ring tunes the idler resonance.</p>
