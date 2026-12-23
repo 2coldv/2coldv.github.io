@@ -44,6 +44,16 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   preload = faces.map { |f| %(<link rel="preload" href="#{base}/assets/fonts/roboto/roboto-#{f}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>) }.join("\n")
   doc.output = doc.output.sub('<link rel="stylesheet"', %(#{preload}\n<link rel="stylesheet"))
 
+  # A long title: on a computer it breaks before the words given as title_break in the page's front matter, so the first
+  # line carries a whole phrase. On narrower screens the browser breaks it into even lines (custom.css, .tl).
+  if (rest = doc.data["title_break"])
+    doc.output = doc.output.sub(%r{(<h1 class="post-title">)\s*(.*?)\s*(</h1>)}m) do |tag|
+      open, title, close = $1, $2, $3
+      at = title.rindex(rest)
+      at ? %(#{open}<span class="tl">#{title[0...at].rstrip}</span> <span class="tl">#{title[at..]}</span>#{close}) : tag
+    end
+  end
+
   # Pictures: the build already makes WebP copies of everything in assets/img (NAME-480/-800/-1400.webp, never larger
   # than the original), several times smaller than the PNG or JPEG the pages name. Each such picture is offered to the
   # browser as WebP, with the original as the fallback for a browser that cannot read WebP. The list thumbnails
