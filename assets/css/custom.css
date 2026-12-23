@@ -2135,48 +2135,15 @@ a:hover > .arr {
   font-size: 1.22em;
 }
 
-/* Chip layout with one group of rings outlined: the label sits above the picture, the outline is drawn over it. */
+/* A figure that is one picture, as wide as the text. */
 ul.ap-list + .ds-fig {
   margin-top: 1.8rem;
 }
-.ly {
-  position: relative;
-}
-.ly img {
+.ds-fig > img,
+.ds-fig > .wp > img {
   display: block;
   width: 100%;
   height: auto;
-}
-.ly svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.ly path {
-  fill: none;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.ly .ly-w {
-  stroke: #fff;
-  stroke-width: 4.5px;
-}
-.ly .ly-r {
-  stroke: #e3202a;
-  stroke-width: 2px;
-  stroke-dasharray: 7 4;
-}
-.ly-t {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-}
-.ly-t span {
-  width: 1.5rem;
-  border-top: 2px dashed #e3202a;
 }
 /* Phones: the panels of a figure stay two to a row. Each has its own phone drawing with larger text; .on-ph and .on-pc pick one. */
 .post .on-ph {
