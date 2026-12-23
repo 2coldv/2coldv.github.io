@@ -40,8 +40,8 @@ I aim to build scalable, manufacturable photonic chips for quantum computing and
     <h3 class="pj-t"><a href="{{ '/projects/ingap/' | relative_url }}"><span class="pj-tx">InGaP Nonlinear Devices</span></a></h3>
   </div>
   <div class="pc-i">
-    <a class="pj-imglink" href="{{ '/projects/finfet-tid/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-finfet-cover.jpg' | relative_url }}" alt="Illustration of Earth, a satellite on its orbit, and a bulk FinFET with a grounded plate beside the fin, with radiation arriving from space"></a>
-    <h3 class="pj-t"><a href="{{ '/projects/finfet-tid/' | relative_url }}"><span class="pj-tx">FinFET TID Leakage Suppression</span></a></h3>
+    <a class="pj-imglink" href="{{ '/projects/microring-resonators/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ring-cover.jpg' | relative_url }}" alt="Illustration of the SiN photonic chip seen from above, drawn from its layout"></a>
+    <h3 class="pj-t"><a href="{{ '/projects/microring-resonators/' | relative_url }}"><span class="pj-tx">SiN Photonic Integrated Circuit</span></a></h3>
   </div>
 </div>
 <script defer src="{{ '/assets/js/covers.js' | relative_url }}"></script>
