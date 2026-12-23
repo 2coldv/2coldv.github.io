@@ -988,96 +988,6 @@ padding-top: 1.2rem;
 border-top: 1px solid var(--global-divider-color);
 color: var(--global-text-color-light);
 }
-.fz-btn {
-display: none;
-}
-@media (max-width: 767px) {
-.fz-able {
-cursor: zoom-in;
-}
-.fz-btn {
-display: flex;
-align-items: center;
-gap: 0.35rem;
-width: max-content;
-margin: 0 0 0.45rem auto;
-justify-self: end;
-padding: 0.2rem 0.65rem;
-border: 1px solid #d9dde4;
-border-radius: 999px;
-background: #fff;
-color: var(--global-text-color-light);
-font: inherit;
-font-size: 0.85rem;
-line-height: 1.5;
-}
-.fz-btn span {
-color: inherit;
-}
-}
-html.fz-lock {
-overflow: hidden;
-}
-.fz-ov {
-position: fixed;
-inset: 0;
-z-index: 3000;
-display: flex;
-flex-direction: column;
-background: #fff;
-}
-.fz-bar {
-flex: none;
-display: flex;
-align-items: center;
-justify-content: space-between;
-padding: 0.35rem 0.4rem 0.35rem 1rem;
-border-bottom: 1px solid var(--global-divider-color);
-font-size: var(--fs-small);
-}
-.fz-bar span {
-color: var(--global-text-color-light);
-}
-.fz-close {
-width: 2.8rem;
-height: 2.8rem;
-padding: 0;
-border: 0;
-background: none;
-color: var(--global-text-color);
-font-size: 1.4rem;
-}
-.fz-scroll {
-flex: 1;
-overflow: auto;
--webkit-overflow-scrolling: touch;
-}
-.fz-scroll iframe {
-display: block;
-width: 930px;
-height: 70vh;
-border: 0;
-opacity: 0;
-}
-html.fz-frame body {
-padding: 0.9rem 0 0 !important;
-}
-.fz-frame .fz-path > *:not(.fz-path):not(.fz-target) {
-display: none !important;
-}
-.fz-frame .fz-path,
-.fz-frame .fz-target {
-margin-top: 0 !important;
-padding-top: 0 !important;
-border: 0 !important;
-}
-.fz-frame .post.fz-path {
-margin-top: -2.1rem !important;
-}
-.fz-frame .fz-target figcaption,
-.fz-frame .fz-btn {
-display: none !important;
-}
 @media (min-width: 576px) {
 .navbar .dropdown-menu {
 min-width: 0;
@@ -2084,7 +1994,7 @@ height: 6px;
 font-size: 0.75em;
 line-height: 0;
 }
-}</style>    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script> <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Chanseung</span> Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-interests/">Research Interests </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">Projects </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/research/">Research projects</a> <a class="dropdown-item " href="/projects/academic/">Academic projects</a> </div> </li> <li class="nav-item active"> <a class="nav-link" href="/notes/">Notes <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/contact/">Contact </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header><script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Notes</h1> <p class="post-description"></p> </header> <article> <p>New to photonic integrated circuits? These notes walk through the physics step by step, with pictures before equations.</p> <div class="nl"> <div class="pj-row"> <a class="pj-imglink" href="/notes/ring-resonators/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-ring-resonators.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/ring-resonators/"><span class="pj-tx">Ring resonators and critical coupling</span></a></h3> <p class="pj-d">What a ring resonator does, what critical coupling means, and where its condition comes from.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/mzi/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-mzi.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/mzi/"><span class="pj-tx">Mach–Zehnder interferometers: MZI and AMZI</span></a></h3> <p class="pj-d">How an MZI switches light between two outputs, what the phase shifter does, and how unequal arms make it depend on wavelength.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/lithium-niobate/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-lithium-niobate.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/lithium-niobate/"><span class="pj-tx">Lithium niobate as a χ⁽²⁾ material: x-cut and z-cut</span></a></h3> <p class="pj-d">Why one crystal axis decides everything: which polarizations mix (the d-matrix), how domains are flipped, and what changes between an x-cut and a z-cut chip.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/quantum-frequency-conversion/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-quantum-frequency-conversion.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/quantum-frequency-conversion/"><span class="pj-tx">Quantum frequency conversion: how a single photon changes color</span></a></h3> <p class="pj-d">Why quantum networks need it, how a strong pump turns a χ⁽²⁾ waveguide into a beam splitter between two colors, and the equations behind full conversion.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/squeezed-light/"><span class="pj-tx">What is squeezed light? Picture the waves, then write the equations</span></a></h3> <p class="pj-d">Noise as a cloud: the round vacuum cloud, the squeezed ellipse, how an OPA makes it slice by slice, how a homodyne detector reads it, and how loss limits it.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/why-squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-why-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/why-squeezed-light/"><span class="pj-tx">Why squeezed light? Catch a gravitational wave</span></a></h3> <p class="pj-d">A short game in four steps: watch a detector mirror move, see why ordinary laser light hides a weak wave, then switch on squeezed light.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/measuring-squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-measuring-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/measuring-squeezed-light/"><span class="pj-tx">Measuring squeezed light on a chip</span></a></h3> <p class="pj-d">A simulated thin-film lithium niobate chip that makes squeezed vacuum and measures it with an on-chip balanced homodyne detector.</p> </div> </div> </div> <p class="nl-more">More coming soon!</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Chanseung Lee. </div> </footer> <script>
+}</style>   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script> <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Chanseung</span> Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-interests/">Research Interests </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">Projects </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/research/">Research projects</a> <a class="dropdown-item " href="/projects/academic/">Academic projects</a> </div> </li> <li class="nav-item active"> <a class="nav-link" href="/notes/">Notes <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/contact/">Contact </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header><script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Notes</h1> <p class="post-description"></p> </header> <article> <p>New to photonic integrated circuits? These notes walk through the physics step by step, with pictures before equations.</p> <div class="nl"> <div class="pj-row"> <a class="pj-imglink" href="/notes/ring-resonators/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-ring-resonators.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/ring-resonators/"><span class="pj-tx">Ring resonators and critical coupling</span></a></h3> <p class="pj-d">What a ring resonator does, what critical coupling means, and where its condition comes from.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/mzi/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-mzi.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/mzi/"><span class="pj-tx">Mach–Zehnder interferometers: MZI and AMZI</span></a></h3> <p class="pj-d">How an MZI switches light between two outputs, what the phase shifter does, and how unequal arms make it depend on wavelength.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/lithium-niobate/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-lithium-niobate.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/lithium-niobate/"><span class="pj-tx">Lithium niobate as a χ⁽²⁾ material: x-cut and z-cut</span></a></h3> <p class="pj-d">Why one crystal axis decides everything: which polarizations mix (the d-matrix), how domains are flipped, and what changes between an x-cut and a z-cut chip.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/quantum-frequency-conversion/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-quantum-frequency-conversion.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/quantum-frequency-conversion/"><span class="pj-tx">Quantum frequency conversion: how a single photon changes color</span></a></h3> <p class="pj-d">Why quantum networks need it, how a strong pump turns a χ⁽²⁾ waveguide into a beam splitter between two colors, and the equations behind full conversion.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/squeezed-light/"><span class="pj-tx">What is squeezed light? Picture the waves, then write the equations</span></a></h3> <p class="pj-d">Noise as a cloud: the round vacuum cloud, the squeezed ellipse, how an OPA makes it slice by slice, how a homodyne detector reads it, and how loss limits it.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/why-squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-why-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/why-squeezed-light/"><span class="pj-tx">Why squeezed light? Catch a gravitational wave</span></a></h3> <p class="pj-d">A short game in four steps: watch a detector mirror move, see why ordinary laser light hides a weak wave, then switch on squeezed light.</p> </div> </div> <div class="pj-row"> <a class="pj-imglink" href="/notes/measuring-squeezed-light/" tabindex="-1" aria-hidden="true"><img class="pj-img pj-draw" src="/assets/img/note-measuring-squeezed-light.webp" width="736" height="460" alt=""></a> <div> <h3 class="pj-t"><a href="/notes/measuring-squeezed-light/"><span class="pj-tx">Measuring squeezed light on a chip</span></a></h3> <p class="pj-d">A simulated thin-film lithium niobate chip that makes squeezed vacuum and measures it with an on-chip balanced homodyne detector.</p> </div> </div> </div> <p class="nl-more">More coming soon!</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Chanseung Lee. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -2219,8 +2129,7 @@ line-height: 0;
       }
     }
   });
-});</script>    <script>!function(){function e(){c&&(c.remove(),c=null,r.classList.remove("fz-lock"))}function t(e){function t(){try{var e=a.contentDocument.querySelector(".fz-target");e&&(a.style.height=Math.ceil(e.getBoundingClientRect().bottom+24)+"px")}catch(e){}a.style.opacity="1"}if(!c){(c=document.createElement("div")).className="fz-ov",c.setAttribute("role","dialog"),c.setAttribute("aria-modal","true"),c.setAttribute("aria-label","Enlarged figure"),c.innerHTML='<div class="fz-bar"><span>Swipe to move around, pinch to zoom</span><button type="button" class="fz-close" aria-label="Close"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div class="fz-scroll"><iframe title="Enlarged figure" scrolling="no"></iframe></div>';var a=c.querySelector("iframe");a.addEventListener("load",function(){t(),setTimeout(t,700)}),a.src=location.pathname+"?figzoom="+e,c.querySelector(".fz-close").addEventListener("click",function(){history.back()}),document.body.appendChild(c),r.classList.add("fz-lock"),history.pushState({figzoom:e},"")}}var a=".post .pf, .post .cf, .post .ds-fig, .post .sv-fig, .post .lg .rp-figs, .post .ap-qo",o=Array.prototype.slice.call(document.querySelectorAll(a));if(o.length){var r=document.documentElement,i=/[?&]figzoom=(\d+)/.exec(location.search);if(i){var n=o[parseInt(i[1],10)];if(!n)return;r.classList.add("fz-frame"),n.classList.add("fz-target");for(var s=n.parentElement;s&&s!==r;s=s.parentElement)s.classList.add("fz-path")}else{var l=window.matchMedia("(max-width: 767px)"),c=null;window.addEventListener("popstate",e),document.addEventListener("keydown",function(e){"Escape"===e.key&&c&&history.back()}),o.forEach(function(e,a){e.classList.add("fz-able");var o=document.createElement("button");o.type="button",o.className="fz-btn",o.setAttribute("aria-label","Enlarge figure"),o.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg><span>Enlarge</span>',e.insertBefore(o,e.firstChild),e.addEventListener("click",function(e){l.matches&&!e.target.closest("a")&&t(a)})})}}}();</script>
-<script>// The number goes in the footer after the copyright line; if the counter cannot be reached the footer stays as it is.
+});</script>    <script>// The number goes in the footer after the copyright line; if the counter cannot be reached the footer stays as it is.
 !function(){var t="https://chanseunglee.goatcounter.com";window.goatcounter={path:"/",title:"Chanseung Lee"};var e=document.createElement("script");e.async=!0,e.src="https://gc.zgo.at/count.js",e.setAttribute("data-goatcounter",t+"/count"),document.head.appendChild(e),window.fetch&&fetch(t+"/counter/TOTAL.json").then(function(t){return t.ok?t.json():null}).then(function(t){if(t&&null!=t.count){var e=document.querySelector("footer[role='contentinfo'] .container");if(e&&!e.querySelector(".ft-visits")){
 // "© Copyright 2026 Chanseung Lee." becomes "© Copyright 2026 Chanseung Lee · 1,234 visitors"
 var n=e.lastChild;n&&3===n.nodeType&&(n.nodeValue=n.nodeValue.replace(/\.?\s*$/,""));var o=document.createElement("span");o.className="ft-visits",o.textContent=" \xb7 "+t.count+" visitors",e.appendChild(o)}}}).catch(function(){})}();</script>

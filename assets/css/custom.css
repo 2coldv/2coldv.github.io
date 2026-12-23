@@ -986,7 +986,6 @@ ul.ex-desc li + li {
   }
 }
 /* Design project, gap-sweep table: plain rows, numbers in line, no wider than the text. */
-/* In the enlarged view on phones the plot takes the whole frame. */
 .ds-t b {
   margin-right: 0.45rem;
 }
@@ -1072,100 +1071,6 @@ ul.ex-desc li + li {
   padding-top: 1.2rem;
   border-top: 1px solid var(--global-divider-color);
   color: var(--global-text-color-light);
-}
-
-/* Enlarged figures on phones (assets/js/figzoom.js). A small button sits above each figure, at the right. */
-.fz-btn {
-  display: none;
-}
-@media (max-width: 767px) {
-  .fz-able {
-    cursor: zoom-in;
-  }
-  .fz-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    width: max-content;
-    margin: 0 0 0.45rem auto;
-    justify-self: end;
-    padding: 0.2rem 0.65rem;
-    border: 1px solid #d9dde4;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--global-text-color-light);
-    font: inherit;
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-  .fz-btn span {
-    color: inherit;
-  }
-}
-html.fz-lock {
-  overflow: hidden;
-}
-.fz-ov {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-}
-.fz-bar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.35rem 0.4rem 0.35rem 1rem;
-  border-bottom: 1px solid var(--global-divider-color);
-  font-size: var(--fs-small);
-}
-.fz-bar span {
-  color: var(--global-text-color-light);
-}
-.fz-close {
-  width: 2.8rem;
-  height: 2.8rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--global-text-color);
-  font-size: 1.4rem;
-}
-.fz-scroll {
-  flex: 1;
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.fz-scroll iframe {
-  display: block;
-  width: 930px;
-  height: 70vh;
-  border: 0;
-  opacity: 0;
-}
-/* Inside the frame: only the chosen figure is left on the page, without its caption (the caption stays on the page behind). */
-html.fz-frame body {
-  padding: 0.9rem 0 0 !important;
-}
-.fz-frame .fz-path > *:not(.fz-path):not(.fz-target) {
-  display: none !important;
-}
-.fz-frame .fz-path,
-.fz-frame .fz-target {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-  border: 0 !important;
-}
-/* The theme's top margin on the page container cannot be switched off from here, so the page is pulled up by most of it. */
-.fz-frame .post.fz-path {
-  margin-top: -2.1rem !important;
-}
-.fz-frame .fz-target figcaption,
-.fz-frame .fz-btn {
-  display: none !important;
 }
 
 /* Projects menu (wide screens): as wide as its longest entry, so no empty space is left of the right-aligned text. */
