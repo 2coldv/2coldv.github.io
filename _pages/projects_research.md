@@ -26,20 +26,11 @@ nav: false
   </div>
 
   <div class="pj-row">
-    <a class="pj-imglink" href="{{ '/projects/microring-characterization/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/meas-chip.jpg' | relative_url }}" alt="The Si₃N₄ chip on the measurement stage"></a>
+    <a class="pj-imglink" href="{{ '/projects/microring-resonators/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ring-cover.jpg' | relative_url }}" alt="Illustration of the SiN tape-out chip seen from above"></a>
     <div>
-      <h3 class="pj-t"><a href="{{ '/projects/microring-characterization/' | relative_url }}"><span class="pj-tx">Characterization of SiN Microring Resonators</span></a></h3>
-      <p class="pj-m">SNU, Q-SPIN Lab · 2026</p>
-      <p class="pj-d">Measured the transmission of a racetrack resonator and a coupled double ring on the Si₃N₄ chip in the 1550 nm band.</p>
-    </div>
-  </div>
-
-  <div class="pj-row">
-    <a class="pj-imglink" href="{{ '/projects/microring-design/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-layout.png' | relative_url }}" alt="Layout of the LIGENTEC SiN tape-out chip"></a>
-    <div>
-      <h3 class="pj-t"><a href="{{ '/projects/microring-design/' | relative_url }}"><span class="pj-tx">Design and Simulation of SiN Microring Photon-Pair Sources</span></a></h3>
-      <p class="pj-m">KAIST, Q-SPIN Lab · 2026</p>
-      <p class="pj-d">Studied spontaneous four-wave mixing in Si₃N₄ microrings and how ring–bus coupling sets the resonance Q and the pair generation rate.</p>
+      <h3 class="pj-t"><a href="{{ '/projects/microring-resonators/' | relative_url }}"><span class="pj-tx">SiN Microring Resonators: Design, Simulation and Measurement</span></a></h3>
+      <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2026</p>
+      <p class="pj-d">Designed photon-pair rings on a SiN tape-out, simulated the critical-coupling gap of its squeezed-light rings, and compared a measured double ring with simulation.</p>
     </div>
   </div>
 
