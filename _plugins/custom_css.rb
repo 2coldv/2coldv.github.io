@@ -18,6 +18,15 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   ink = "#{base}/assets/js/nav-menu.js?v=#{stamp}"
   doc.output = doc.output.sub("</head>", %(<link rel="stylesheet" href="#{href}">\n#{notes}<script defer src="#{src}"></script>\n<script defer src="#{visits}"></script>\n<script defer src="#{ink}"></script>\n</head>))
 
+  # The next page is fetched while the visitor is still pointing at its link (on a phone, as the finger touches it), so it
+  # opens almost at once. Browsers with speculation rules do this by themselves; the script does it in the others, whose
+  # own cache then has the page. Only pages of this site, no PDFs. Fetching does not run a page, so no visit is counted.
+  ahead = <<~'HTML'
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script>
+    <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script>
+  HTML
+  doc.output = doc.output.sub("</head>") { "#{ahead}</head>" }
+
   # The space above the page: the theme's progress-bar script sets it to the top bar's real height, but only after the
   # page has finished loading, so every page's content moved a moment after it appeared (2 px down on a computer, where
   # the stylesheet reserves 57 px for a 59 px bar; up to 17 px up on a phone). This measures the bar the same way as
