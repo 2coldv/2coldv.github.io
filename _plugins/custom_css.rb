@@ -34,14 +34,14 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
   # Roboto comes from this site (assets/fonts/roboto, with the @font-face rules in custom.css), not from Google Fonts.
   # The theme's Google stylesheet draws text in a fallback font and then swaps Roboto in, which showed as a change of
   # typeface on every load; its other two families (Roboto Slab, Material Icons) are not used on this site.
-  # The four weights every page's first screen uses are fetched before the stylesheets, so they are there when the
-  # text is first drawn; the math and arrow characters' files are fetched early only on pages that contain them.
+  # One file holds every weight, so bold text appears with the rest. It is fetched before anything else, so it is there
+  # when the text is first drawn; the math and arrow characters' files are fetched early only on pages that contain them.
   doc.output = doc.output.sub(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/, "")
-  faces = %w[latin-400 latin-500 latin-300 latin-700]
+  faces = %w[latin]
   text = doc.output.gsub(/<script.*?<\/script>|<style.*?<\/style>|<[^>]+>/m, " ")
-  faces << "math-400" if text.match?(/[Α-Ωα-ω⁰-ₜ∀-∑∓∔∖-⋿⟨⟩]/)
-  faces << "symbols-400" if text.match?(/[←→↔-⇿]/)
-  preload = faces.map { |f| %(<link rel="preload" href="#{base}/assets/fonts/roboto/roboto-#{f}-normal.woff2" as="font" type="font/woff2" crossorigin>) }.join("\n")
+  faces << "math" if text.match?(/[Α-Ωα-ω⁰-ₜ∀-∑∓∔∖-⋿⟨⟩]/)
+  faces << "symbols" if text.match?(/[←→↔-⇿]/)
+  preload = faces.map { |f| %(<link rel="preload" href="#{base}/assets/fonts/roboto/roboto-#{f}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>) }.join("\n")
   doc.output = doc.output.sub('<link rel="stylesheet"', %(#{preload}\n<link rel="stylesheet"))
 
   # Pictures: the build already makes WebP copies of everything in assets/img (NAME-480/-800/-1400.webp, never larger

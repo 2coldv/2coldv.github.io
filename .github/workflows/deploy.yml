@@ -99,8 +99,8 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-      - name: Put the styles inside the pages ⚡
-        run: node bin/inline_css.js _site
+      - name: Finish the pages ⚡
+        run: node bin/finish_pages.js _site
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
