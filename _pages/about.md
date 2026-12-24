@@ -26,7 +26,7 @@ latest_posts:
 Hello, I'm a senior at [Kyung Hee University](https://www.khu.ac.kr/eng/user/main/view.do), South Korea, interested in integrated photonics, photonic quantum computing, and optical I/O. I started my research at [KAIST](https://www.kaist.ac.kr/en/) in Prof. Donguk Nam's [Q-SPIN Lab](https://donguknam.com/).
 {: .intro}
 
-I aim to build scalable, manufacturable photonic chips for quantum computing and optical I/O in AI hardware.
+I aim to build scalable, manufacturable photonic chips for quantum computing and optical I/O in AI hardware. Feel free to [reach out](mailto:cslee20a@gmail.com)!
 {: .intro}
 
 <h2 id="research-projects" class="pc-h"><a href="{{ '/projects/research/' | relative_url }}">Research projects<span class="arr" aria-hidden="true"></span></a></h2>
