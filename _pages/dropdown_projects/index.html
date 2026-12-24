@@ -1912,12 +1912,14 @@ display: block;
 grid-template-columns: repeat(2, minmax(0, 1fr));
 gap: 0.9rem 0.6rem;
 }
-.post .lg .rp-duo .rp-title {
+.post .lg .rp-duo .rp-title,
+.post .lg .rp-duo .rp-abh {
 margin: 0 0 0.3rem;
 font-size: 0.72rem;
 white-space: nowrap;
 }
-.post .lg .rp-duo .rp-title b {
+.post .lg .rp-duo .rp-title b,
+.post .lg .rp-duo .rp-abh b {
 margin-right: 0.25rem;
 }
 .post .lg .rp-duo #qfcp .qh {
@@ -1934,8 +1936,14 @@ font-size: 0.72rem;
 width: 150px;
 margin-top: 0.4rem;
 }
+.post .lg .rp-modes.rp-pair {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 0.45rem;
+}
 .post .lg .rp-trio figcaption,
-.post .lg .rp-trio figcaption b {
+.post .lg .rp-trio figcaption b,
+.post .lg .rp-pair figcaption,
+.post .lg .rp-pair figcaption b {
 font-size: 0.62rem;
 }
 .post .lg .gq .np {
