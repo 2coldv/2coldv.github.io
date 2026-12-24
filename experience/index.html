@@ -320,9 +320,6 @@ max-width: var(--text-w);
 .post .lg .rp-item {
 grid-template-columns: minmax(0, 1fr);
 }
-.post article:has(.c-center) {
-max-width: none;
-}
 }
 .post-header {
 display: flex;
@@ -520,67 +517,6 @@ padding-left: 1.15rem;
 }
 ul.ex-desc li + li {
 margin-top: 0.3rem;
-}
-.post:has(.c-center) .post-header {
-display: none;
-}
-.c-center {
-display: grid;
-justify-items: center;
-text-align: center;
-gap: 20px;
-padding: 72px 0 40px;
-}
-.c-eye {
-color: var(--global-theme-color);
-font-weight: 500;
-font-size: var(--fs-small);
-}
-.post .c-center .c-title {
-margin: 0;
-font-size: clamp(2.4rem, 6vw, 4rem) !important;
-font-weight: 500;
-line-height: 1.15;
-}
-.c-lede {
-margin: 0;
-max-width: 49.6ch;
-color: var(--cap-color);
-font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-line-height: 1.5;
-text-wrap: balance;
-}
-.c-links {
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 12px 44px;
-margin-top: 28px;
-}
-.c-links a {
-font-size: 1.15rem;
-}
-.c-links a span {
-color: inherit;
-}
-.c-links a:hover {
-text-decoration: underline;
-text-underline-offset: 5px;
-}
-@media (max-width: 576px) {
-.c-center {
-gap: 14px;
-padding: 48px 0 28px;
-}
-.post .c-center .c-title {
-font-size: 2.3rem !important;
-}
-.c-lede {
-font-size: 1.05rem;
-}
-.c-links a {
-font-size: 1.1rem;
-}
 }
 .pj-row {
 display: flex;
@@ -2004,7 +1940,7 @@ width: 8px;
 margin: 2rem 0 0.5rem;
 font-size: var(--fs-h3);
 font-weight: 500;
-}</style>   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script> <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Chanseung</span> Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item active"> <a class="nav-link" href="/experience/">Experience <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-interests/">Research Interests </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">Projects </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/research/">Research projects</a> <a class="dropdown-item " href="/projects/academic/">Academic projects</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/notes/">Notes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/contact/">Contact </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header><script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Experience</h1> <p class="post-description"></p> </header> <article> <div class="ex"> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo ex-logo-mid" style="--w: 46px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-snu-1400.webp"><img width="300" height="311" src="/assets/img/logo-snu.png" alt="Seoul National University"></picture></span> <div class="ex-meta"> <span class="ex-role">Research Intern</span><span class="ex-when">Jun 2026 – Sep 2026</span> </div> </div> <h3 class="ex-title">On-Chip Quantum Frequency Conversion in TFLN-on-SiN Waveguides</h3> <p class="ex-org">Seoul National University (SNU), Q-SPIN Lab · Project with Samsung Advanced Institute of Technology (SAIT)</p> <p class="ex-desc">Designed two TFLN-on-SiN waveguide platforms for quantum frequency conversion, aiming for foundry-compatible, mass-producible devices: a modal phase-matched design with laterally split-poled domains and a quasi-phase-matched design. <a href="/projects/qfc/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo" style="--w: 84px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-kaist-1400.webp"><img width="400" height="114" src="/assets/img/logo-kaist.png" alt="KAIST"></picture></span> <div class="ex-meta"> <span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – May 2026</span> </div> </div> <h3 class="ex-title">Microring Resonator Photon-Pair Sources Based on SFWM</h3> <p class="ex-org">KAIST → SNU, Q-SPIN Lab · the lab relocated in Mar 2026</p> <p class="ex-desc">Studied silicon nitride microrings for high-purity photon-pair generation by spontaneous four-wave mixing, including ring–bus coupling regimes and MZI-based structures. <a href="/projects/microring-survey/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo" style="--w: 84px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-kaist-1400.webp"><img width="400" height="114" src="/assets/img/logo-kaist.png" alt="KAIST"></picture></span> <div class="ex-meta"> <span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – Feb 2026</span> </div> </div> <h3 class="ex-title">Photonic Integrated Circuit Design and Tape-Out</h3> <p class="ex-org"><span class="ex-org-full">Korea Advanced Institute of Science and Technology (KAIST)</span><span class="ex-org-short">KAIST</span>, Q-SPIN Lab</p> <p class="ex-desc">Designed single, racetrack and coupled double-ring SiN microrings for photon-pair sources in a LIGENTEC tape-out, and found the critical-coupling gap of the squeezed-light ring by gap sweeps. <a href="/projects/microring-resonators/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo ex-logo-mid" style="--w: 62px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-khu-emblem-1400.webp"><img width="320" height="238" src="/assets/img/logo-khu-emblem.png" alt="Kyung Hee University"></picture></span> <div class="ex-meta"> <span class="ex-role">Undergraduate Graduation Research</span><span class="ex-when">Sep 2026 – Dec 2026</span> </div> </div> <h3 class="ex-title">HfO₂ and HfSiON Gate-Stack FinFET TID Simulation for Space Applications</h3> <p class="ex-org">Kyung Hee University (KHU), EDNC Lab · Advisor: Prof. Seung Hwan Lee</p> <p class="ex-desc">Simulated six single-fin nMOS FinFETs (SiO₂, HfSiON and HfO₂ gate stacks at equal EOT, on bulk and SOI) in Sentaurus 3D TCAD, and modeled total ionizing dose (TID) up to 0.3 Mrad(SiO₂). The final design adds a grounded STI shielding plate that suppresses the TID leakage. <a href="/projects/finfet-tid/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Chanseung Lee. </div> </footer> <script>
+}</style>   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script> <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Chanseung</span> Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item active"> <a class="nav-link" href="/experience/">Experience <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-interests/">Research Interests </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">Projects </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/research/">Research projects</a> <a class="dropdown-item " href="/projects/academic/">Academic projects</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/notes/">Notes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header><script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Experience</h1> <p class="post-description"></p> </header> <article> <div class="ex"> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo ex-logo-mid" style="--w: 46px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-snu-1400.webp"><img width="300" height="311" src="/assets/img/logo-snu.png" alt="Seoul National University"></picture></span> <div class="ex-meta"> <span class="ex-role">Research Intern</span><span class="ex-when">Jun 2026 – Sep 2026</span> </div> </div> <h3 class="ex-title">On-Chip Quantum Frequency Conversion in TFLN-on-SiN Waveguides</h3> <p class="ex-org">Seoul National University (SNU), Q-SPIN Lab · Project with Samsung Advanced Institute of Technology (SAIT)</p> <p class="ex-desc">Designed two TFLN-on-SiN waveguide platforms for quantum frequency conversion, aiming for foundry-compatible, mass-producible devices: a modal phase-matched design with laterally split-poled domains and a quasi-phase-matched design. <a href="/projects/qfc/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo" style="--w: 84px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-kaist-1400.webp"><img width="400" height="114" src="/assets/img/logo-kaist.png" alt="KAIST"></picture></span> <div class="ex-meta"> <span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – May 2026</span> </div> </div> <h3 class="ex-title">Microring Resonator Photon-Pair Sources Based on SFWM</h3> <p class="ex-org">KAIST → SNU, Q-SPIN Lab · the lab relocated in Mar 2026</p> <p class="ex-desc">Studied silicon nitride microrings for high-purity photon-pair generation by spontaneous four-wave mixing, including ring–bus coupling regimes and MZI-based structures. <a href="/projects/microring-survey/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo" style="--w: 84px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-kaist-1400.webp"><img width="400" height="114" src="/assets/img/logo-kaist.png" alt="KAIST"></picture></span> <div class="ex-meta"> <span class="ex-role">Research Intern</span><span class="ex-when">Dec 2025 – Feb 2026</span> </div> </div> <h3 class="ex-title">Photonic Integrated Circuit Design and Tape-Out</h3> <p class="ex-org"><span class="ex-org-full">Korea Advanced Institute of Science and Technology (KAIST)</span><span class="ex-org-short">KAIST</span>, Q-SPIN Lab</p> <p class="ex-desc">Designed single, racetrack and coupled double-ring SiN microrings for photon-pair sources in a LIGENTEC tape-out, and found the critical-coupling gap of the squeezed-light ring by gap sweeps. <a href="/projects/microring-resonators/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> <div class="ex-item"> <div class="ex-head"> <span class="ex-logo ex-logo-mid" style="--w: 62px"><picture class="wp"><source type="image/webp" srcset="/assets/img/logo-khu-emblem-1400.webp"><img width="320" height="238" src="/assets/img/logo-khu-emblem.png" alt="Kyung Hee University"></picture></span> <div class="ex-meta"> <span class="ex-role">Undergraduate Graduation Research</span><span class="ex-when">Sep 2026 – Dec 2026</span> </div> </div> <h3 class="ex-title">HfO₂ and HfSiON Gate-Stack FinFET TID Simulation for Space Applications</h3> <p class="ex-org">Kyung Hee University (KHU), EDNC Lab · Advisor: Prof. Seung Hwan Lee</p> <p class="ex-desc">Simulated six single-fin nMOS FinFETs (SiO₂, HfSiON and HfO₂ gate stacks at equal EOT, on bulk and SOI) in Sentaurus 3D TCAD, and modeled total ionizing dose (TID) up to 0.3 Mrad(SiO₂). The final design adds a grounded STI shielding plate that suppresses the TID leakage. <a href="/projects/finfet-tid/">Project details<span class="arr" aria-hidden="true"></span></a></p> </div> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Chanseung Lee. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
