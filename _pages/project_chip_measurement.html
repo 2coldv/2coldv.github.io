@@ -1,0 +1,244 @@
+---
+layout: page
+title: "Chip measurement simulation"
+description: One SiN photon-pair source, calculated from its design
+permalink: /projects/chip-measurement/
+nav: false
+---
+{% raw %}<style>
+.tb {--bg:#fff;--ink:#1d1826;--mute:#645d70;--line:#d9d4e0;--table:#dedbd5;--hole:#c3bfb7;--card:#fff;--key:#1f5fd1;--keyt:#fff;--sig:#1668c9;--pmp:#c75a10;--idl:#c22f72;--ok:#1f5fd1; margin-top: 1.4rem;}
+.tb *, .tb *::before {box-sizing: border-box; min-width: 0;}
+.tb p, .tb h2, .tb h3 {margin: 0;}
+.tb h2 {font-size: var(--fs-h3) !important; font-weight: 500;}
+.tb h3 {font-size: 1rem; font-weight: 500;}
+.tb button {font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+.tb button:hover {border-color:var(--key)}
+.tb button.tb-k {background:var(--key);color:var(--keyt);border-color:var(--key);font-weight:500}
+.tb button[aria-pressed=true] {background:var(--key);color:var(--keyt);border-color:var(--key)}
+.tb :focus-visible {outline:3px solid var(--key);outline-offset:2px}
+.tb #rail {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-bottom:14px}
+.tb #rail button {padding:7px 8px;font-size:14px;line-height:1.3;text-align:left;border-width:0 0 4px;border-radius:0;background:none;border-color:var(--line);color:var(--mute)}
+.tb #rail button[aria-current=step] {border-color:var(--key);color:var(--ink);font-weight:500}
+.tb #rail button.d {border-color:var(--key)}
+@media(max-width:560px) {
+.tb #rail button {font-size:13px;padding:6px 1px;text-align:center}
+.tb #rail b {display:block}
+}
+.tb .tb-g {display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.tb .tb-p {background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.tb #ms h2 {margin-bottom:4px}
+.tb #ms p {max-width:72ch}
+.tb #ms .do {margin-top:6px;font-weight:500}
+.tb .tb-r {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.tb #st {flex:1 1 220px;font-weight:500;color:var(--key)}
+@media (min-width:660px) {
+.tb .tb-g {grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-areas:'m m' 'c k' 'r k' 's s';grid-template-rows:auto auto 1fr auto}
+.tb #ms {grid-area:m}
+.tb #chipbox {grid-area:c}
+.tb #ctl {grid-area:k}
+.tb #rd {grid-area:r}
+.tb #scr {grid-area:s}
+}
+.tb #chipbox {container-type:inline-size;align-self:center}
+.tb #chip {display:block;width:100%;height:auto}
+.tb #chip text {font-size:15px;font-weight:500;fill:#d9cff2}
+.tb #chip .q {fill:#fff;font-weight:500}
+.tb #chip .base {fill:none;stroke:#7b67b3;stroke-width:3}
+.tb #chip .lt {fill:none;stroke-linecap:round}
+.tb #chip .port {cursor:pointer}
+.tb #chip .port:hover text, .tb #chip .port:focus text {fill:#fff;text-decoration:underline}
+.tb #chip .fib {fill:none;stroke:#e8b51c;stroke-width:8;stroke-linecap:round}
+@container(max-width:520px) {
+.tb #chip text {font-size:24px}
+}
+.tb #scr header {display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tb #scr canvas {display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.tb #scr small {display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.tb #ctl fieldset {border:0;margin:0 0 12px;padding:0}
+.tb #ctl legend {font-weight:500;padding:0;margin-bottom:6px}
+.tb .tb-s {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.tb .tb-s button {padding:8px 4px;font-size:15px}
+.tb .tb-s .need {outline:3px solid var(--pmp);outline-offset:1px}
+.tb .tb-h {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:2px 6px;align-items:center;margin-top:8px}
+.tb .tb-h label {font-size:15px}
+.tb .tb-h output {font-variant-numeric:tabular-nums;font-size:15px;min-width:76px;text-align:right}
+.tb .tb-h input {grid-column:1/-1;width:100%;height:30px;accent-color:var(--key);margin:0}
+.tb .tb-h button {min-height:34px;width:40px;padding:0}
+.tb .tb-h.on {outline:2px solid var(--key);outline-offset:6px;border-radius:4px}
+.tb #rd dl {margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+.tb #rd dt {font-weight:500;font-size:15px}
+.tb #rd dd {margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+.tb #rd div {display:grid;gap:1px;align-content:start}
+.tb #rd dd span {color:var(--mute);font-size:14px;display:block}
+.tb .tb-t {display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem;}
+.tb .tb-t p {flex: 1 1 320px;}
+.tb .tb-b {background: var(--table) radial-gradient(circle, var(--hole) 2.2px, transparent 2.7px) 0 0/26px 26px; border-radius: 10px; padding: 16px;}
+.tb-how {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2.2rem;}
+.tb-how h3 {margin: 0 0 0.3rem; font-size: var(--fs-h3); font-weight: 500;}
+.tb-how p {margin: 0;}
+@media (max-width: 576px) {.tb .tb-b {margin-inline: -15px; border-radius: 0; padding: 12px;} .tb-how {grid-template-columns: minmax(0, 1fr);}}
+</style>
+<div class="tb">
+<div class="tb-t"><p>Imagine the chip has just come back from the foundry. Move the laser, turn the heaters, and align the source until it makes photon pairs.</p><button id="new">New chip</button></div>
+<nav id="rail" aria-label="Measurement steps"></nav>
+
+<div class="tb-b"><div class="tb-g">
+<section class="tb-p" id="ms"><h2 id="mt" aria-live="polite"></h2><p id="mw"></p><p class="do" id="md"></p><div class="tb-r"><span id="st"></span><button id="auto">Do it for me</button><button id="next" class="tb-k">Next step</button></div></section>
+
+<section id="chipbox"><svg id="chip" viewBox="0 0 720 408" role="group" aria-label="Top view of the chip: a ring in the middle with one AMZI on each side."><rect x="92" y="3" width="536" height="402" rx="10" fill="#231640" stroke="#120a24"/><g id="gh"></g><g id="gb"></g><g id="gl"></g><g id="gd"></g><g id="gf"></g><g id="gt"></g></svg></section>
+
+<section class="tb-p" id="scr"><header><h3 id="sh">Transmission spectrum</h3><div class="tb-r" style="margin:0"><button id="slow">Slow sweep</button><button id="zoom" aria-pressed="false">Wide view</button></div></header>
+<canvas id="cv" role="img" aria-label="Measurement screen"></canvas><small id="sn"></small></section>
+
+<section class="tb-p" id="ctl"><fieldset><legend>Laser goes to</legend><div class="tb-s" id="las"></div></fieldset><fieldset><legend>Detector goes to</legend><div class="tb-s" id="det"></div></fieldset><fieldset style="margin:0"><legend>Heater power</legend><div id="hts"></div></fieldset></section>
+
+<section class="tb-p" id="rd"><h3 id="rh">Read from the screen</h3><dl id="rl"></dl></section>
+</div></div>
+</div>
+<h2>How to read the screen</h2>
+<div class="tb-how"><div><h3>What is a dip?</h3><p>When the laser wavelength matches a ring resonance, light enters the ring. Part of it is lost on the way around or leaves by the other side, so less reaches the detector and the trace drops. The dip marks the resonance.</p></div>
+<div><h3>What does its width mean?</h3><p>A narrower dip means light stays in the ring longer. Q is the light frequency divided by the width. By design, the pump dip is 1.7 GHz wide, the signal and idler dips 0.33 GHz.</p></div>
+<div><h3>Why align the AMZIs?</h3><p>Each AMZI is a loop that meets the ring twice. With the right phase it lets one color into the ring and blocks its neighbors, so the pump uses one side and the photon pairs leave by the other.</p></div>
+<div><h3>What is simplified?</h3><p>Transmission and heater response are calculated from the design, and the starting errors are random examples. A heater can only move a resonance to the right, so every chip here starts to the left of its target. On the full chip, a pump filter and the mesh would follow the output, with the detectors after them. Fiber loss, detector efficiency, heat from neighboring sources and polarization are left out.</p></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),TAU=2*Math.PI,RAD=Math.PI/180;
+/* ---- model: one ring, four contacts; frequencies in GHz from the pump target (1552.52 nm) ---- */
+const F=100,KA=.0247,KB=.0045,LOSS=.0027,F0=193100;
+const M=[[-.18,-.008,-.008],[-.12,1.15,.009],[-.12,.009,1.15]];
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sc=(a,k)=>[a[0]*k,a[1]*k],ex=(r,p)=>[r*Math.cos(p),r*Math.sin(p)],ab=a=>a[0]*a[0]+a[1]*a[1];
+const dv=(a,b)=>{const n=ab(b);return[(a[0]*b[0]+a[1]*b[1])/n,(a[1]*b[0]-a[0]*b[1])/n]};
+const comp=(K,s,u)=>{const t=Math.sqrt(1-K),k=Math.sqrt(K),x=mul([0,k*t],add(s,u));return[add(sc(s,t*t),sc(u,-K)),x,x,add(sc(s,-K),sc(u,t*t))]};
+function solve(f,c,port){const ph=TAU*(f-c.fr)/F,s=ex(Math.exp(-LOSS/8),ph/4),la=Math.exp(-LOSS*.75/2),q=Math.PI*f/F;
+ const A=comp(KA,s,ex(la,ph/4+q+c.pp*RAD)),B=comp(KB,s,ex(la,ph/4+q+Math.PI+c.ps*RAD)),ss=mul(s,s),L=dv([1,0],add([1,0],sc(mul(mul(A[0],B[0]),ss),-1)));
+ if(port=='A'){const x=mul(mul(mul(B[0],ss),A[1]),L),y=mul(add(mul(A[0],x),A[1]),s);return{r:ab(x),A:ab(add(mul(A[2],x),A[3])),B:ab(mul(B[2],y))}}
+ const x=mul(mul(s,B[1]),L),y=mul(mul(A[0],x),s);return{r:ab(y),A:ab(mul(A[2],x)),B:ab(add(mul(B[2],y),B[3]))}}
+const wrap=a=>((a+180)%360+360)%360-180;
+/* ---- state ---- */
+const S={chip:{off:14,lp:9,ls:-11},h:[0,0,0],las:'A',det:'A',step:0,done:[0,0,0,0,0],wide:false,cur:{i:1,u:.5},n:0,pairs:0,hist:Array(61).fill(0),amp:5};
+const T0=[F,0,-F],LAM=[1551.72,1552.52,1553.33],NM=['Signal','Pump','Idler'],CV=['--sig','--pmp','--idl'],LIT=['#62b4ff','#ff9a52','#ff83bb'];
+function state(){const h=S.h,g=S.chip,y=M.map(r=>r[0]*h[0]+r[1]*h[1]+r[2]*h[2]);return{fr:g.off+y[0],pp:wrap(g.lp-1.801*g.off-40.8+y[1]),ps:wrap(g.ls-1.8*g.off-40.8+y[2])}}
+const G=()=>S.wide?30:3,thru=()=>S.las==S.det;
+function reson(i,c){let b=0,bf=T0[i]+c.fr,w=4;for(let p=0;p<3;p++){const m=bf;b=-1;for(let k=-60;k<=60;k++){const f=m+w*k/60,r=solve(f,c,'A').r+solve(f,c,'B').r;if(r>b){b=r;bf=f}}w/=25}
+ const pk=solve(bf,c,S.las),q=f=>solve(f,c,'A').r+solve(f,c,'B').r,h=b/2,edge=s=>{let a=0,z=.02;while(z<20&&q(bf+s*z)>h){a=z;z*=1.4}for(let k=0;k<18;k++){const m=(a+z)/2;q(bf+s*m)>h?a=m:z=m}return(a+z)/2};
+ return{f:bf,d:bf-T0[i],w:edge(1)+edge(-1),v:pk[S.det]}}
+/* ---- chip drawing ---- */
+const NS='http://www.w3.org/2000/svg',mk=(t,a,p,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
+const cx=360,cy=214,R=78,B=46,d=R+B+8,sn=Math.sin(50*RAD),cs=Math.cos(50*RAD),cu=d*sn,cv=d*cs,rh=cu-B,lg=78,a=`A${B} ${B} 0 0 1 `;
+const P={A0:`M628 ${cy+cu+B}H${cx+cv}${a}${cx+cv-B} ${cy+cu}${a}${cx+cv-B*cs} ${cy+cu-B*sn}`,A1:`M${cx+cv-B*cs} ${cy+cu-B*sn}${a}${cx+cv} ${cy+rh}H${cx+cv+lg}A${rh} ${rh} 0 0 0 ${cx+cv+lg} ${cy-rh}H${cx+cv}${a}${cx+cv-B*cs} ${cy-cu+B*sn}`,A2:`M${cx+cv-B*cs} ${cy-cu+B*sn}${a}${cx+cv-B} ${cy-cu}${a}${cx+cv} ${cy-cu-B}H628`,
+B0:`M628 26H${cx-cv+2*B}A${B} ${B} 0 0 0 ${cx-cv+B} ${26+B}V${cy-cu}${a}${cx-cv+B*cs} ${cy-cu+B*sn}`,B1:`M${cx-cv+B*cs} ${cy-cu+B*sn}${a}${cx-cv} ${cy-rh}H${cx-cv-lg}A${rh} ${rh} 0 0 0 ${cx-cv-lg} ${cy+rh}H${cx-cv}${a}${cx-cv+B*cs} ${cy+cu-B*sn}`,B2:`M${cx-cv+B*cs} ${cy+cu-B*sn}${a}${cx-cv+B} ${cy+cu}${a}${cx-cv} ${cy+cu+B}H92`,
+R:`M${cx+R} ${cy}A${R} ${R} 0 1 0 ${cx-R} ${cy}A${R} ${R} 0 1 0 ${cx+R} ${cy}`};
+const L={},HT=[];
+{const r=R-15;HT[0]=mk('path',{d:`M${cx+12} ${cy-Math.sqrt(r*r-144)}A${r} ${r} 0 1 1 ${cx-12} ${cy-Math.sqrt(r*r-144)}`,fill:'none','stroke-width':11},$('gh'));
+[1,-1].forEach((s,j)=>{const x=cx+s*(cv+6),e=cx+s*(cv+lg);HT[j+1]=mk('path',{d:`M${x} ${cy+rh}H${e}A${rh} ${rh} 0 0 ${s>0?0:1} ${e} ${cy-rh}H${x}`,fill:'none','stroke-width':17},$('gh'))})}
+for(const k in P){mk('path',{d:P[k],class:'base'},$('gb'));L[k]=mk('path',{d:P[k],class:'lt'},$('gl'))}
+const dot=Array.from({length:8},()=>mk('circle',{r:0},$('gd')));
+mk('text',{x:cx,y:cy+6,'text-anchor':'middle',class:'q'},$('gt'),'Ring');
+[['Pump',cx+cv+lg-8],['Pair',cx-cv-lg+8]].forEach(([t,x])=>{mk('text',{x,y:cy-6,'text-anchor':'middle'},$('gt'),t);mk('text',{x,y:cy+20,'text-anchor':'middle'},$('gt'),'AMZI')});
+const PORT={A:[628,cy+cu+B,'Pump in',1],B:[628,26,'Test in',1],mA:[628,cy-cu-B,'Monitor',1],mB:[92,cy+cu+B,'Output',-1]};
+for(const k in PORT){const[x,y,t,s]=PORT[k],g=mk('g',{class:'port',role:'button',tabindex:0,'aria-label':'Plug into '+t},$('gt'));mk('rect',{x:s>0?500:84,y:y-22,width:130,height:44,fill:'transparent'},g);mk('circle',{cx:x,cy:y,r:5,fill:'#d9cff2'},g);
+ const dy=k=='B'?26:k=='mA'?26:-13;mk('text',{x:x-s*12,y:y+dy,'text-anchor':s>0?'end':'start'},g,t);
+ const go=()=>k[0]=='m'?plug(S.las=='P'?'A':S.las,k[1]):plug(k,S.det);g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}}
+const FL=mk('path',{class:'fib'},$('gf')),FD=mk('path',{class:'fib'},$('gf')),TL=mk('g',{},$('gf')),TD=mk('g',{},$('gf'));
+[[TL,'Laser'],[TD,'Detector']].forEach(([g,t])=>{mk('rect',{x:-39,y:-15,width:78,height:30,rx:6,fill:'#1f5fd1',stroke:'#fff','stroke-width':1.5},g);const e=mk('text',{x:0,y:5,'text-anchor':'middle'},g,t);e.style.cssText='fill:#fff;font-size:16.5px;font-weight:700';e.setAttribute('y',6)});
+/* ---- controls ---- */
+const HN=['Ring','Pump AMZI','Pair AMZI'],HX=[200,160,160],HS=[.1,.5,.5];
+$('hts').innerHTML=HN.map((n,i)=>`<div class="tb-h" id="hw${i}"><label for="h${i}">${n}</label><output id="o${i}" for="h${i}"></output><button id="m${i}" aria-label="${n} heater down a little">−</button><button id="p${i}" aria-label="${n} heater up a little">+</button><input id="h${i}" type="range" min="0" max="${HX[i]}" step="${HS[i]}" value="0"></div>`).join('');
+const seg=(id,o,f)=>{$(id).innerHTML=o.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');[...$(id).children].forEach(b=>b.onclick=()=>f(b.dataset.k))};
+seg('las',[['A','Pump in'],['B','Test in'],['P','Pump pulses']],k=>plug(k,k=='P'?'B':S.det));seg('det',[['A','Monitor'],['B','Output']],k=>plug(S.las,k));
+const setH=(i,v)=>{S.h[i]=Math.round(Math.max(0,Math.min(HX[i],v))/HS[i])*HS[i];dirty=true};
+HN.forEach((n,i)=>{$('h'+i).oninput=e=>{anim=null;setH(i,+e.target.value)};$('m'+i).onclick=()=>{anim=null;setH(i,S.h[i]-HS[i])};$('p'+i).onclick=()=>{anim=null;setH(i,S.h[i]+HS[i])}});
+let dirty=true,anim=null,sweep=null,res=[],c=state(),trace=null;
+function clearP(){S.n=S.pairs=0;S.hist.fill(0)}
+function plug(l,dt){if(S.las!=l){sweep=null;clearP()}S.las=l;S.det=l=='P'?'B':dt;dirty=true}
+/* ---- steps ---- */
+const g1=(v,n=2)=>v.toFixed(n),side=v=>Math.abs(v)<.02?'on target':`${g1(Math.abs(v),Math.abs(v)<2?2:1)} GHz to the ${v>0?'left':'right'}`;
+const ST=[
+{n:'Find the pump resonance',r:'Pump resonance',w:'A 1 nm error in waveguide width moves the resonance by about 13 GHz, so a new chip is always off target. Start with the pump resonance. The blue and pink dips show up here too, because the AMZIs are not aligned yet.',d:'Laser at Pump in, detector at Monitor. Raise the ring heater until the orange dip sits on the dashed line.',l:'A',t:'A',h:[0],
+ s:()=>'Pump resonance: '+side(res[1].d),ok:()=>Math.abs(res[1].d)<.25},
+{n:'Align the pair AMZI',r:'Pair AMZI',w:'The pump must stay out of the path where the photon pairs leave. Sending the laser into the test input shows how well that path blocks it.',d:'Laser at Test in, detector at Output. Raise the pair AMZI heater until the orange dip in the middle disappears.',l:'B',t:'B',h:[2],
+ s:()=>'Dip depth at the pump: '+g1(100*(1-res[1].v),1)+'%',ok:()=>Math.abs(c.ps)<4},
+{n:'Align the pump AMZI',r:'Pump AMZI',w:'Now the reverse. If signal and idler leak into the pump path, those photons are lost.',d:'Laser at Pump in, detector at Monitor. Raise the pump AMZI heater until the blue and pink dips disappear.',l:'A',t:'A',h:[1],
+ s:()=>'Dip depth at the signal: '+g1(100*(1-res[0].v),1)+'%',ok:()=>Math.abs(c.pp)<2.5},
+{n:'Set the signal and idler',r:'Signal and idler',w:'The AMZI heaters also warmed the ring a little, so its resonances moved again. From the pump input the signal and idler are now invisible, which is why the chip needs a test input.',d:'Laser at Test in, detector at Output. Adjust the ring heater in small steps until the blue and pink dips sit on the dashed lines.',l:'B',t:'B',h:[0],
+ s:()=>'Signal resonance: '+side(res[0].d),ok:()=>Math.abs(res[0].d)<.05},
+{n:'Generate photon pairs',r:'Photon pairs',w:'With everything aligned, the test laser can go off. Each pump pulse can now create a signal and an idler photon together inside the ring.',d:'Switch the laser to Pump pulses. When the two photons arrive together, counts pile up in the center of the plot.',l:'P',t:'B',h:[],
+ s:()=>`Pairs detected together: ${S.pairs.toLocaleString('en-US')}`,ok:()=>S.pairs>=300}];
+$('rail').innerHTML=ST.map((s,i)=>`<button id="r${i}"><b>${i+1}</b> ${s.r}</button>`).join('');
+const go=i=>{S.step=i;anim=null;dirty=true;text()};ST.forEach((s,i)=>$('r'+i).onclick=()=>go(i));
+function text(){const s=ST[S.step];$('mt').textContent=s.n;$('mw').textContent=s.w;$('md').textContent=s.d;ST.forEach((q,i)=>{const b=$('r'+i);i==S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.className=S.done[i]?'d':'';b.firstChild.textContent=S.done[i]?'✓':i+1})}
+$('next').onclick=()=>S.step<4?go(S.step+1):fresh();
+$('auto').onclick=()=>{const s=ST[S.step];plug(s.l,s.t);if(!s.h.length)return;const i=s.h[0],k=S.h.slice();for(let n=0;n<8;n++){const o=S.h;S.h=k;const q=state();const e=i==0?-reson(S.step==0?1:0,q).d/M[0][0]:-(i==1?q.pp:q.ps)/M[i][i];S.h=o;k[i]+=e;while(k[i]<0)k[i]+=314}anim={i,a:S.h[i],b:Math.min(HX[i],k[i]),t:0}};
+function fresh(){const r=(a,b)=>a+(b-a)*Math.random();S.chip={off:r(7,26),lp:r(-15,15),ls:r(-15,15)};S.h=[0,0,0];S.done.fill(0);S.las='A';S.det='A';S.wide=false;clearP();sweep=null;go(0)}
+$('new').onclick=fresh;$('zoom').onclick=()=>{S.wide=!S.wide;dirty=true};
+$('slow').onclick=()=>{if(S.las=='P')return;sweep=sweep?null:{i:0,u:0};dirty=true};
+/* ---- screen ---- */
+const cvs=$('cv'),X=cvs.getContext('2d'),css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;$('cv').parentNode.append(e);const q=getComputedStyle(e).color;e.remove();return q};
+let W=0,H=0,box=[],col={};
+function size(){const r=Math.min(3,devicePixelRatio||1);W=cvs.clientWidth;H=W<520?300:340;cvs.style.height=H+'px';cvs.width=W*r;cvs.height=H*r;X.setTransform(r,0,0,r,0,0);col={ink:css('--ink'),mute:css('--mute'),line:css('--line'),key:css('--key'),c:CV.map(css)};dirty=true}
+const ro=new ResizeObserver(()=>{if(cvs.clientWidth!=W)size()});ro.observe(cvs);
+const F1=n=>`${n}px Roboto,sans-serif`,tx=(s,x,y,co,al='left',sz=14)=>{X.font=F1(sz);X.fillStyle=co;X.textAlign=al;X.fillText(s,x,y)};
+const val=f=>solve(f,c,S.las)[S.det];
+function calc(){c=state();if(S.las=='P'){const l=S.las;S.las='B';res=[0,1,2].map(i=>reson(i,c));S.las=l;return}
+ res=[0,1,2].map(i=>reson(i,c));const g=G(),n=300;trace=[0,1,2].map(i=>{const o=[];for(let k=0;k<=n;k++)o.push(val(T0[i]+g-2*g*k/n));const u=(g-res[i].d)/(2*g);if(u>0&&u<1)o[Math.round(u*n)]=res[i].v;return o});
+ const N=Math.max(200,Math.round(W-60)),ov=[];for(let k=0;k<N;k++){let a=1,z=0;for(let j=0;j<6;j++){const v=val(135-270*(k+j/6)/N);a=Math.min(a,v);z=Math.max(z,v)}ov.push([a,z])}
+ res.forEach(r=>{const k=Math.floor((135-r.f)/270*N);if(ov[k]){ov[k][0]=Math.min(ov[k][0],r.v);ov[k][1]=Math.max(ov[k][1],r.v)}});trace.ov=ov}
+const noise=()=>(Math.random()+Math.random()+Math.random()-1.5)*.007;
+function spectrum(){X.clearRect(0,0,W,H);const sm=W<520,l=sm?41:46,rw=W-l-4,oy=24,oh=52,o=trace.ov,N=o.length;
+ tx('Full range (1551.4 to 1553.6 nm)',l,15,col.mute);
+ X.strokeStyle=col.line;X.lineWidth=1;X.strokeRect(l,oy,rw,oh);
+ [0,1,2].forEach(i=>{const x=l+rw*(135-T0[i])/270,w=Math.max(3,rw*2*G()/270);X.fillStyle=col.c[i];X.globalAlpha=.22;X.fillRect(x-w/2,oy,w,oh);X.globalAlpha=1});
+ X.strokeStyle=col.ink;X.lineWidth=1.3;X.beginPath();o.forEach(([p,q],k)=>{const x=l+rw*k/N;X.lineTo(x,oy+oh-(oh-6)*q);if(q-p>.004)X.lineTo(x,oy+oh-(oh-6)*p)});X.stroke();
+ const y0=oy+oh+38,y1=H-44,gp=sm?8:14,pw=(rw-2*gp)/3;box=[];
+ [0,50,100].forEach(v=>tx(v+'%',l-5,y1-(y1-y0-10)*v/100+5,col.mute,'right',13));
+ [0,1,2].forEach(i=>{const x=l+i*(pw+gp),hh=y1-y0-10,g=G(),co=col.c[i];box[i]=[x,y0,pw,y1-y0];
+  tx(sm?NM[i]:`${NM[i]} ${LAM[i].toFixed(2)} nm`,x,y0-9,co,'left',sm?14:15);X.strokeStyle=col.line;X.lineWidth=1;X.strokeRect(x,y0,pw,y1-y0);
+  X.setLineDash([5,5]);X.strokeStyle=col.mute;X.beginPath();X.moveTo(x+pw/2,y0);X.lineTo(x+pw/2,y1);X.stroke();X.setLineDash([]);tx('target',x+pw/2,y1+17,col.mute,'center',13);
+  const t=trace[i],n=t.length-1,lim=sweep?(i<sweep.i?1:i==sweep.i?sweep.u:0):1;X.strokeStyle=co;X.lineWidth=2;X.beginPath();for(let k=0;k<=n&&k/n<=lim;k++)X.lineTo(x+pw*k/n,Math.min(y1-1,y1-hh*(t[k]+noise())));X.stroke();
+  const u=(g-res[i].d)/(2*g),sig=thru()?1-res[i].v:res[i].v;if((u<0||u>1)&&!sweep&&sig>.01){tx(u<0?'← dip is':'dip is →',u<0?x+6:x+pw-6,y0+hh*.55,co,u<0?'left':'right',14);tx('outside',u<0?x+6:x+pw-6,y0+hh*.55+18,co,u<0?'left':'right',14)}
+  if(S.cur.i==i){const q=x+pw*S.cur.u;X.strokeStyle=col.ink;X.lineWidth=1.5;X.beginPath();X.moveTo(q,y0);X.lineTo(q,y1);X.stroke();X.fillStyle=col.ink;X.beginPath();X.arc(q,y0,5,0,TAU);X.fill()}});
+ tx(sm?`← shorter      ${(2*G()*.00804).toFixed(2)} nm per panel      longer →`:`← shorter wavelength        each panel is ${(2*G()*.00804).toFixed(2)} nm wide        longer wavelength →`,l+rw/2,H-7,col.mute,'center',13)}
+function histo(){X.clearRect(0,0,W,H);box=[];const l=44,y0=30,y1=H-46,rw=W-l-6,m=Math.max(10,...S.hist),n=S.hist.length;tx('Pairs counted',l,18,col.mute);X.strokeStyle=col.line;X.lineWidth=1;X.beginPath();X.moveTo(l,y1);X.lineTo(l+rw,y1);X.stroke();
+ X.fillStyle=col.key;S.hist.forEach((v,k)=>{const h=(y1-y0)*v/m;X.fillRect(l+rw*k/n+1,y1-h,rw/n-2,h)});tx(String(m),l-6,y0+6,col.mute,'right',13);tx('0',l-6,y1+4,col.mute,'right',13);[-3,-2,-1,0,1,2,3].forEach(v=>tx(v+(v==0?' ns':''),l+rw*(v+3.05)/6.1,y1+18,col.mute,'center',13));tx('Arrival time difference, signal minus idler',l+rw/2,H-6,col.mute,'center',14)}
+let drag=false;const pick=e=>{const r=cvs.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const i in box){const[a,b,w,h]=box[i];if(x>=a-6&&x<=a+w+6&&y>=b-8&&y<=b+h+20){S.cur={i:+i,u:Math.max(0,Math.min(1,(x-a)/w))};sweep=null;return true}}};
+cvs.onpointerdown=e=>{drag=!!pick(e);if(drag)cvs.setPointerCapture(e.pointerId)};cvs.onpointermove=e=>{if(drag)pick(e)};cvs.onpointerup=cvs.onpointercancel=()=>drag=false;
+/* ---- pairs ---- */
+const PR={};function rate(){const lw=4.4;let u=0;for(let k=-60;k<=60;k++){const f=k*.25;u+=Math.exp(-(f*f)/(lw*lw/2.77))*solve(f,c,'A').r}PR.p=.05*Math.pow(u/PR.ref,2);const th=(x,K)=>4*K*(1-K)*Math.cos(x/2)**2,f=res[0].f,q=Math.PI*f/F,kb=th(q+Math.PI+c.ps*RAD,KB),ka=th(q+c.pp*RAD,KA);PR.e=kb/(kb+ka+LOSS);PR.w=res[0].w}
+const poi=m=>{if(m>40)return Math.max(0,Math.round(m+Math.sqrt(m)*gauss()));let L=Math.exp(-m),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1},gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+{const o=c;c={fr:0,pp:0,ps:0};let u=0;for(let k=-60;k<=60;k++){const f=k*.25;u+=Math.exp(-(f*f)/(4.4*4.4/2.77))*solve(f,c,'A').r}PR.ref=u;c=o}
+/* ---- render loop ---- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,at=(k,u)=>L[k].getPointAtLength(L[k].getTotalLength()*u);
+function chip(t){const p=S.las=='P',i=S.cur.i,f=T0[i]+G()-2*G()*S.cur.u,co=p?LIT[1]:LIT[i];
+ HT.forEach((e,j)=>{const u=S.h[j]/110;e.setAttribute('stroke',`rgb(${60+Math.min(1,u)*120|0},${44+Math.min(1,u)*14|0},${96-Math.min(1,u)*14|0})`)});
+ for(const k in L)L[k].setAttribute('stroke-opacity',0);dot.forEach(e=>e.setAttribute('r',0));
+ const lit=(k,v)=>{v=Math.max(0,Math.min(1,v));L[k].setAttribute('stroke',co);L[k].setAttribute('stroke-opacity',v.toFixed(3));L[k].setAttribute('stroke-width',3+3*v)};
+ if(!p){const o=solve(f,c,S.las),mx=S.las=='A'?41:170,r=Math.sqrt(Math.min(1,o.r/mx));lit('R',r);if(S.las=='A'){lit('A0',1);lit('A1',1);lit('A2',o.A);lit('B2',Math.sqrt(o.B)>.05?Math.sqrt(o.B):0);lit('B1',Math.sqrt(o.B)>.05?Math.sqrt(o.B)*.7:0)}else{lit('B0',1);lit('B1',1);lit('B2',o.B);lit('A2',Math.sqrt(o.A)>.05?Math.sqrt(o.A):0);lit('A1',Math.sqrt(o.A)>.05?Math.sqrt(o.A)*.7:0)}
+  const seq=S.las=='A'?['A0','A1','A2']:['B0','B1','B2'],ln=seq.map(k=>L[k].getTotalLength()),tt=ln.reduce((x,y)=>x+y);for(let n=0;n<4;n++){let q=((still?0:t*.13)+n/4)%1*tt,j=0;while(j<2&&q>ln[j])q-=ln[j++];const z=L[seq[j]].getPointAtLength(q);dot[n].setAttribute('cx',z.x);dot[n].setAttribute('cy',z.y);dot[n].setAttribute('r',4.5);dot[n].setAttribute('fill','#fff')}
+ }else{const u=(t/1.9)%1,n=Math.floor(t/1.9),pr=(n*7%5)<3&&PR.p>.004;if(u<.6){const seq=['A0','A1','A2'],ln=seq.map(k=>L[k].getTotalLength()),tt=ln.reduce((x,y)=>x+y);let q=u/.6*tt,j=0;while(j<2&&q>ln[j])q-=ln[j++];const z=L[seq[j]].getPointAtLength(q);dot[0].setAttribute('cx',z.x);dot[0].setAttribute('cy',z.y);dot[0].setAttribute('r',8);dot[0].setAttribute('fill',LIT[1])}
+  lit('R',u>.18&&u<.62?Math.sin((u-.18)/.44*Math.PI)*Math.min(1,PR.p/.05):0);if(pr&&u>.45&&u<.97)[0,2].forEach((k,j)=>{const z=at('B2',Math.max(0,Math.min(1,(u-.45)/.5-j*.07)));dot[j+1].setAttribute('cx',z.x);dot[j+1].setAttribute('cy',z.y);dot[j+1].setAttribute('r',7);dot[j+1].setAttribute('fill',LIT[k])})}
+ const lp=PORT[p?'A':S.las],dp=PORT[S.det=='A'?'mA':'mB'];[[FL,TL,lp],[FD,TD,dp]].forEach(([q,g,o])=>{q.setAttribute('d',`M${o[0]+o[3]*4} ${o[1]}H${o[3]>0?720:0}`);g.setAttribute('transform',`translate(${o[0]+o[3]*52} ${Math.max(20,o[1])})`)})}
+function ui(){HN.forEach((n,i)=>{$('h'+i).value=S.h[i];$('o'+i).textContent=S.h[i].toFixed(1)+' mW';$('hw'+i).className='tb-h'+(ST[S.step].h.includes(i)?' on':'')});
+ [['las',S.las],['det',S.det]].forEach(([id,v])=>[...$(id).children].forEach(b=>{b.setAttribute('aria-pressed',b.dataset.k==v);b.className=b.dataset.k!=v&&b.dataset.k==(id=='las'?ST[S.step].l:ST[S.step].t)?'need':''}));$('zoom').setAttribute('aria-pressed',S.wide);const p=S.las=='P';$('slow').hidden=$('zoom').hidden=p;$('slow').textContent=sweep?'Stop':'Slow sweep';
+ $('sh').textContent=p?'Signal and idler arrival times':`From ${S.las=='A'?'Pump in':'Test in'} to ${S.det=='A'?'Monitor':'Output'}`;
+ $('sn').textContent=p?'Both photons are created at the same moment but leave the ring at slightly different times, which gives the peak its width. The count rate here is only illustrative.':'Drag the solid vertical line to see where light of that wavelength goes on the chip.';
+ if(p){$('rh').textContent='Pair source';const v=[['Pair per pulse',g1(100*PR.p,1)+'%','set by a weak pump'],['Photon exits',g1(100*PR.e,0)+'%','chance per photon'],['Both exit',g1(100*PR.e*PR.e,0)+'%','otherwise one or both are lost']];$('rl').innerHTML=v.map(q=>`<div><dt>${q[0]}</dt><dd>${q[1]}<span>${q[2]}</span></dd></div>`).join('')}
+ else{$('rh').textContent=thru()?'Dips on the screen':'Peaks on the screen';$('rl').innerHTML=[0,1,2].map(i=>{const r=res[i],s=thru()?1-r.v:r.v,ok=s>(thru()?.012:1e-4);return`<div><dt style="color:var(${CV[i]})">${NM[i]}</dt><dd>${ok?side(r.d):'not visible'}<span>${ok?(thru()?`depth ${g1(100*s,0)}%`:`level ${g1(10*Math.log10(s),0)} dB`)+`<br>width ${g1(r.w)} GHz<br>Q ${(Math.round((F0+r.f)/r.w/1e4)*1e4).toLocaleString('en-US')}`:'blocked'}</span></dd></div>`}).join('')}}
+let last=0,tm=0,fn=0;
+function frame(n){const dt=Math.min(.06,(n-last)/1000);last=n;tm+=dt;fn++;
+ if(anim){anim.t+=dt/1.6;const u=Math.min(1,anim.t),e=u*u*(3-2*u);setH(anim.i,anim.a+(anim.b-anim.a)*e);if(u>=1)anim=null}
+ if(sweep){const r=res[sweep.i],g=G(),pk=(g-r.d)/(2*g),wd=r.w/(2*g)*1.3,sig=thru()?1-r.v:r.v,near=sig>.01?1/(1+((sweep.u-pk)/wd)**2):0;sweep.u+=dt*.34/(1+7*near);if(sweep.u>=1){sweep.i++;sweep.u=0}if(sweep.i>2){sweep=null;dirty=true}else S.cur={i:sweep.i,u:sweep.u}}
+ if(dirty){calc();if(S.las=='P')rate()}
+ if(S.las=='P'){const N=1.2e4*dt,k=poi(N*PR.p*PR.e*PR.e);S.n+=N;S.pairs+=k;const ta=1/(TAU*PR.w);for(let j=0;j<Math.min(k,4000);j++){const x=ta*(Math.log(1-Math.random())-Math.log(1-Math.random()))+.05*gauss(),b=Math.floor((x+3.05)/.1);if(b>=0&&b<61)S.hist[b]++}}
+ if(dirty||S.las=='P'&&fn%6==0)ui();
+ if(dirty||sweep||drag||fn%7==0)S.las=='P'?histo():spectrum();
+ chip(tm);const s=ST[S.step],plugd=S.las==s.l&&S.det==s.t,ok=plugd&&!anim&&s.ok();if(ok&&!S.done[S.step]){S.done[S.step]=1;text()}
+ const msg=!plugd?'First plug into the places outlined in orange.':S.step==4&&(PR.p<.03||PR.e<.6)?'Few pairs: the chip is not aligned yet. Go back and align it.':s.s()+(ok?(S.step==4?'. It works!':'. Done!'):'');if($('st').textContent!=msg)$('st').textContent=msg;
+ const nx=S.step<4?'Next step':'Try a new chip';if($('next').textContent!=nx)$('next').textContent=nx;$('next').className=S.done[S.step]?'tb-k':'';$('auto').hidden=ok;$('auto').textContent='Do it for me';
+ dirty=false;requestAnimationFrame(frame)}
+window.__b={S,solve,state,go,plug,setH,res:()=>res,PR,fresh};
+const start=d=>{if(d&&d.h){Object.assign(S,d);S.hist=S.hist||Array(61).fill(0)}size();calc();if(S.las=='P')rate();text();sweep=d&&d.h||still?null:{i:0,u:0};requestAnimationFrame(frame)};
+start();
+document.fonts?.ready.then(()=>{dirty=true});
+}
+</script>
+{% endraw %}<p class="pj-back"><a href="{{ '/projects/microring-survey/' | relative_url }}">← Microring Quantum Light Sources</a></p>
