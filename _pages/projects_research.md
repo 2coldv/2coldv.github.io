@@ -39,7 +39,7 @@ nav: false
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">Survey and Design of Microring Quantum Light Sources</span></a></h3>
       <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2026</p>
-      <p class="pj-d">Surveyed microring sources of photon pairs and squeezed light, then designed and laid out four high-purity photon-pair sources in SiN as the input side of a boson-sampling chip.</p>
+      <p class="pj-d">Surveyed microring quantum light sources and carried out the PIC design of four high-purity photon-pair sources in SiN, from simulation to GDS layout, for a boson-sampling chip.</p>
     </div>
   </div>
 
