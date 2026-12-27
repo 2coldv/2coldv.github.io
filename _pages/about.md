@@ -30,10 +30,17 @@ I aim to build scalable, manufacturable photonic chips for quantum computing and
 {: .intro}
 
 <h2 id="research-projects" class="pc-h"><a href="{{ '/projects/research/' | relative_url }}">Research projects<span class="arr" aria-hidden="true"></span></a></h2>
+<div class="pc-w">
+<button type="button" class="pc-b prev" aria-label="Previous projects" disabled><span class="arr"></span></button>
+<button type="button" class="pc-b next" aria-label="More projects"><span class="arr"></span></button>
 <div class="pc">
   <div class="pc-i">
     <a class="pj-imglink" href="{{ '/projects/qfc/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-qfc-cover.jpg' | relative_url }}" alt="Illustration of the TFLN-on-SiN chip: a 780 nm photon and the pump enter the waveguide, and a 1300 nm photon leaves"></a>
     <h3 class="pj-t"><a href="{{ '/projects/qfc/' | relative_url }}"><span class="pj-tx">Quantum Frequency Conversion</span></a></h3>
+  </div>
+  <div class="pc-i">
+    <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-source-cover.jpg' | relative_url }}" alt="Layout of the photon-pair source chip in color on a dark ground: two rings with their interferometer loops, heaters, metal lines and pads, and one of the pump splitters"></a>
+    <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">SiN Photon-Pair Source Design</span></a></h3>
   </div>
   <div class="pc-i">
     <a class="pj-imglink" href="{{ '/projects/ingap/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ingap-cover.jpg' | relative_url }}" alt="Illustration of an InGaP strip waveguide on a thin membrane over a trench: a wave polarized in the plane of the chip enters, and a wave at twice its frequency, polarized normal to the chip, leaves"></a>
@@ -43,8 +50,14 @@ I aim to build scalable, manufacturable photonic chips for quantum computing and
     <a class="pj-imglink" href="{{ '/projects/microring-resonators/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ring-cover.jpg' | relative_url }}" alt="Illustration of the SiN photonic chip seen from above, drawn from its layout"></a>
     <h3 class="pj-t"><a href="{{ '/projects/microring-resonators/' | relative_url }}"><span class="pj-tx">SiN Photonic Integrated Circuit</span></a></h3>
   </div>
+  <div class="pc-i">
+    <a class="pj-imglink" href="{{ '/projects/finfet-tid/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-finfet-cover.jpg' | relative_url }}" alt="Illustration of Earth, a satellite on its orbit, and a bulk FinFET with a grounded plate beside the fin, with radiation arriving from space"></a>
+    <h3 class="pj-t"><a href="{{ '/projects/finfet-tid/' | relative_url }}"><span class="pj-tx">FinFET TID Leakage Suppression</span></a></h3>
+  </div>
+</div>
 </div>
 <script defer src="{{ '/assets/js/covers.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/cards.js' | relative_url }}"></script>
 
 ## Education
 
