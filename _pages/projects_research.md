@@ -35,7 +35,7 @@ nav: false
   </div>
 
   <div class="pj-row">
-    <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-survey-layout.png' | relative_url }}" alt="KLayout view of part of the design: two photon-pair rings with their interferometer loops, heaters, metal lines and pads, and part of the pump splitter"></a>
+    <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-source-layout.png' | relative_url }}" alt="KLayout view of part of the design: two photon-pair rings with their interferometer loops, heaters, metal lines and pads, and one of the pump splitters"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">Survey and Design of Microring Quantum Light Sources</span></a></h3>
       <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2026</p>
