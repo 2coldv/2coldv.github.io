@@ -8,7 +8,7 @@ nav_order: 2
 
 ## Chip-scale nonlinear light sources
 
-The same four-wave mixing in one microring gives three different kinds of light, depending only on how hard it is pumped.
+The same four-wave mixing in one microring gives three different kinds of light, depending on how hard it is pumped.
 
 {% include fig-light-sources.html %}
 
