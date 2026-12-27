@@ -361,10 +361,7 @@ strong {
 .post-header .desc {
   display: contents;
 }
-/* Home: CV, Email and LinkedIn icons. The page holds them twice: beside the name on wide screens, under the photo on phones. */
-.post .profile .more-info {
-  display: none;
-}
+/* Home: CV, Email and LinkedIn icons, beside the name on wide screens and under the subjects on phones. */
 .home-links {
   display: inline-flex;
   align-items: center;
@@ -707,23 +704,36 @@ ul.ex-desc li + li {
     margin-bottom: 1.2rem;
   }
 
-  /* Home: name, links and a smaller photo, centered. */
+  /* Home: the photo on the left; the name, the subjects one to a line and the links beside it. */
+  .post:has(.profile) {
+    position: relative;
+  }
   .post-header:has(.desc) {
-    justify-content: center;
-    text-align: center;
+    align-content: center;
+    row-gap: 0;
+    min-height: 124px;
+    margin-bottom: 1.35rem;
+    padding-left: calc(124px + 1.15rem);
+  }
+  .post:has(.profile) .post-title {
+    flex-basis: 100%;
+    margin: 0 0 0.3rem;
+    font-size: min(1.75rem, 6.6vw);
+  }
+  .home-sub {
+    font-size: 0;
+    line-height: 0;
+  }
+  .home-sub span {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.4;
   }
   .post-header .home-links {
-    display: none;
-  }
-  .post .profile .more-info {
-    display: block;
-    margin: 0.9rem 0 0;
-    font-family: inherit;
-    text-align: center;
-  }
-  .home-links {
-    gap: 1.3rem;
-    font-size: 1.5rem;
+    order: 3;
+    gap: 1.05rem;
+    margin-top: 0.55rem;
+    font-size: 1.25rem;
   }
   /* Label and items run on as one line of text. */
   .kv {
@@ -738,13 +748,20 @@ ul.ex-desc li + li {
     content: ":";
   }
   .post .profile {
+    position: absolute;
+    top: 0;
+    left: 0;
     float: none;
-    width: 46%;
-    margin: 0 auto 1.2rem;
+    width: 124px;
+    margin: 0;
   }
-  /* Phones show the photo as it is, square; wide screens keep the round crop. */
+  .post .profile figure {
+    margin: 0;
+  }
+  /* Phones show the photo square, with the corners of the project pictures below; wide screens keep the round crop. */
   .post .profile img {
-    border-radius: 0;
+    border-radius: 10px;
+    box-shadow: none !important;
   }
 
   /* Experience */
