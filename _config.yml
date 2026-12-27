@@ -288,6 +288,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Not linked from any page; only older CVs link to it.
+  - scope:
+      path: "LIGENTEC CHIP TAPE OUT.pdf"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
