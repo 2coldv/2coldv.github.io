@@ -6,7 +6,9 @@
 //   2. so do its own small scripts, in the order in which they ran before;
 //   3. a picture without a size gets its real one, so the text below does not move when the picture arrives (the list
 //      thumbnails, pj-img, have their place reserved in the stylesheet);
-//   4. a page described to search engines only as "Notes" gets its first sentences as the description.
+//   4. a page described to search engines only as "Notes" gets its first sentences as the description;
+//   5. the photo on Home is described by a name instead of its file name.
+// What the template would publish but this site does not use, a sample résumé and an empty page, is left out.
 // The files in assets/css and assets/js stay where they are; only the links to them in the pages are replaced.
 const fs = require("fs");
 const path = require("path");
@@ -75,6 +77,8 @@ function finish(html) {
     return wh ? tag.replace("<img", `<img width="${wh[0]}" height="${wh[1]}"`) : tag;
   });
 
+  html = html.replace('alt="profile.jpg"', 'alt="Chanseung Lee"');
+
   const short = /(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]{0,20}(">)/g;
   if (short.test(html)) {
     let about = "";
@@ -88,6 +92,8 @@ function finish(html) {
   }
   return html;
 }
+
+for (const unused of ["assets/json/resume.json", "_pages"]) fs.rmSync(path.join(site, unused), { recursive: true, force: true });
 
 let pages = 0;
 for (const entry of fs.readdirSync(site, { recursive: true })) {
