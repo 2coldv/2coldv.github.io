@@ -39,7 +39,7 @@ I aim to build scalable, manufacturable photonic chips for quantum computing and
     <h3 class="pj-t"><a href="{{ '/projects/qfc/' | relative_url }}"><span class="pj-tx">Quantum Frequency Conversion</span></a></h3>
   </div>
   <div class="pc-i">
-    <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-source-cover.jpg' | relative_url }}" alt="Layout of the photon-pair source chip in color on a dark ground: two rings with their interferometer loops, heaters, metal lines and pads, and one of the pump splitters"></a>
+    <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-source-layout.png' | relative_url }}" alt="KLayout view of part of the design: two photon-pair rings with their interferometer loops, heaters, metal lines and pads, and one of the pump splitters"></a>
     <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">SiN Photon-Pair Source Design</span></a></h3>
   </div>
   <div class="pc-i">
