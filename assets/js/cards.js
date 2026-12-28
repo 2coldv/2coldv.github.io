@@ -9,7 +9,7 @@
   var card = Array.prototype.slice.call(row.children), box = row.parentNode;
   var phone = window.matchMedia("(max-width: 720px)");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var START = 2000, HOLD = 5000; // the wait before they set off, and after a touch or an arrow, in ms
+  var START = 1500, HOLD = 5000; // the wait before they set off, and after a touch or an arrow, in ms
   var done = still || !("IntersectionObserver" in window); // true once the last card has been reached
   var free = false; // true while the cards drift, false while the row scrolls
   var x = 0, v = 0, end = 0, last = 0, frame = 0, timer = 0;
@@ -63,8 +63,8 @@
   function tick(t) {
     var dt = Math.min(50, t - (last || t)), go = seen && !over && !held;
     last = t;
-    v += ((go ? (phone.matches ? 30 : 70) : 0) - v) * (1 - Math.exp(-dt / 300)); // px per second
-    v = Math.min(v, (end - x) * 1.6 + 3); // slows down before the last card
+    v += ((go ? (phone.matches ? 42 : 95) : 0) - v) * (1 - Math.exp(-dt / 300)); // px per second
+    v = Math.min(v, (end - x) * 2 + 3); // slows down before the last card
     if (!go && v < 1.5) {
       v = 0;
       x = Math.round(x);
