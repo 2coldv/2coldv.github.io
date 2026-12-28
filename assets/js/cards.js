@@ -1,167 +1,137 @@
-/* Home: the project cards. They drift by slowly and without end, sideways, or down on a phone. They ease to a stop under
-   the pointer, and wait for a while after a touch or an arrow. While they drift the cards are shifted by transforms, which
-   move by fractions of a pixel; a finger, a trackpad or the keyboard gets an ordinary scrolling row, at the same place.
-   Readers who ask for less motion have that row from the start. */
+/* Home: the project cards. They drift by slowly, sideways, or down on a phone, and come to rest at the last one. On the way
+   they ease to a stop under the pointer, and wait for a while after a touch or an arrow. While they drift the cards are
+   shifted by transforms, which move by fractions of a pixel; a finger, a trackpad, the arrows and the keyboard get an
+   ordinary scrolling row, at the same place. Readers who ask for less motion have only that row. */
 (function () {
   "use strict";
   var row = document.querySelector(".pc"), b = document.querySelectorAll(".pc-b");
   if (!row || b.length < 2) return;
-  var card = Array.prototype.slice.call(row.children), N = card.length;
+  var card = Array.prototype.slice.call(row.children), box = row.parentNode;
   var phone = window.matchMedia("(max-width: 720px)");
-  var first = 0; // the card that stands first now
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var START = 2000, HOLD = 5000; // the wait before they set off, and after a touch or an arrow, in ms
+  var done = still || !("IntersectionObserver" in window); // true once the last card has been reached
+  var free = false; // true while the cards drift, false while the row scrolls
+  var x = 0, v = 0, end = 0, last = 0, frame = 0, timer = 0;
+  var seen = false, over = false, held = false, width = window.innerWidth;
 
   function side() {
     return phone.matches ? "scrollTop" : "scrollLeft";
   }
   function step() {
-    var a = card[first].getBoundingClientRect(), n = card[(first + 1) % N].getBoundingClientRect();
+    var a = card[0].getBoundingClientRect(), n = card[1].getBoundingClientRect();
     return phone.matches ? n.top - a.top : n.left - a.left;
   }
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-    var mark = function () {
-      var end = phone.matches ? row.scrollHeight - row.clientHeight : row.scrollWidth - row.clientWidth;
-      b[0].disabled = row[side()] < 4;
-      b[1].disabled = row[side()] > end - 4;
-    };
-    [-1, 1].forEach(function (d, i) {
-      b[i].addEventListener("click", function () {
-        row[side()] += d * step();
-      });
-    });
-    row.addEventListener("scroll", mark, { passive: true });
-    window.addEventListener("resize", mark);
-    mark();
-    return;
+  function measure() {
+    end = phone.matches ? row.scrollHeight - row.clientHeight : row.scrollWidth - row.clientWidth;
   }
-
-  var HOLD = 5000; // the wait after a touch or an arrow, in ms
-  var x = 0, v = 0, last = 0, frame = 0, timer = 0, glide = null;
-  var free = true; // false while the reader scrolls the row
-  var seen = false, over = false, held = false, width = window.innerWidth;
-
-  function put() {
+  function mark() {
+    var at = free ? x : row[side()];
+    b[0].disabled = at < 4;
+    b[1].disabled = at > end - 4;
+  }
+  function put(at) {
     card.forEach(function (c) {
-      c.style.transform = x ? "translate3d(" + (phone.matches ? "0," + -x + "px" : -x + "px,0") + ",0)" : "";
+      c.style.transform = at ? "translate3d(" + (phone.matches ? "0," + -at + "px" : -at + "px,0") + ",0)" : "";
     });
   }
-  function turn(n) {
-    first = (first + n + N) % N;
-    card.forEach(function (c, i) {
-      c.style.order = (i - first + N) % N;
-    });
-  }
-  /* Cards that have left go to the end of the row, so that it never runs out. */
-  function wrap(s) {
-    while (x > s - 0.01) {
-      turn(1);
-      x -= s;
-    }
-  }
+  /* From drifting to scrolling, and back, without a visible change. */
   function grab() {
-    glide = null;
-    v = 0;
+    cancelAnimationFrame(frame);
+    frame = v = 0;
     if (!free) return;
     free = false;
-    var at = x;
-    x = 0;
-    put();
-    row[side()] = at;
+    put(0);
+    row[side()] = x;
+    mark();
   }
   function release() {
     if (free) return;
-    free = true;
+    measure();
     x = row[side()];
-    wrap(step());
+    free = true;
+    row.style.scrollSnapType = "none";
     row[side()] = 0;
-    put();
+    put(x);
+  }
+  function rest() {
+    done = true;
+    x = end;
+    grab();
+    row.style.scrollSnapType = "";
   }
   function tick(t) {
-    var dt = Math.min(50, t - (last || t)), s = step(), k;
+    var dt = Math.min(50, t - (last || t)), go = seen && !over && !held;
     last = t;
-    if (glide) {
-      glide.t += dt;
-      k = Math.min(1, glide.t / 650);
-      x = glide.from + (glide.to - glide.from) * (0.5 - Math.cos(Math.PI * k) / 2);
-      if (k === 1) glide = null;
-    } else {
-      k = seen && !over && !held ? (phone.matches ? 30 : 70) : 0; // px per second
-      v += (k - v) * (1 - Math.exp(-dt / 300));
-      if (!k && v < 1.5) {
-        v = 0;
-        x = Math.round(x);
-      }
-      x += (v * dt) / 1000;
+    v += ((go ? (phone.matches ? 30 : 70) : 0) - v) * (1 - Math.exp(-dt / 300)); // px per second
+    v = Math.min(v, (end - x) * 1.6 + 3); // slows down before the last card
+    if (!go && v < 1.5) {
+      v = 0;
+      x = Math.round(x);
     }
-    if (!glide) wrap(s);
-    put();
-    frame = glide || v || k ? requestAnimationFrame(tick) : 0;
+    x += (v * dt) / 1000;
+    if (x > end - 0.4) return rest();
+    put(x);
+    mark();
+    frame = go || v ? requestAnimationFrame(tick) : 0;
   }
   function run() {
-    if (!free && (over || held || !seen)) return;
+    if (done || over || held || !seen) return;
     release();
+    if (end < 4 || x > end - 4) return rest();
     if (!frame) {
       last = 0;
       frame = requestAnimationFrame(tick);
     }
   }
-  function hold() {
+  function hold(ms) {
+    if (done) return;
     held = true;
     clearTimeout(timer);
     timer = setTimeout(function () {
       held = false;
       run();
-    }, HOLD);
-  }
-  function stop() {
-    cancelAnimationFrame(frame);
-    frame = 0;
+    }, ms > 0 ? ms : HOLD);
   }
   function take() {
-    stop();
     grab();
     hold();
   }
 
-  row.style.scrollSnapType = "none";
-  row.style.overflowAnchor = "none";
-  b[0].disabled = b[1].disabled = false;
+  measure();
+  mark();
   [-1, 1].forEach(function (d, i) {
     b[i].addEventListener("click", function () {
-      release();
-      hold();
-      var s = step(), to;
-      if (glide) to = glide.to + d * s; // pressed again on the way
-      else to = x > s / 2 ? s + d * s : d * s;
-      if (to < 0) {
-        turn(-1);
-        x += s;
-        to += s;
-      } else if (to > s && x >= s) {
-        turn(1);
-        x -= s;
-        to -= s;
-      }
-      glide = { from: x, to: Math.min(to, 2 * s), t: 0 };
-      v = 0;
-      if (!frame) {
-        last = 0;
-        frame = requestAnimationFrame(tick);
-      }
+      take();
+      var s = step(), at = row[side()] / s, to = d < 0 ? Math.ceil(at - 0.1) - 1 : Math.floor(at + 0.1) + 1;
+      row.scrollTo({ left: phone.matches ? 0 : to * s, top: phone.matches ? to * s : 0, behavior: still ? "auto" : "smooth" });
     });
   });
+  row.addEventListener("scroll", function () {
+    if (free) return;
+    mark();
+    hold();
+  }, { passive: true });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth !== width) {
+      width = window.innerWidth;
+      grab();
+      hold();
+    }
+    if (!free) {
+      measure();
+      mark();
+    }
+  });
+  if (done) return;
 
   row.addEventListener("pointerdown", function (e) {
     if (e.pointerType !== "mouse") take();
   });
   row.addEventListener("touchmove", hold, { passive: true });
-  row.addEventListener("scroll", function () {
-    if (!free) hold();
-  }, { passive: true });
   row.addEventListener("wheel", function (e) {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) take();
   }, { passive: true });
-  var box = row.parentNode;
   box.addEventListener("pointerenter", function (e) {
     if (e.pointerType === "mouse") over = true;
   });
@@ -173,7 +143,6 @@
   row.addEventListener("focusin", function (e) {
     if (!e.target.matches(":focus-visible")) return;
     over = true;
-    stop();
     grab();
     e.target.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
@@ -181,19 +150,10 @@
     over = box.matches(":hover");
     hold();
   });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth === width) return;
-    width = window.innerWidth;
-    stop();
-    glide = null;
-    x = v = 0;
-    put();
-    row.scrollTop = row.scrollLeft = 0;
-    free = true;
-    run();
-  });
   new IntersectionObserver(function (e) {
+    var first = !seen && !free;
     seen = e[e.length - 1].intersectionRatio >= 0.35;
-    if (seen) run();
+    if (seen && first && !held) hold(START);
+    else run();
   }, { threshold: [0, 0.35] }).observe(row);
 })();
