@@ -11,7 +11,61 @@ nav: false
   <li>Designed four SiN photon-pair sources on one chip, from the couplers to a layout that passes the foundry's design-rule check.</li>
   <li>In simulation a ring reaches a purity of 99.4%, and tuning brings the four within 0.04 GHz of each other.</li>
 </ul>
-<h2 class="ds-h sv-first">High-purity photon pairs</h2>
+<h2 class="ds-h sv-first">Motivation: a photonic chip that generates images</h2>
+<p>The sources on this page are meant for a boson-sampling chip, where identical photons interfere in a mesh of interferometers. The project started from one use of such a chip, a quantum generative adversarial network (QGAN). In a GAN, a generator makes images and a discriminator judges whether they look real. <a href="https://arxiv.org/abs/2405.06023">Sedrakyan and Salavrakos (2024)</a> used a photonic chip as the generator, where each output pattern sets the brightness of one pixel, and trained it to draw the digit zero.</p>
+<p>With many photons, this kind of sampling is believed to be hard for a classical computer, but only if the photons are identical and the loss is low. That is why the light source matters, and it was my part of the project.</p>
+{% raw %}
+<figure class="ds-fig qg">
+<style>.qg svg{display:block;width:100%;height:auto;font-family:inherit}.qg text{fill:#3b4252}.qg .b{font-weight:500;fill:#1b1f2a}</style>
+<svg class="on-pc" id="qg-pc" viewBox="10 0 642 300" role="img" aria-label="Simulated training of a small photonic chip as the generator of a GAN. The chip image starts as a few bright pixels and becomes a zero after 800 steps."></svg>
+<svg class="on-ph" id="qg-ph" viewBox="7 0 340 322" role="img" aria-label="Simulated training of a small photonic chip as the generator of a GAN. The chip image starts as a few bright pixels and becomes a zero after 800 steps."></svg>
+<figcaption class="pf-cap"><b>Toy simulation of the training.</b> Two identical photons enter a chip with five waveguides and ten interferometers, and the detectors are assumed to count photons. The dials show the chip's 20 phases. The discriminator sees the chip image and real images, and the phases are changed until the chip image looks real. The first rounds are slowed down. After 800 steps the image matches a zero to 88%. The QGAN itself has not been built.</figcaption>
+<script>
+(function(){
+var D={"s":[0,10,20,30,40,50,60,70,80,90,100,120,140,160,180,200,250,300,350,400,450,500,550,600,650,700,750,800],"p":[[2,5,17,100,100,2,11,100,70,0,1,0,9,3,0],[24,30,52,100,95,6,12,79,18,2,7,1,55,12,1],[85,66,100,100,100,8,16,12,9,9,32,3,100,41,4],[100,100,31,54,84,39,26,13,31,8,27,17,100,100,26],[16,95,3,19,15,100,59,23,99,45,24,99,27,96,72],[9,68,4,16,16,100,85,44,65,100,17,100,13,49,53],[68,80,94,25,57,24,64,10,26,92,26,56,29,100,81],[100,74,100,54,41,13,43,7,4,56,28,29,67,100,68],[77,86,80,97,22,28,62,19,2,59,43,20,100,100,21],[48,92,46,81,19,67,96,19,8,65,35,44,100,86,24],[37,86,1,59,37,100,44,36,96,17,9,83,37,74,100],[57,62,22,100,11,49,100,8,18,79,10,73,100,86,43],[100,46,100,79,18,9,45,5,21,57,27,73,54,84,59],[50,66,34,94,11,72,78,11,63,21,7,49,75,93,100],[62,56,80,69,7,75,62,2,89,8,34,70,56,89,75],[51,11,93,84,10,51,90,19,71,87,12,32,86,93,43],[100,81,63,78,11,66,46,27,100,8,21,56,38,57,51],[100,65,30,100,14,66,73,10,91,20,5,49,56,73,45],[56,67,68,100,14,65,100,11,57,41,11,44,82,82,32],[83,90,100,63,3,27,45,13,78,18,21,84,48,91,70],[25,33,90,76,8,33,100,0,39,72,13,74,93,100,53],[18,43,54,57,7,28,91,18,20,100,9,99,95,100,63],[61,56,74,100,12,61,100,5,46,44,9,42,92,84,33],[42,48,54,100,15,50,100,12,81,55,9,54,80,80,48],[64,57,70,82,14,39,83,8,63,45,13,76,60,93,65],[69,91,51,76,12,41,72,13,63,39,10,86,50,89,72],[87,62,87,81,11,41,75,7,61,36,8,51,60,100,64],[70,52,87,85,11,48,82,9,70,41,10,48,67,96,57]],"a":[[194,124,133,135,355,228,243,119,245,44,19,306,3,352,298,283,17,75,306,156],[189,124,129,135,349,223,245,113,250,49,17,312,9,357,302,286,14,70,302,163],[187,124,125,135,340,222,238,109,251,50,24,319,15,358,304,281,10,68,295,170],[192,124,115,135,333,222,232,115,246,50,32,316,20,358,292,273,356,68,295,171],[201,124,119,135,328,214,221,106,236,59,45,317,25,7,295,262,343,60,305,185],[201,124,130,135,327,212,222,98,235,61,50,328,26,6,305,261,342,59,309,191],[192,124,134,135,326,216,232,109,243,56,51,323,25,356,297,271,353,66,309,183],[189,124,131,135,325,219,243,111,246,53,50,320,26,355,293,283,356,68,316,179],[192,124,133,135,329,217,252,105,244,55,45,325,28,358,294,292,354,67,315,180],[196,124,129,135,332,210,254,98,241,62,45,328,33,4,288,295,350,65,308,187],[200,124,117,135,331,202,249,95,238,70,55,319,36,12,275,293,345,64,311,196],[201,124,125,135,328,215,256,96,242,57,49,322,53,3,285,295,349,76,307,195],[191,124,129,135,326,221,255,100,250,51,53,326,58,357,284,295,356,79,300,192],[197,124,120,135,319,215,252,99,240,58,48,308,55,10,274,293,342,74,312,192],[199,124,115,135,325,220,248,108,240,52,41,306,59,4,271,292,342,79,322,185],[200,124,126,135,324,220,252,113,239,52,37,312,74,357,277,293,344,83,318,180],[198,124,117,135,325,217,240,104,252,55,34,304,66,3,276,290,336,92,322,189],[200,124,118,135,324,214,242,101,254,58,35,308,61,359,279,287,340,95,309,196],[204,124,124,135,319,215,240,106,248,57,30,311,63,357,283,286,337,90,316,187],[205,124,120,135,319,218,231,108,251,54,36,305,58,355,281,281,339,103,320,190],[208,124,127,135,320,219,235,108,240,53,34,311,62,353,282,282,344,94,318,185],[210,124,131,135,322,219,233,104,240,53,42,312,56,354,288,281,338,91,317,192],[207,124,123,135,314,212,242,106,245,60,31,307,56,356,287,282,351,100,312,192],[209,124,128,135,315,207,237,111,241,65,32,303,61,358,286,277,350,100,312,190],[206,124,126,135,317,210,233,109,245,62,36,306,55,355,289,273,350,101,315,188],[206,124,124,135,317,210,230,105,247,62,38,307,49,358,289,272,346,101,313,192],[203,124,123,135,313,211,234,109,247,61,34,306,53,354,287,275,353,103,314,186],[205,124,125,135,313,210,236,111,244,62,33,304,55,355,286,276,354,103,314,186]],"r":[73,81,68,62,4,60,73,4,63,60,1,86,75,55,71]},NS='http://www.w3.org/2000/svg',BL=[31,95,209],GR=[14,140,120],N=D.s.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(p,t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e;}
+function mix(c,v){var f=.04+.92*v/100;return 'rgb('+c.map(function(q){return Math.round(255+(q-255)*f);}).join()+')';}
+var Z=[];for(var l=0;l<5;l++)for(var a=l%2;a<4;a+=2)Z.push([l,a]);
+function build(id,o){var s=document.getElementById(id),V={},yr=function(i){return o.my+i*o.dy;},f=o.f;
+ var tx=function(x,y,t,c,an,sz){return el(s,'text',{x:x,y:y,'class':c||'','text-anchor':an||'middle','font-size':sz||f},t);};
+ var ar=function(d,col){el(s,'path',{d:d,fill:'none',stroke:col,'stroke-width':1.8});},tip=function(x,y,dx,dy,col){el(s,'path',{d:'M'+x+' '+y+'l'+(-dx*7-dy*4)+' '+(-dy*7-dx*4)+'l'+(dy*8)+' '+(dx*8)+'z',fill:col});};
+ for(var i=0;i<5;i++)el(s,'line',{x1:o.x0,x2:o.x1,y1:yr(i),y2:yr(i),stroke:'#a9b3c6','stroke-width':1.6});
+ V.light=el(s,'g',{opacity:0});for(i=0;i<5;i++)el(V.light,'line',{x1:o.x0,x2:o.x1,y1:yr(i),y2:yr(i),stroke:'#5b93ee','stroke-width':3.6});
+ V.nd=[];V.bx=[];Z.forEach(function(z){var x=o.zx+z[0]*o.dx,y=yr(z[1])-(o.h-o.dy)/2;V.bx.push(el(s,'rect',{x:x,y:y,width:o.w,height:o.h,rx:5,fill:'#fff',stroke:'#1f5fd1','stroke-width':1.6}));
+  [0,1].forEach(function(q){var cx=x+o.w/2,cy=y+o.h*(q?.73:.27);el(s,'circle',{cx:cx,cy:cy,r:o.r,fill:'#fff',stroke:'#8a93a6','stroke-width':1});V.nd.push([el(s,'line',{x1:cx,y1:cy,stroke:'#0e8c78','stroke-width':2.4,'stroke-linecap':'round'}),cx,cy]);});});
+ for(i=0;i<5;i++)el(s,'circle',{cx:o.x1+5,cy:yr(i),r:o.r*.55,fill:'#fff',stroke:'#5b6375','stroke-width':1.4});
+ [1,3].forEach(function(i){el(s,'circle',{cx:o.x0-2,cy:yr(i),r:o.r*1.1,fill:'#1f5fd1',opacity:.18});el(s,'circle',{cx:o.x0-2,cy:yr(i),r:o.r*.55,fill:'#1f5fd1'});});
+ var grid=function(x,y){var g=[];for(var k=0;k<15;k++)g.push(el(s,'rect',{x:x+(k%3)*o.u,y:y+Math.floor(k/3)*o.u,width:o.u,height:o.u,stroke:'#c5ccd9','stroke-width':1,fill:'#fff'}));return g;};
+ V.im=grid(o.cx,o.gy);grid(o.rx,o.gy).forEach(function(e,k){e.setAttribute('fill',mix(GR,D.r[k]));});o.extra(s,V,tx,ar,tip);
+ V.pulse=el(s,'circle',{r:5,fill:'#0e8c78',opacity:0});V.o=o;return V;}
+function box(s,tx,x,y,w,h,f){el(s,'rect',{x:x,y:y,width:w,height:h,rx:8,fill:'#fff',stroke:'#0e8c78','stroke-width':1.8});tx(x+w/2,y+h/2-2,'Discriminator','b');tx(x+w/2,y+h/2+f+1,'real or fake?');}
+function tag(s,x,y,t,c,f){var g=el(s,'g',{opacity:0});el(g,'rect',{x:x,y:y,width:38,height:f+6,rx:4,fill:c});var e=el(g,'text',{x:x+19,y:y+f,'text-anchor':'middle','font-size':f,'font-weight':500},t);e.style.fill='#fff';return g;}
+var A=[build('qg-pc',{f:13,my:42,dy:40,x0:26,x1:352,zx:48,dx:62,w:36,h:58,r:11.5,u:30,cx:420,rx:560,gy:42,path:[[420,268],[196,268],[196,238]],extra:function(s,V,tx,ar,tip){
+  tx(189,16,'Generator: photonic chip','b');tx(465,30,'Chip image','b');tx(605,30,'Real image','b');tx(465,209,'one pattern = one pixel','','middle',12);tx(605,209,'training data','','middle',12);tx(196,232,'trainable phases');
+  ar('M372 122H408','#5b6375');tip(414,122,1,0,'#5b6375');ar('M465 216V236M605 216V236','#0e8c78');tip(465,243,0,1,'#0e8c78');tip(605,243,0,1,'#0e8c78');box(s,tx,420,244,230,48,13);
+  ar('M420 268H196V246','#0e8c78');tip(196,239,0,-1,'#0e8c78');tx(306,260,'update the phases');V.fake=tag(s,417,217,'fake','#d2492a',13);V.real=tag(s,615,217,'real','#0e8c78',13);V.st=tx(26,278,'','b','start',20);}}),
+ build('qg-ph',{f:12,my:36,dy:27,x0:20,x1:326,zx:38,dx:60,w:28,h:44,r:8.6,u:19,cx:26,rx:112,gy:206,path:[[272,216],[272,164]],extra:function(s,V,tx,ar,tip){
+  tx(180,14,'Generator: photonic chip','b');tx(54,199,'Chip image','b');tx(140,199,'Real image','b');tx(54,316,'pattern = pixel','','middle',11);tx(140,316,'training data','','middle',11);
+  ar('M54 160V178','#5b6375');tip(54,185,0,1,'#5b6375');ar('M172 240H194','#0e8c78');tip(201,240,1,0,'#0e8c78');box(s,tx,203,216,142,48,12);
+  ar('M272 216V170','#0e8c78');tip(272,163,0,-1,'#0e8c78');tx(264,196,'update phases','','end',11);V.fake=tag(s,203,270,'fake','#d2492a',12);V.real=tag(s,247,270,'real','#0e8c78',12);V.st=tx(203,316,'','b','start',18);}})];
+var F0=8.5,GAP=.13,E=F0+GAP*(N-4),END=E+3.6;
+function on(t,a,b){return t>=a&&t<b?1:0;}
+function show(t){var im=t<.9?-1:0,di=0,li=on(t,.25,.95),fl=0,tg=0,pu=-1;
+ for(var n=1;n<4;n++){var u=t-(1.7+2.25*(n-1));if(u>=1.05)di=n;if(u>=1.75)im=n;tg=tg||on(u,0,.85);li=li||on(u,1.3,1.9);fl=fl||on(u,1,1.35);if(u>=.35&&u<1)pu=(u-.35)/.65;}
+ if(t>=F0){im=di=Math.min(N-1,4+Math.floor((t-F0)/GAP));if(t<E){li=1;pu=((t-F0)/.5)%1;}}
+ A.forEach(function(V){V.im.forEach(function(e,k){e.setAttribute('fill',im<0?'#fff':mix(BL,D.p[im][k]));});
+  V.nd.forEach(function(q,k){var a=D.a[di][k]*Math.PI/180,r=V.o.r*.8;q[0].setAttribute('x2',q[1]+r*Math.sin(a));q[0].setAttribute('y2',q[2]-r*Math.cos(a));});
+  V.bx.forEach(function(e){e.setAttribute('fill',fl?'#bfe6df':'#fff');});V.light.setAttribute('opacity',li);V.fake.setAttribute('opacity',tg);V.real.setAttribute('opacity',tg);V.st.textContent='Step '+D.s[Math.max(0,im)];
+  if(pu<0)V.pulse.setAttribute('opacity',0);else{var P=V.o.path,L=[],S=0,i;for(i=1;i<P.length;i++){L.push(Math.abs(P[i][0]-P[i-1][0])+Math.abs(P[i][1]-P[i-1][1]));S+=L[i-1];}var d=pu*S;for(i=0;i<L.length-1&&d>L[i];i++)d-=L[i];var k=d/L[i];V.pulse.setAttribute('cx',P[i][0]+(P[i+1][0]-P[i][0])*k);V.pulse.setAttribute('cy',P[i][1]+(P[i+1][1]-P[i][1])*k);V.pulse.setAttribute('opacity',1);}});}
+window.qgShow=show;show(still?END-1:0);if(still)return;
+var fig=document.querySelector('.qg'),run=false,t=0,last=0;function step(n){if(!run)return;t+=Math.min(.1,(n-last)/1000);last=n;if(t>END)t=0;show(t);requestAnimationFrame(step);}
+new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=true;last=performance.now();requestAnimationFrame(step);}else if(!v)run=false;},{threshold:.3}).observe(fig);
+})();
+</script>
+</figure>
+{% endraw %}
+
+<h2 class="ds-h">High-purity photon pairs</h2>
 <p>In an ordinary ring the pump, signal and idler resonances share one linewidth, which limits the purity of the heralded photon to about 92–93% (<a href="https://doi.org/10.1364/OL.42.003638">Vernon et al. 2017</a>). Coupling the pump through one interferometer and the signal and idler through another sets the pump linewidth separately, and a broader pump resonance makes the pair separable.</p>
 
 {% raw %}
