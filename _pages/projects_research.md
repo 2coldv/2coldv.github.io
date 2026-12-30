@@ -29,7 +29,7 @@ nav: false
     <a class="pj-imglink" href="{{ '/projects/microring-resonators/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ring-cover.jpg' | relative_url }}" alt="Illustration of the SiN tape-out chip seen from above"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/microring-resonators/' | relative_url }}"><span class="pj-tx">SiN Microring Resonators: Design, Simulation and Measurement</span></a></h3>
-      <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2026</p>
+      <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2025–2026</p>
       <p class="pj-d">Designed photon-pair rings on a SiN tape-out, simulated the critical-coupling gap of its squeezed-light rings, and compared a measured double ring with simulation.</p>
     </div>
   </div>
@@ -38,7 +38,7 @@ nav: false
     <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-source-layout.png' | relative_url }}" alt="KLayout view of part of the design: two photon-pair rings with their interferometer loops, heaters, metal lines and pads, and one of the pump splitters"></a>
     <div>
       <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">Survey and Design of Microring Quantum Light Sources</span></a></h3>
-      <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2026</p>
+      <p class="pj-m">KAIST → SNU, Q-SPIN Lab · 2025–2026</p>
       <p class="pj-d">Surveyed microring light sources and carried out the PIC design of four SiN photon-pair sources.</p>
     </div>
   </div>
