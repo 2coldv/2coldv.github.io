@@ -2496,3 +2496,68 @@ ul.ap-list + .ds-fig {
     line-height: 1.4;
   }
 }
+.post .nb {
+  white-space: nowrap;
+}
+/* Phones: two pictures side by side, with every label large enough to read */
+.post .lg .gq.m2 text {
+  font-size: 19px;
+}
+@media (max-width: 576px) {
+  .post .pj-nums span {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .post .ds-duo .ds-t,
+  .post .sv-grid .ds-t,
+  .post .lg .rp-duo .rp-title,
+  .post .lg .rp-duo .rp-abh,
+  .post .lg .rp-wide .rp-abh {
+    font-size: 0.78rem;
+  }
+  .post .lg .rp-trio figcaption,
+  .post .lg .rp-trio figcaption b,
+  .post .lg .rp-pair figcaption,
+  .post .lg .rp-pair figcaption b {
+    font-size: 0.68rem;
+  }
+  .post .lg .rp-trio .gq text {
+    font-size: 54px;
+  }
+  .post .lg .rp-trio .gq text[text-anchor="end"] {
+    font-size: 44px;
+  }
+  .post .lg .rp-trio .gq.m2 text {
+    font-size: 36px;
+  }
+  .post .lg .rp-pair .gq text {
+    font-size: 46px;
+  }
+  .post .lg .rp-trio .gq text[y="44"],
+  .post .lg .rp-pair .gq text[y="42"] {
+    transform: translateY(13px);
+  }
+  .post .lg .rp-trio .gq text[y="324"],
+  .post .lg .rp-trio .gq.m2 text[y="278"] {
+    transform: translateY(-9px);
+  }
+  .post .lg .rp-wide > svg.qm-bar {
+    width: 190px;
+    overflow: visible;
+  }
+  .post .lg .gq .np {
+    font-size: 28px;
+  }
+  .post .svt {
+    font-size: 15px;
+  }
+  .post .svs {
+    font-size: 14px;
+  }
+  .post .sv-dev .svt {
+    font-size: 14px;
+  }
+  .post .cp > span {
+    font-size: 0.68rem;
+  }
+}
