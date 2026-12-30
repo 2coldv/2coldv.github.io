@@ -345,6 +345,47 @@ strong {
 .post .pj-nums + .ds-fig {
   margin-top: 1.8rem;
 }
+/* "light in" written on the simulated couplers */
+.post .cp {
+  position: relative;
+}
+.post .cp > span {
+  position: absolute;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+}
+.post .cp > .cp-1 {
+  left: 12%;
+  top: 19%;
+  color: #1b1f2a;
+}
+.post .cp > .cp-2 {
+  left: 11%;
+  top: 7%;
+}
+.post .cp > .cp-3 {
+  left: 2%;
+  top: 46%;
+}
+.post .cp > .cp-4 {
+  left: 2%;
+  top: 48%;
+}
+@media (max-width: 576px) {
+  .post .cp > span {
+    font-size: 0.62rem;
+  }
+  .post .cp > .cp-1,
+  .post .cp > .cp-2 {
+    left: 20%;
+  }
+}
+.post .fx {
+  width: 100%;
+  height: auto;
+}
 .post .pj-more {
   margin: 0.9rem 0 0;
 }
