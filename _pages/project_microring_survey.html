@@ -1052,415 +1052,75 @@ L 165 113
 
 <h3 class="ds-sub">Four rings at the same frequency</h3>
 <p>Photons from different rings interfere fully only if their frequencies agree to a small part of their 0.33 GHz linewidth. A change of 1 nm in waveguide width already moves a ring by about 13 GHz and turns a loop by 37°, so every ring and every loop has its own heater.</p>
+<!-- COMSOL animation: heater of ring S2 switched on (video) with the numbers written over it by the script below. -->
+<style>
+.hf {margin: 1.6rem 0 2rem;}
+.hf-map {position: relative; container-type: inline-size; aspect-ratio: 1846 / 988; overflow: hidden; background: #1c0a5a; color: #fff;}
+.hf-map video {position: absolute; inset: 0; width: 100%; height: 100%; display: block;}
+.post .hf-map div {color: #fff; position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.25; font-variant-numeric: tabular-nums;}
+.post .hf-map .hf-n {top: 52.1%; transform: translate(-50%, -50%); font-size: calc(6px + 1.4cqw); font-weight: 500;}
+.hf-map .hf-v {top: 3.4%; font-size: calc(6.5px + 1.45cqw); font-weight: 500;}
+.post .hf-map .hf-v span {display: block; color: #fff; font-size: 0.82em; font-weight: 400;}
+.hf-row {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.4rem, 5vw, 3.4rem); margin: 0.9rem 0 0.7rem; font-size: 0.9rem;}
+.hf-row p {margin: 0 0 0.45rem; line-height: 1.3; font-variant-numeric: tabular-nums;}
+.hf-row b {font-weight: 500;}
+.hf-bar {position: relative; height: 8px; border-radius: 4px; background: #d5dae2;}
+.hf-bar i {position: absolute; left: 0; top: 0; height: 100%; width: 100%; border-radius: 4px; background: var(--global-theme-color);}
+.hf-tk {position: relative; height: 1.25rem; margin-top: 0.3rem; font-size: 0.8rem; color: var(--global-text-color-light);}
+.hf-tk span {position: absolute; transform: translateX(-50%); white-space: nowrap;}
+.hf-tk span:first-child {transform: none;}
+.hf-tk span.hf-e {transform: translateX(-100%);}
+@media (min-width: 992px) {.post .hf {width: var(--fig-w); max-width: none;} .post .hf > figcaption {max-width: var(--text-w);}}
+@media (max-width: 576px) {.hf-row {font-size: 0.78rem;} .hf-tk {font-size: 0.68rem;}}
+</style>
+<figure class="hf" id="hf" role="group" aria-label="Animation of a COMSOL simulation: the heater of ring S2 is switched on and heat spreads over the four sources; ring S2 moves by 17.6 GHz, its neighbors by 0.05 GHz">
+  <div class="hf-map">
+    <video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" poster="{{ '/assets/video/heat-s2.webp' | relative_url }}" data-pc="{{ '/assets/video/heat-s2.mp4' | relative_url }}" data-ph="{{ '/assets/video/heat-s2-ph.mp4' | relative_url }}"></video>
+    <div class="hf-n" style="left: 11.61%">S1</div><div class="hf-n" style="left: 37.23%">S2</div><div class="hf-n" style="left: 62.83%">S3</div><div class="hf-n" style="left: 88.45%">S4</div>
+    <div class="hf-v" style="left: 11.61%">0.05 GHz</div><div class="hf-v" style="left: 37.23%">17.6 GHz<span>8.9 °C warmer</span></div><div class="hf-v" style="left: 62.83%">0.05 GHz</div><div class="hf-v" style="left: 88.45%">0.00 GHz</div>
+  </div>
+  <div class="hf-row" aria-hidden="true">
+    <div><p id="hf-t">Heater on for <b>10 ms</b></p><div class="hf-bar"><i id="hf-b"></i></div><div class="hf-tk"><span style="left: 0">1 µs</span><span class="on-pc" style="left: 25%">10 µs</span><span style="left: 50%">0.1 ms</span><span class="on-pc" style="left: 75%">1 ms</span><span class="hf-e" style="left: 100%">10 ms</span></div></div>
+    <div><p>Temperature rise (°C)</p><div class="hf-bar" style="background: linear-gradient(90deg, #1d0a5b 0%, #280a6b 5%, #370b7b 10%, #460c87 15%, #590d8f 20%, #6e1092 25%, #83138e 30%, #991784 35%, #ae1c74 40%, #c32361 45%, #d72e4d 50%, #e53e39 55%, #ef5226 60%, #f36616 65%, #f7800c 70%, #f5980b 75%, #f4af18 80%, #f3c234 85%, #f4d45c 90%, #fae894 95%, #fdf7cd 100%)"></div><div class="hf-tk"><span style="left: 0">0.001</span><span style="left: 22.6%">0.01</span><span style="left: 45.1%">0.1</span><span style="left: 67.7%">1</span><span style="left: 90.3%">10</span></div></div>
+  </div>
+  <figcaption class="pf-cap"><b>Heating one ring, simulated in COMSOL.</b> The heater of ring S2 is switched on with 100 mW in a 3D model of the four sources, with the bottom of the chip held at 20 °C. The numbers are the shift of each ring; white bars are trenches. S2 moves by 17.6 GHz (0.14 nm), about 50 linewidths, 63% of it within 55 µs. S1 and S3 warm by less than 0.03 °C.</figcaption>
+</figure>
+<script>
+(function () {
+  var root = document.getElementById('hf'), v = root.querySelector('video'), out = root.querySelectorAll('.hf-v'), tl = document.getElementById('hf-t'), bar = document.getElementById('hf-b');
+  // Temperature rise of each ring (°C) at 0 and at 1 µs to 10 ms, ten steps per decade; 1.976 GHz per °C.
+  var D = [[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.000123,0.000331,0.000739,0.00143,0.00251,0.00406,0.00615,0.00877,0.0118,0.0151,0.0184,0.0217,0.0243,0.026,0.0271], [0,0.00889,0.0138,0.0223,0.0379,0.0669,0.118,0.204,0.334,0.522,0.774,1.1,1.5,1.98,2.53,3.16,3.84,4.57,5.3,6.02,6.69,7.28,7.75,8.12,8.37,8.53,8.6,8.64,8.68,8.71,8.74,8.77,8.8,8.82,8.84,8.86,8.87,8.88,8.89,8.89,8.9,8.9], [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.000237,0.000554,0.00111,0.00199,0.00329,0.0051,0.00742,0.0102,0.0132,0.0163,0.0194,0.0219,0.0235,0.0245], [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.000131,0.000244,0.000406,0.000636,0.000913,0.00119,0.00144]], OFF = 0.7, RUN = 6, HOLD = 2.6;
+  function show(s) {
+    var u = s < OFF || s > OFF + RUN + HOLD + 0.25 ? -1 : Math.min((s - OFF) / RUN, 1), k = 1 + 40 * u, i = Math.min(Math.floor(k), 40), w = k - i;
+    for (var r = 0; r < 4; r++) {
+      var T = u < 0 ? 0 : D[r][i] * (1 - w) + D[r][i + 1] * w, g = T * 1.976;
+      out[r].firstChild.nodeValue = g.toFixed(r === 1 ? 1 : 2) + ' GHz';
+      if (r === 1) out[r].lastChild.textContent = T.toFixed(1) + ' °C warmer';
+    }
+    var us = Math.pow(10, 4 * u);
+    tl.firstChild.nodeValue = u < 0 ? 'Heater off' : 'Heater on for '; tl.lastChild.textContent = u < 0 ? '' : us < 99.5 ? us.toFixed(0) + ' µs' : us < 995 ? (us / 1000).toFixed(2) + ' ms' : (us / 1000).toFixed(us < 9950 ? 1 : 0) + ' ms';
+    bar.style.width = 100 * Math.max(u, 0) + '%';
+  }
+  // Someone who asked for less motion, or a phone that does not start videos by itself, sees the last picture and its numbers.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var on = false;
+  function tick() { if (!on) return; if (!v.paused && v.readyState > 1) show(v.currentTime); requestAnimationFrame(tick); }
+  new IntersectionObserver(function (e) {
+    var near = e[e.length - 1].isIntersecting;
+    if (near && !v.src) v.src = v.dataset[root.clientWidth * (window.devicePixelRatio || 1) > 1150 ? 'pc' : 'ph'];
+    if (near) { var p = v.play(); if (p) p.catch(function () {}); if (!on) { on = true; requestAnimationFrame(tick); } } else { v.pause(); on = false; }
+  }, {rootMargin: '200px 0px'}).observe(root);
+})();
+</script>
 <ol class="ds-steps">
-  <li><b>Crosstalk.</b> With the chip on ordinary thermal paste, 100 mW on ring S2 moves it by 18 GHz and its two neighbors by 0.41 and 0.46 GHz.</li>
-  <li><b>Trenches.</b> Trenches etched into the silicon between the sources lower the relative shift of a neighbor by 6% on thermal paste and by 35% on an ideal heat sink. How the chip is mounted matters more than the trenches.</li>
+  <li><b>Crosstalk.</b> On an ideal heat sink, as above, the neighbors hardly move. With the chip on ordinary thermal paste, 100 mW on ring S2 moves it by 18 GHz and its two neighbors by 0.41 and 0.46 GHz.</li>
+  <li><b>Trenches.</b> Trenches etched into the silicon between the sources lower the relative shift of a neighbor by only 6% on thermal paste. How the chip is mounted matters more.</li>
   <li><b>Loop length.</b> A heater can only lengthen a loop, so both loops are drawn 0.11 µm short. A loop that comes out slightly too long then needs no extra turn of phase, which would take about 300 mW.</li>
   <li><b>Tuning.</b> In an example with the rings offset by up to 30 GHz, tuning each source on its own leaves them 1.2 GHz apart. One more round with all the heaters on brings them within 0.04 GHz, for 0.84 W in total.</li>
 </ol>
 <figure class="ds-fig">
   <div class="ds-row ds-2 ds-plots ds-duo">
-    <div><p class="ds-t"><b>a</b> <span class="on-pc">Ring S2 heated with 100 mW</span><span class="on-ph">Ring S2 heated</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-heat-four-ph.webp' | relative_url }}" width="637" height="420"><source type="image/webp" srcset="{{ '/assets/img/amzi-heat-four-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-heat-four.png' | relative_url }}" alt="Simulated temperature rise of the four-source block seen from above with the heater of ring S2 on, and the resonance shift of each ring"></picture></div>
-    <div><p class="ds-t"><b>b</b> <span class="on-pc">Shift of a neighbor, relative to S2</span><span class="on-ph">Shift of a neighbor</span></p><div class="ds-plot on-pc">{% raw %}
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Shift of the neighboring ring, in percent of the shift of the heated ring, for three ways of mounting the chip, with and without trenches. It is largest on thermal paste and smallest on an ideal heat sink, and the trenches lower it in every case." style="stroke-linejoin:round;stroke-linecap:butt">
- <defs>
- </defs>
- <g>
-  <g>
-   <path d="M 0 219.6 
-L 331.2 219.6 
-L 331.2 0 
-L 0 0 
-z
-" style="fill: #ffffff"/>
-  </g>
-  <g>
-   <g>
-    <path d="M 44.7 183.4 
-L 318.6 183.4 
-L 318.6 9.9 
-L 44.7 9.9 
-z
-" style="fill: #ffffff"/>
-   </g>
-   <g>
-    <path d="M 65.021613 183.4 
-L 91.528065 183.4 
-L 91.528065 34.586461 
-L 65.021613 34.586461 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1"/>
-   </g>
-   <g>
-    <path d="M 153.376452 183.4 
-L 179.882903 183.4 
-L 179.882903 129.510995 
-L 153.376452 129.510995 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1"/>
-   </g>
-   <g>
-    <path d="M 241.73129 183.4 
-L 268.237742 183.4 
-L 268.237742 160.515787 
-L 241.73129 160.515787 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1"/>
-   </g>
-   <g>
-    <path d="M 95.062258 183.4 
-L 121.56871 183.4 
-L 121.56871 43.756176 
-L 95.062258 43.756176 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a"/>
-   </g>
-   <g>
-    <path d="M 183.417097 183.4 
-L 209.923548 183.4 
-L 209.923548 139.421842 
-L 183.417097 139.421842 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a"/>
-   </g>
-   <g>
-    <path d="M 271.771935 183.4 
-L 298.278387 183.4 
-L 298.278387 168.629049 
-L 271.771935 168.629049 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a"/>
-   </g>
-   <g>
-    <path d="M 203.73871 31.167742 
-L 215.224839 31.167742 
-L 215.224839 19.974194 
-L 203.73871 19.974194 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #b4b9c1; stroke: #b4b9c1; stroke-linejoin: miter"/>
-   </g>
-   <g>
-    <path d="M 203.73871 51.316129 
-L 215.224839 51.316129 
-L 215.224839 40.122581 
-L 203.73871 40.122581 
-z
-" clip-path="url(#amt-p7407fdf897)" style="fill: #f0a94a; stroke: #f0a94a; stroke-linejoin: miter"/>
-   </g>
-   <g>
-    <g>
-     <g id="amt-line2d_1"/>
-     <g>
-      <text style="font-size: 8px; text-anchor: middle" x="93.295161" y="192.9" transform="rotate(-0 93.295161 192.9)">thermal paste</text>
-     </g>
-    </g>
-    <g>
-     <g id="amt-line2d_2"/>
-     <g>
-      <text style="font-size: 8px; text-anchor: middle" x="181.65" y="192.9" transform="rotate(-0 181.65 192.9)">thin bond</text>
-     </g>
-    </g>
-    <g>
-     <g id="amt-line2d_3"/>
-     <g>
-      <text style="font-size: 8px; text-anchor: middle" x="270.004839" y="192.9" transform="rotate(-0 270.004839 192.9)">ideal heat sink</text>
-     </g>
-    </g>
-   </g>
-   <g>
-    <g>
-     <g>
-      <defs>
-       <path id="amt-mffbdae373b" d="M 0 0 
-L -3 0 
-" style="stroke: #000000; stroke-width: 0.6"/>
-      </defs>
-      <g>
-       <use xlink:href="#amt-mffbdae373b" x="44.7" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8px; text-anchor: end" x="38.2" y="186.4" transform="rotate(-0 38.2 186.4)">0</text>
-     </g>
-    </g>
-    <g>
-     <g>
-      <g>
-       <use xlink:href="#amt-mffbdae373b" x="44.7" y="127.432258" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8px; text-anchor: end" x="38.2" y="130.432258" transform="rotate(-0 38.2 130.432258)">1</text>
-     </g>
-    </g>
-    <g>
-     <g>
-      <g>
-       <use xlink:href="#amt-mffbdae373b" x="44.7" y="71.464516" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8px; text-anchor: end" x="38.2" y="74.464516" transform="rotate(-0 38.2 74.464516)">2</text>
-     </g>
-    </g>
-    <g>
-     <g>
-      <g>
-       <use xlink:href="#amt-mffbdae373b" x="44.7" y="15.496774" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8px; text-anchor: end" x="38.2" y="18.496774" transform="rotate(-0 38.2 18.496774)">3</text>
-     </g>
-    </g>
-    <g>
-     <text style="font-size: 10px; text-anchor: middle" x="29.20375" y="96.65" transform="rotate(-90 29.20375 96.65)">Neighbor shift (%)</text>
-    </g>
-   </g>
-   <g>
-    <path d="M 44.7 183.4 
-L 44.7 9.9 
-" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g>
-    <path d="M 44.7 183.4 
-L 318.6 183.4 
-" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="78.274839" y="31.228396" transform="rotate(-0 78.274839 31.228396)">2.7</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="166.629677" y="126.152931" transform="rotate(-0 166.629677 126.152931)">0.96</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="254.984516" y="157.157723" transform="rotate(-0 254.984516 157.157723)">0.41</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="108.315484" y="40.398112" transform="rotate(-0 108.315484 40.398112)">2.5</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="196.670323" y="136.063778" transform="rotate(-0 196.670323 136.063778)">0.79</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="285.025161" y="165.270984" transform="rotate(-0 285.025161 165.270984)">0.26</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: start; fill: #1b1e24" x="221.409677" y="27.820968" transform="rotate(-0 221.409677 27.820968)">no trenches</text>
-   </g>
-   <g>
-    <text style="font-size: 9px; text-anchor: start; fill: #1b1e24" x="221.409677" y="47.969355" transform="rotate(-0 221.409677 47.969355)">trenches</text>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="amt-p7407fdf897">
-   <rect x="44.7" y="9.9" width="273.9" height="173.5"/>
-  </clipPath>
- </defs>
-</svg>
-{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Shift of the neighboring ring, in percent of the shift of the heated ring, for three ways of mounting the chip, with and without trenches. It is largest on thermal paste and smallest on an ideal heat sink, and the trenches lower it in every case." style="stroke-linejoin:round;stroke-linecap:butt">
- <defs>
- </defs>
- <g>
-  <g>
-   <path d="M 0 142 
-L 170 142 
-L 170 0 
-L 0 0 
-z
-" style="fill: #ffffff"/>
-  </g>
-  <g>
-   <g>
-    <path d="M 31 113 
-L 165 113 
-L 165 5 
-L 31 5 
-z
-" style="fill: #ffffff"/>
-   </g>
-   <g>
-    <path d="M 40.941935 113 
-L 53.909677 113 
-L 53.909677 20.366788 
-L 40.941935 20.366788 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1"/>
-   </g>
-   <g>
-    <path d="M 84.167742 113 
-L 97.135484 113 
-L 97.135484 79.455259 
-L 84.167742 79.455259 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1"/>
-   </g>
-   <g>
-    <path d="M 127.393548 113 
-L 140.36129 113 
-L 140.36129 98.755072 
-L 127.393548 98.755072 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1"/>
-   </g>
-   <g>
-    <path d="M 55.63871 113 
-L 68.606452 113 
-L 68.606452 26.074738 
-L 55.63871 26.074738 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a"/>
-   </g>
-   <g>
-    <path d="M 98.864516 113 
-L 111.832258 113 
-L 111.832258 85.624547 
-L 98.864516 85.624547 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a"/>
-   </g>
-   <g>
-    <path d="M 142.090323 113 
-L 155.058065 113 
-L 155.058065 103.805402 
-L 142.090323 103.805402 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a"/>
-   </g>
-   <g>
-    <path d="M 100.16129 18.23871 
-L 105.780645 18.23871 
-L 105.780645 11.270968 
-L 100.16129 11.270968 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #b4b9c1; stroke: #b4b9c1; stroke-linejoin: miter"/>
-   </g>
-   <g>
-    <path d="M 100.16129 30.780645 
-L 105.780645 30.780645 
-L 105.780645 23.812903 
-L 100.16129 23.812903 
-z
-" clip-path="url(#amtp-p72a4df9edd)" style="fill: #f0a94a; stroke: #f0a94a; stroke-linejoin: miter"/>
-   </g>
-   <g>
-    <g>
-     <g id="amtp-line2d_1"/>
-     <g>
-      <text style="font-size: 8.2px; text-anchor: middle" x="54.774194" y="121.35" transform="rotate(-0 54.774194 121.35)">paste</text>
-     </g>
-    </g>
-    <g>
-     <g id="amtp-line2d_2"/>
-     <g>
-      <text style="font-size: 8.2px" transform="translate(91.139547 121.554199)">thin</text>
-      <text style="font-size: 8.2px" transform="translate(88.783328 130.162598)">bond</text>
-     </g>
-    </g>
-    <g>
-     <g id="amtp-line2d_3"/>
-     <g>
-      <text style="font-size: 8.2px; text-anchor: middle" x="141.225806" y="121.35" transform="rotate(-0 141.225806 121.35)">ideal</text>
-     </g>
-    </g>
-   </g>
-   <g>
-    <g>
-     <g>
-      <defs>
-       <path id="amtp-mace164b948" d="M 0 0 
-L -2.5 0 
-" style="stroke: #000000; stroke-width: 0.6"/>
-      </defs>
-      <g>
-       <use xlink:href="#amtp-mace164b948" x="31" y="113" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="116.075" transform="rotate(-0 26.5 116.075)">0</text>
-     </g>
-    </g>
-    <g>
-     <g>
-      <g>
-       <use xlink:href="#amtp-mace164b948" x="31" y="78.16129" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="81.23629" transform="rotate(-0 26.5 81.23629)">1</text>
-     </g>
-    </g>
-    <g>
-     <g>
-      <g>
-       <use xlink:href="#amtp-mace164b948" x="31" y="43.322581" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="46.397581" transform="rotate(-0 26.5 46.397581)">2</text>
-     </g>
-    </g>
-    <g>
-     <g>
-      <g>
-       <use xlink:href="#amtp-mace164b948" x="31" y="8.483871" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
-     <g>
-      <text style="font-size: 8.2px; text-anchor: end" x="26.5" y="11.558871" transform="rotate(-0 26.5 11.558871)">3</text>
-     </g>
-    </g>
-    <g>
-     <text style="font-size: 8.8px; text-anchor: middle" x="17.691344" y="59" transform="rotate(-90 17.691344 59)">Neighbor shift (%)</text>
-    </g>
-   </g>
-   <g>
-    <path d="M 31 113 
-L 31 5 
-" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g>
-    <path d="M 31 113 
-L 165 113 
-" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g>
-    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="47.425806" y="18.276466" transform="rotate(-0 47.425806 18.276466)">2.7</text>
-   </g>
-   <g>
-    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="90.651613" y="77.364937" transform="rotate(-0 90.651613 77.364937)">0.96</text>
-   </g>
-   <g>
-    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="133.877419" y="96.66475" transform="rotate(-0 133.877419 96.66475)">0.41</text>
-   </g>
-   <g>
-    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="62.122581" y="23.984415" transform="rotate(-0 62.122581 23.984415)">2.5</text>
-   </g>
-   <g>
-    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="105.348387" y="83.534225" transform="rotate(-0 105.348387 83.534225)">0.79</text>
-   </g>
-   <g>
-    <text style="font-size: 7.4px; text-anchor: middle; fill: #1b1e24" x="148.574194" y="101.71508" transform="rotate(-0 148.574194 101.71508)">0.26</text>
-   </g>
-   <g>
-    <text style="font-size: 8px; text-anchor: start; fill: #1b1e24" x="108.806452" y="16.754839" transform="rotate(-0 108.806452 16.754839)">no trenches</text>
-   </g>
-   <g>
-    <text style="font-size: 8px; text-anchor: start; fill: #1b1e24" x="108.806452" y="29.296774" transform="rotate(-0 108.806452 29.296774)">trenches</text>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="amtp-p72a4df9edd">
-   <rect x="31" y="5" width="134" height="108"/>
-  </clipPath>
- </defs>
-</svg>
-{% endraw %}</div></div>
-    <p class="ds-bar on-ph"><span>0.1 K</span><i style="background:linear-gradient(90deg,#fdf6ec,#fbd9ae,#f5a566,#e2662f,#a83415,#5c1608)"></i><span>30 K</span></p>
-    <div><p class="ds-t"><b>c</b> <span class="on-pc">Each source tuned on its own</span><span class="on-ph">Tuned alone</span></p><div class="ds-plot on-pc">{% raw %}
+    <div><p class="ds-t"><b>a</b> <span class="on-pc">Each source tuned on its own</span><span class="on-ph">Tuned alone</span></p><div class="ds-plot on-pc">{% raw %}
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Spectra of the photons from the four sources after each source was tuned on its own: the four lines lie up to 1.2 gigahertz apart." style="stroke-linejoin:round;stroke-linecap:butt">
  <defs>
  </defs>
@@ -2260,7 +1920,7 @@ L 165 113
  </defs>
 </svg>
 {% endraw %}</div></div>
-    <div><p class="ds-t"><b>d</b> <span class="on-pc">One more round, all heaters on</span><span class="on-ph">One more round</span></p><div class="ds-plot on-pc">{% raw %}
+    <div><p class="ds-t"><b>b</b> <span class="on-pc">One more round, all heaters on</span><span class="on-ph">One more round</span></p><div class="ds-plot on-pc">{% raw %}
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Spectra of the photons from the four sources after one more round with all heaters on: the four lines coincide within 0.04 gigahertz." style="stroke-linejoin:round;stroke-linecap:butt">
  <defs>
  </defs>
@@ -3035,7 +2695,7 @@ L 165 113
 </svg>
 {% endraw %}</div></div>
   </div>
-  <figcaption class="pf-cap"><b>Four sources on one chip.</b> <b>a</b>, Temperature rise at the waveguides, with the shift of each ring. <b>b</b>, Shift of ring S1 in percent of the shift of S2, for a chip on thermal paste (2 × 10⁴ W/m²K), on a thin bond (1.5 × 10⁵ W/m²K) and on an ideal heat sink. <b>c</b>, <b>d</b>, Calculated spectra of the signal photons, with each source tuned on its own and after one more round.</figcaption>
+  <figcaption class="pf-cap"><b>Tuning the four sources.</b> Calculated spectra of the signal photons, <b>a</b> with each source tuned on its own and <b>b</b> after one more round with all the heaters on.</figcaption>
 </figure>
 
 <style>
