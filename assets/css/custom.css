@@ -2499,6 +2499,12 @@ ul.ap-list + .ds-fig {
 .post .nb {
   white-space: nowrap;
 }
+.post .pj-nums b .nb {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
 /* Phones: two pictures side by side, with every label large enough to read */
 .post .lg .gq.m2 text {
   font-size: 19px;
