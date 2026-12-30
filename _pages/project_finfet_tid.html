@@ -5,12 +5,9 @@ description: Kyung Hee University (KHU), EDNC Lab · Undergraduate graduation re
 permalink: /projects/finfet-tid/
 nav: false
 ---
-<ul class="ap-list">
-  <li><b>Why this topic.</b> I choose research topics by asking what future technology will need. Space electronics is moving from SOI to bulk FinFETs for performance and cost, but a bulk FinFET leaks under radiation.</li>
-  <li><b>What we did.</b> We put a grounded TiN plate inside the isolation oxide (STI) of a 14 nm-class bulk FinFET and tested it in 3D TCAD (Sentaurus).</li>
-  <li><b>Result.</b> With the plate, the off-state current under radiation stays at about 2 pA, up to about 59,000 times lower than without it, and normal operation is nearly unchanged.</li>
-  <li><b>My part.</b> The physics of total ionizing dose (TID) behind the study and part of the simulations, in a team of three with Seung Ji Woo and Samuel Kim, advised by Prof. Seung Hwan Lee.</li>
-</ul>
+<p class="pj-lead">I choose research topics by asking what future technology will need. Space electronics is moving to bulk FinFETs, but they leak under radiation. We put a grounded TiN plate inside the isolation oxide (STI) and showed in 3D TCAD that it stops this leakage.</p>
+<p class="pj-lead"><b>My part:</b> the physics of total ionizing dose (TID) behind the study and part of the simulations, in a team of three with Seung Ji Woo and Samuel Kim, advised by Prof. Seung Hwan Lee.</p>
+<div class="pj-nums"><div><b>about 2 pA</b><span>leakage under radiation with the plate</span></div><div><b>up to 59,000×</b><span>lower than without the plate</span></div><div><b>2.5% at most</b><span>drop in on-current</span></div></div>
 
 <h2 class="ds-h">Why radiation makes it leak, and how the plate stops it</h2>
 <figure class="ds-fig tf-fig">
@@ -541,12 +538,12 @@ nav: false
 </svg>
     </div>
   </div>
-  <figcaption class="pf-cap"><b>The same dose in two devices.</b> <b>a</b>, <b>b</b>, Cross-sections across the fin, under the gate. <b>c</b>, <b>d</b>, The same two devices sliced level through the sub-fin and seen from above; the gate crosses above this slice. Schematic, not to scale. Plus signs: trapped holes. Dots: electrons, leaving the oxide in <b>a</b> and <b>b</b> and flowing through the silicon in <b>c</b>. Arrows: the electric field of the trapped charge. The currents are simulated values for the ideal vertical fin, before irradiation and at 0.3 Mrad(SiO₂).</figcaption>
+  <figcaption class="pf-cap"><b>The same dose in two devices.</b> Schematic, not to scale. <b>a</b>, <b>b</b>, Cut across the fin. <b>c</b>, <b>d</b>, Seen from above, below the gate. Plus signs: trapped holes. Dots: electrons. Arrows: electric field of the trapped charge. The currents are simulated.</figcaption>
 </figure>
 <ol class="ds-steps">
-  <li><b>Charge.</b> Ionizing radiation creates electron–hole pairs in the oxide. The electrons leave quickly, but some of the holes are trapped, so positive charge builds up as the dose accumulates. This is total ionizing dose (TID).</li>
-  <li><b>Leakage.</b> The STI beside the fin is thick and holds a lot of this charge. It pulls up the potential of the sub-fin sidewalls until they invert, which opens a path from source to drain that the gate does not control.</li>
-  <li><b>Shield.</b> A grounded plate between the charge and the fin ends the field lines. The charge is still there, but the sidewalls no longer feel it.</li>
+  <li><b>Charge.</b> Radiation makes electrons and holes in the oxide. The electrons leave, some holes are trapped, and positive charge builds up.</li>
+  <li><b>Leakage.</b> This charge pulls electrons to the sides of the fin below the gate and opens a path from source to drain that the gate cannot close.</li>
+  <li><b>Shield.</b> The grounded plate ends the field lines. The charge is still there, but the fin no longer feels it.</li>
 </ol>
 
 <h2 class="ds-h">Result</h2>
@@ -1164,19 +1161,25 @@ z
 {% endraw %}</div></div>
     </div>
   </div>
-  <figcaption class="pf-cap"><b>Simulated off-state current against dose</b>, with and without the plate. <b>a</b>, Three fin shapes to 0.3 Mrad. <b>b</b>, The process-shaped 86° fin to 1 Mrad.<span class="on-ph"> Doses in SiO₂, with V<sub>G</sub> = 0 V and V<sub>D</sub> = 0.8 V during irradiation.</span></figcaption>
+  <figcaption class="pf-cap"><b>Simulated off-state current against dose</b>, with and without the plate. <b>a</b>, Three fin shapes. <b>b</b>, The realistic 86° fin at higher dose.<span class="on-ph"> Doses in SiO₂, with V<sub>G</sub> = 0 V and V<sub>D</sub> = 0.8 V during irradiation.</span></figcaption>
 </figure>
 <ul class="tf-pts">
-  <li><b>Leakage.</b> For the ideal vertical fin at 0.3 Mrad, 101 nA without the plate and 1.71 pA with it, about 59,000 times lower. For the process-shaped 86° fin at 1 Mrad, 28.0 nA against 2.33 pA, about 12,000 times lower.</li>
-  <li><b>Normal operation.</b> Before irradiation, adding the plate shifts V<sub>th</sub> by at most 1.5 mV and lowers I<sub>on</sub> by at most 2.5%.</li>
-  <li><b>Plate position.</b> Moving the top of the plate by ±10 nm keeps the leakage at 1 Mrad at 2.3–2.5 pA.</li>
-  <li><b>Cost.</b> The plate sits close to the gate and the drain, so it adds parasitic capacitance, and it needs extra deposition and etch steps.</li>
+  <li><b>Leakage.</b> At 0.3 Mrad the vertical fin leaks 101 nA without the plate and 1.71 pA with it. The 86° fin at 1 Mrad leaks 28.0 nA without it and 2.33 pA with it.</li>
+  <li><b>Normal operation.</b> The plate shifts V<sub>th</sub> by at most 1.5 mV and lowers I<sub>on</sub> by at most 2.5%.</li>
+  <li><b>Cost.</b> The plate adds parasitic capacitance and extra process steps.</li>
 </ul>
 
 <h2 class="ds-h">The device</h2>
-<p>A 14 nm-class bulk FinFET with a gate length of 20 nm, simulated in Sentaurus 3D. The plate is 3 nm of TiN on both sides of the fin, 2 nm away from it, and tied to the grounded source. Process-shaped fins with 90° and 86° sidewalls were built in SProcess.</p>
+<p>A 14 nm-class bulk FinFET with a gate length of 20 nm. The plate is 3 nm of TiN on both sides of the fin, 2 nm away from it and tied to the grounded source.</p>
 <figure class="ds-fig tf-fig">
   <picture><source media="(max-width: 576px)" type="image/webp" srcset="{{ '/assets/img/tid-structure-m.webp' | relative_url }}" width="1080" height="1595"><source media="(max-width: 576px)" srcset="{{ '/assets/img/tid-structure-m.jpg' | relative_url }}" width="1080" height="1595"><source type="image/webp" srcset="{{ '/assets/img/tid-structure.webp' | relative_url }}" width="1800" height="656"><img class="tf-img" src="{{ '/assets/img/tid-structure.jpg' | relative_url }}" width="1800" height="656" alt="Four 3D views of the simulated FinFET: the conventional device with drain, gate, source, spacer, STI and fin labeled; the shielded device with a thin plate in the STI on each side of the fin; the shielded device with the STI hidden, showing the grounded plates on both sides; and the shielded device with a fin whose sidewalls are at 86 degrees" loading="lazy" decoding="async"></picture>
-  <figcaption class="pf-cap"><b>Simulated device structures.</b> <b>a</b>, Conventional. <b>b</b>, Shielded. <b>c</b>, Shielded, with the STI hidden to show the plate. <b>d</b>, Shielded, with a process-shaped 86° fin.</figcaption>
+  <figcaption class="pf-cap"><b>Simulated device structures.</b> <b>a</b>, Conventional. <b>b</b>, With the plate. <b>c</b>, With the STI hidden to show the plate. <b>d</b>, With the 86° fin.</figcaption>
 </figure>
+<details class="pj-more"><summary>Details</summary>
+<ul>
+  <li><b>Tools.</b> Sentaurus 3D TCAD. The fins with 90° and 86° sidewalls were built in SProcess.</li>
+  <li><b>Plate position.</b> Moving the top of the plate by ±10 nm keeps the leakage at 1 Mrad at 2.3–2.5 pA.</li>
+  <li><b>Dose.</b> Given in SiO₂, with V<sub>G</sub> = 0 V and V<sub>D</sub> = 0.8 V during irradiation.</li>
+</ul>
+</details>
 <p class="pj-back"><a href="{{ '/projects/research/' | relative_url }}">← Research projects</a></p>

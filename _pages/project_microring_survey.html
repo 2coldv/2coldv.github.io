@@ -6,20 +6,17 @@ description: KAIST → SNU, Q-SPIN Lab · 2026
 permalink: /projects/microring-survey/
 nav: false
 ---
-<ul class="ap-list">
-  <li>Surveyed microring sources of photon pairs and squeezed light.</li>
-  <li>Designed four SiN photon-pair sources on one chip, from the couplers to a layout that passes the foundry's design-rule check.</li>
-  <li>In simulation a ring reaches a purity of 99.4%, and 100 mW of heater power moves its resonance by 17.6 GHz.</li>
-</ul>
+<p class="pj-lead">Designed four SiN photon-pair sources on one chip, from the couplers to a layout that passes the foundry's design-rule check. The design builds on a survey of published microring sources of photon pairs and squeezed light.</p>
+<div class="pj-nums"><div><b>99.4%</b><span>simulated photon purity</span></div><div><b>17.6 GHz</b><span>tuning with 100 mW of heater power</span></div><div><b>4 sources</b><span>in one layout, design rules passed</span></div></div>
 <h2 class="ds-h sv-first">Motivation: a photonic chip that generates images</h2>
-<p>The sources on this page are meant for a boson-sampling chip, where identical photons interfere in a mesh of interferometers. The project started from one use of such a chip, a quantum generative adversarial network (QGAN). In a GAN, a generator makes images and a discriminator judges whether they look real. <a href="https://arxiv.org/abs/2405.06023">Sedrakyan and Salavrakos (2024)</a> used a photonic chip as the generator, where each output pattern sets the brightness of one pixel, and trained it to draw the digit zero.</p>
-<p>With many photons, this kind of sampling is believed to be hard for a classical computer, but only if the photons are identical and the loss is low. That is why the light source matters, and it was my part of the project.</p>
+<p>The sources are meant for a photonic chip that generates images, a quantum generative adversarial network (QGAN). The chip makes images, and a discriminator judges whether they look real. <a href="https://arxiv.org/abs/2405.06023">Sedrakyan and Salavrakos (2024)</a> trained such a chip to draw the digit zero.</p>
+<p>With many photons, this is believed to be hard for a classical computer to copy, but only if the photons are identical and few are lost. My part of the project was the source that makes them.</p>
 {% raw %}
 <figure class="ds-fig qg">
 <style>.qg svg{display:block;width:100%;height:auto;font-family:inherit}.qg text{fill:#3b4252}.qg .b{font-weight:500;fill:#1b1f2a}</style>
 <svg class="on-pc" id="qg-pc" viewBox="10 0 642 300" role="img" aria-label="Simulated training of a small photonic chip as the generator of a GAN. The chip image starts as a few bright pixels and becomes a zero after 800 steps."></svg>
 <svg class="on-ph" id="qg-ph" viewBox="7 0 340 322" role="img" aria-label="Simulated training of a small photonic chip as the generator of a GAN. The chip image starts as a few bright pixels and becomes a zero after 800 steps."></svg>
-<figcaption class="pf-cap"><b>Toy simulation of the training.</b> Two identical photons enter a chip with five waveguides and ten interferometers, and the detectors are assumed to count photons. The dials show the chip's 20 phases. The discriminator sees the chip image and real images, and the phases are changed until the chip image looks real. The first rounds are slowed down. After 800 steps the image matches a zero to 88%. The QGAN itself has not been built.</figcaption>
+<figcaption class="pf-cap"><b>Toy simulation of the training.</b> Two identical photons enter the chip, and its 20 phases are changed until the image looks real. After 800 steps it matches a zero to 88%. The QGAN itself has not been built.</figcaption>
 <script>
 (function(){
 var D={"s":[0,10,20,30,40,50,60,70,80,90,100,120,140,160,180,200,250,300,350,400,450,500,550,600,650,700,750,800],"p":[[2,5,17,100,100,2,11,100,70,0,1,0,9,3,0],[24,30,52,100,95,6,12,79,18,2,7,1,55,12,1],[85,66,100,100,100,8,16,12,9,9,32,3,100,41,4],[100,100,31,54,84,39,26,13,31,8,27,17,100,100,26],[16,95,3,19,15,100,59,23,99,45,24,99,27,96,72],[9,68,4,16,16,100,85,44,65,100,17,100,13,49,53],[68,80,94,25,57,24,64,10,26,92,26,56,29,100,81],[100,74,100,54,41,13,43,7,4,56,28,29,67,100,68],[77,86,80,97,22,28,62,19,2,59,43,20,100,100,21],[48,92,46,81,19,67,96,19,8,65,35,44,100,86,24],[37,86,1,59,37,100,44,36,96,17,9,83,37,74,100],[57,62,22,100,11,49,100,8,18,79,10,73,100,86,43],[100,46,100,79,18,9,45,5,21,57,27,73,54,84,59],[50,66,34,94,11,72,78,11,63,21,7,49,75,93,100],[62,56,80,69,7,75,62,2,89,8,34,70,56,89,75],[51,11,93,84,10,51,90,19,71,87,12,32,86,93,43],[100,81,63,78,11,66,46,27,100,8,21,56,38,57,51],[100,65,30,100,14,66,73,10,91,20,5,49,56,73,45],[56,67,68,100,14,65,100,11,57,41,11,44,82,82,32],[83,90,100,63,3,27,45,13,78,18,21,84,48,91,70],[25,33,90,76,8,33,100,0,39,72,13,74,93,100,53],[18,43,54,57,7,28,91,18,20,100,9,99,95,100,63],[61,56,74,100,12,61,100,5,46,44,9,42,92,84,33],[42,48,54,100,15,50,100,12,81,55,9,54,80,80,48],[64,57,70,82,14,39,83,8,63,45,13,76,60,93,65],[69,91,51,76,12,41,72,13,63,39,10,86,50,89,72],[87,62,87,81,11,41,75,7,61,36,8,51,60,100,64],[70,52,87,85,11,48,82,9,70,41,10,48,67,96,57]],"a":[[194,124,133,135,355,228,243,119,245,44,19,306,3,352,298,283,17,75,306,156],[189,124,129,135,349,223,245,113,250,49,17,312,9,357,302,286,14,70,302,163],[187,124,125,135,340,222,238,109,251,50,24,319,15,358,304,281,10,68,295,170],[192,124,115,135,333,222,232,115,246,50,32,316,20,358,292,273,356,68,295,171],[201,124,119,135,328,214,221,106,236,59,45,317,25,7,295,262,343,60,305,185],[201,124,130,135,327,212,222,98,235,61,50,328,26,6,305,261,342,59,309,191],[192,124,134,135,326,216,232,109,243,56,51,323,25,356,297,271,353,66,309,183],[189,124,131,135,325,219,243,111,246,53,50,320,26,355,293,283,356,68,316,179],[192,124,133,135,329,217,252,105,244,55,45,325,28,358,294,292,354,67,315,180],[196,124,129,135,332,210,254,98,241,62,45,328,33,4,288,295,350,65,308,187],[200,124,117,135,331,202,249,95,238,70,55,319,36,12,275,293,345,64,311,196],[201,124,125,135,328,215,256,96,242,57,49,322,53,3,285,295,349,76,307,195],[191,124,129,135,326,221,255,100,250,51,53,326,58,357,284,295,356,79,300,192],[197,124,120,135,319,215,252,99,240,58,48,308,55,10,274,293,342,74,312,192],[199,124,115,135,325,220,248,108,240,52,41,306,59,4,271,292,342,79,322,185],[200,124,126,135,324,220,252,113,239,52,37,312,74,357,277,293,344,83,318,180],[198,124,117,135,325,217,240,104,252,55,34,304,66,3,276,290,336,92,322,189],[200,124,118,135,324,214,242,101,254,58,35,308,61,359,279,287,340,95,309,196],[204,124,124,135,319,215,240,106,248,57,30,311,63,357,283,286,337,90,316,187],[205,124,120,135,319,218,231,108,251,54,36,305,58,355,281,281,339,103,320,190],[208,124,127,135,320,219,235,108,240,53,34,311,62,353,282,282,344,94,318,185],[210,124,131,135,322,219,233,104,240,53,42,312,56,354,288,281,338,91,317,192],[207,124,123,135,314,212,242,106,245,60,31,307,56,356,287,282,351,100,312,192],[209,124,128,135,315,207,237,111,241,65,32,303,61,358,286,277,350,100,312,190],[206,124,126,135,317,210,233,109,245,62,36,306,55,355,289,273,350,101,315,188],[206,124,124,135,317,210,230,105,247,62,38,307,49,358,289,272,346,101,313,192],[203,124,123,135,313,211,234,109,247,61,34,306,53,354,287,275,353,103,314,186],[205,124,125,135,313,210,236,111,244,62,33,304,55,355,286,276,354,103,314,186]],"r":[73,81,68,62,4,60,73,4,63,60,1,86,75,55,71]},NS='http://www.w3.org/2000/svg',BL=[31,95,209],GR=[14,140,120],N=D.s.length,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -66,7 +63,7 @@ new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=t
 {% endraw %}
 
 <h2 class="ds-h">High-purity photon pairs</h2>
-<p>In an ordinary ring the pump, signal and idler resonances share one linewidth, which limits the purity of the heralded photon to about 92–93% (<a href="https://doi.org/10.1364/OL.42.003638">Vernon et al. 2017</a>). Coupling the pump through one interferometer and the signal and idler through another sets the pump linewidth separately, and a broader pump resonance makes the pair separable.</p>
+<p>In an ordinary ring the pump, signal and idler share one linewidth, which limits the photon purity to about 92–93% (<a href="https://doi.org/10.1364/OL.42.003638">Vernon et al. 2017</a>). With one coupler for the pump and another for the photons, the pump resonance can be made broader, and the purity rises. <a href="https://doi.org/10.1364/OL.45.000073">Liu et al. 2020</a> built this in silicon and measured 95 ± 1.5%.</p>
 
 {% raw %}
 <figure class="sv-fig" id="sv1">
@@ -118,7 +115,7 @@ new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=t
       </svg>
     </div>
   </div>
-  <figcaption class="pf-cap"><b>a</b>, Each bus touches the ring twice, with a hairpin and a phase shifter in between (AMZI). <b>b</b>, Bus transmission for equal intrinsic loss and critically coupled signal and idler: the pump dip broadens with the Q ratio. <b>c</b>, Joint spectral intensity and heralded-photon purity from Eq. 3 of Vernon et al. (equal signal and idler Q, broad pump pulse).</figcaption>
+  <figcaption class="pf-cap"><b>a</b>, Each bus touches the ring twice, with a phase shifter in between (AMZI). <b>b</b>, <b>c</b>, A broader pump dip gives a rounder joint spectrum and a higher purity, calculated from Vernon et al.</figcaption>
 </figure>
 
 <script>
@@ -176,27 +173,23 @@ new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=t
 </script>
 {% endraw %}
 
-<ul class="ap-list">
-  <li>Vernon et al. calculate a purity of 0.999 when the pump Q is 6.6 times lower than the signal and idler Q.</li>
-  <li><a href="https://doi.org/10.1364/OL.45.000073">Liu et al. 2020</a> built the scheme in a silicon ring and measured a purity of 95 ± 1.5%.</li>
-</ul>
 
 <h2 class="ds-h">Four photon-pair sources designed in SiN</h2>
-<p>The scheme of Liu et al. was moved from silicon to SiN and laid out as the input side of a boson-sampling chip, which needs identical photons from several rings. The couplers were simulated in Tidy3D and Lumerical, the circuit in PhotonForge and the heaters in COMSOL. The layout passes the foundry's design-rule check.</p>
+<p>The scheme was moved from silicon to SiN and repeated four times, because the chip needs identical photons from several rings.</p>
 <figure class="ds-fig">
   <div class="ds-row ds-2 ds-plots ds-duo">
     <div><p class="ds-t"><b>a</b> Four sources</p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/source-layout-ph.webp' | relative_url }}" width="640" height="708"><source type="image/webp" srcset="{{ '/assets/img/source-layout-pc.webp' | relative_url }}"><img src="{{ '/assets/img/source-layout.png' | relative_url }}" alt="Layout of the four-source block: four rings one above another on the left, three pump splitters in the middle, fiber couplers and two test rings at the right edge, and bond pads along the top and bottom"></picture></div>
     <div><p class="ds-t"><b>b</b> Sources S1 and S2</p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/source-layout-two-ph.webp' | relative_url }}" width="640" height="708"><source type="image/webp" srcset="{{ '/assets/img/source-layout-two-pc.webp' | relative_url }}"><img src="{{ '/assets/img/source-layout-two.png' | relative_url }}" alt="Layout of two sources, one above the other: each has a ring in the middle with a loop on either side, a heater on the ring and on each loop, and rows of trenches between the two"></picture></div>
   </div>
-  <figcaption class="pf-cap"><b>Layout in KLayout.</b> <b>a</b>, The pump enters on the right, is split in four by tunable interferometers and feeds the rings S1 to S4. The photons leave on the left, where an interferometer mesh can be attached. On the right, the monitors carry the leftover pump, a laser sent into the test inputs shows the signal and idler resonances for tuning, and two test rings give the coupling and the loss. <b>b</b>, Two of the sources, each 1.3 mm wide. The pump loop is AMZI 1 of the figure above and the pair loop is AMZI 2. Waveguides are purple, heaters bright green, metal wiring dark green and trenches orange; hatched boxes are foundry components.</figcaption>
+  <figcaption class="pf-cap"><b>Layout in KLayout.</b> <b>a</b>, The pump enters on the right, is split in four and feeds the rings S1 to S4. The photons leave on the left. <b>b</b>, Two of the sources, each 1.3 mm wide. Purple: waveguides. Bright green: heaters. Dark green: metal wiring. Orange: trenches.</figcaption>
 </figure>
 
 <h3 class="ds-sub">One ring</h3>
-<ol class="ds-steps">
-  <li><b>Couplers.</b> 3D FDTD in Tidy3D gives the power that crosses at each contact: 2.5% for the pump (gap 900 nm) and 0.46% for the photons (gap 1200 nm).</li>
-  <li><b>Spectrum.</b> The couplings and the foundry-provided loss go into a circuit model in PhotonForge. The pump resonance comes out five times broader (loaded Q = 1.2 × 10⁵) than those of the signal and idler (Q = 5.9 × 10⁵).</li>
-  <li><b>Photons.</b> The joint spectrum of signal and idler then gives a purity of 99.4%, for a pump pulse much broader than the resonance, and most of the photons leave through the pair bus.</li>
-</ol>
+<ul class="ap-list">
+  <li><b>Couplers.</b> In simulation, 2.5% of the light crosses at the pump coupler and 0.46% at the pair coupler.</li>
+  <li><b>Spectrum.</b> The pump resonance comes out five times broader than those of the signal and idler.</li>
+  <li><b>Photons.</b> This gives a purity of 99.4%, and most of the photons leave through the pair bus.</li>
+</ul>
 <figure class="ds-fig">
   <div class="ds-row ds-2 ds-plots ds-duo">
     <div><p class="ds-t"><b>a</b> <span class="on-pc">Pump coupler: 2.5% crosses</span><span class="on-ph">Pump coupler: 2.5%</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/amzi-coupler-900-ph.webp' | relative_url }}" width="637" height="330"><source type="image/webp" srcset="{{ '/assets/img/amzi-coupler-900-1400.webp' | relative_url }}"><img src="{{ '/assets/img/amzi-coupler-900.png' | relative_url }}" alt="Simulated light intensity seen from above at the pump coupler: the light follows the curved bus and a small part moves into the ring where the two are closest"></picture></div>
@@ -1047,11 +1040,19 @@ L 165 113
 </svg>
 {% endraw %}</div></div>
   </div>
-  <figcaption class="pf-cap"><b>Simulated couplers and ring.</b> <b>a</b>, <b>b</b>, Light intensity seen from above, relative to the input. The vertical direction is stretched about three times. <b>c</b>, Transmission of the pump bus and the pair bus. <b>d</b>, Share of the signal and idler photons that leave through the pair bus when one loop is out of phase.</figcaption>
+  <figcaption class="pf-cap"><b>Simulated couplers and ring.</b> <b>a</b>, <b>b</b>, Light seen from above; the vertical direction is stretched about three times. <b>c</b>, Transmission of the two buses. <b>d</b>, Share of the photons that leave through the pair bus when one loop is out of phase.</figcaption>
 </figure>
+<details class="pj-more"><summary>Details</summary>
+<ul>
+  <li><b>Tools.</b> Couplers in Tidy3D and Lumerical (3D FDTD), circuit in PhotonForge, heaters in COMSOL, layout in KLayout.</li>
+  <li><b>Gaps.</b> 900 nm for the pump coupler and 1200 nm for the pair coupler.</li>
+  <li><b>Loaded Q.</b> 1.2 × 10⁵ for the pump and 5.9 × 10⁵ for the signal and idler, with the foundry-provided loss.</li>
+  <li><b>Purity.</b> Calculated for a pump pulse much broader than the resonance.</li>
+</ul>
+</details>
 
 <h3 class="ds-sub">Four rings at the same frequency</h3>
-<p>Photons from different rings interfere fully only if their frequencies agree to a small part of their 0.33 GHz linewidth. A change of 1 nm in waveguide width already moves a ring by about 13 GHz and turns a loop by 37°, so every ring and every loop has its own heater.</p>
+<p>Photons from different rings interfere well only if their frequencies agree. A change of 1 nm in waveguide width already moves a ring by about 13 GHz, so every ring has its own heater.</p>
 <!-- COMSOL result: heater of ring S2 on, temperature settled. The numbers are written over the picture as text. -->
 <style>
 .hf {margin: 1.6rem 0 2rem;}
@@ -1077,15 +1078,13 @@ L 165 113
     <div class="hf-v" style="left: 11.61%">0.05 GHz</div><div class="hf-v" style="left: 37.23%">17.6 GHz<span>8.9 °C warmer</span></div><div class="hf-v" style="left: 62.83%">0.05 GHz</div><div class="hf-v" style="left: 88.45%">0.00 GHz</div>
   </div>
   <div class="hf-k"><p>Temperature rise (°C)</p><div class="hf-bar" style="background: linear-gradient(90deg, #1d0a5b 0%, #280a6b 5%, #370b7b 10%, #460c87 15%, #590d8f 20%, #6e1092 25%, #83138e 30%, #991784 35%, #ae1c74 40%, #c32361 45%, #d72e4d 50%, #e53e39 55%, #ef5226 60%, #f36616 65%, #f7800c 70%, #f5980b 75%, #f4af18 80%, #f3c234 85%, #f4d45c 90%, #fae894 95%, #fdf7cd 100%)"></div><div class="hf-tk"><span style="left: 0">0.001</span><span style="left: 22.6%">0.01</span><span style="left: 45.1%">0.1</span><span style="left: 67.7%">1</span><span style="left: 90.3%">10</span></div></div>
-  <figcaption class="pf-cap"><b>Heating one ring, simulated in COMSOL.</b> Temperature rise with 100 mW in the heater of ring S2, in a 3D model of the four sources with the bottom of the chip held at 20 °C. The numbers are the shift of each ring; white bars are trenches. S2 reaches 63% of its shift within 55 µs.</figcaption>
+  <figcaption class="pf-cap"><b>Heating one ring, simulated in COMSOL.</b> Temperature rise with 100 mW in the heater of S2. The numbers are the shift of each ring; white bars are trenches.</figcaption>
 </figure>
-<ol class="ds-steps">
-  <li><b>Heater power.</b> 100 mW warms the ring by 8.9 °C and moves its resonance by 17.6 GHz (0.14 nm), about 50 linewidths. That is 5.7 mW per GHz, or about 570 mW for one full free spectral range of 100 GHz.</li>
-  <li><b>Crosstalk.</b> The neighbors move by only 0.05 GHz, a sixth of the linewidth, so one ring is tuned almost without disturbing the others.</li>
-  <li><b>Trenches.</b> Trenches etched into the silicon between the sources keep part of the heat from reaching the neighbors.</li>
-  <li><b>Loop length.</b> A heater can only lengthen a loop, so both loops are drawn 0.11 µm short. A loop that comes out slightly too long then needs no extra turn of phase, which would take about 300 mW.</li>
-  <li><b>Tuning.</b> Heat can only lower the frequency of a ring, so the ring with the lowest frequency sets the target and the other three are heated down to it. If they start 10, 20 and 30 GHz above it, this takes 57, 114 and 170 mW.</li>
-</ol>
+<ul class="ap-list">
+  <li><b>Heater power.</b> 100 mW warms the ring by 8.9 °C and moves its resonance by 17.6 GHz (0.14 nm), about 50 linewidths.</li>
+  <li><b>Neighbors.</b> They move by only 0.05 GHz, a sixth of a linewidth.</li>
+  <li><b>Tuning.</b> Heat can only lower the frequency. So the lowest ring is the target, and the other three are heated down to it.</li>
+</ul>
 <figure class="ds-fig">
   <div class="ds-row ds-2 ds-plots ds-duo">
     <div><p class="ds-t"><b>a</b> <span class="on-pc">Before: heat lowers S2, S3 and S4</span><span class="on-ph">Before</span></p><div class="ds-plot on-pc">{% raw %}
@@ -2017,8 +2016,17 @@ L 165 113
 </svg>
 {% endraw %}</div></div>
   </div>
-  <figcaption class="pf-cap"><b>Bringing the four rings to one frequency.</b> An example, calculated from the 17.6 GHz per 100 mW above. The small crosstalk is left out.</figcaption>
+  <figcaption class="pf-cap"><b>Bringing the four rings to one frequency.</b> An example, calculated from 17.6 GHz per 100 mW.</figcaption>
 </figure>
+<details class="pj-more"><summary>Details</summary>
+<ul>
+  <li><b>Power needed.</b> 5.7 mW per GHz, or about 570 mW for one full free spectral range of 100 GHz.</li>
+  <li><b>Speed.</b> The ring reaches 63% of its shift within 55 µs.</li>
+  <li><b>Trenches.</b> Trenches etched into the silicon keep part of the heat from reaching the neighbors.</li>
+  <li><b>Loops.</b> Each AMZI loop has its own heater too. A heater can only lengthen a loop, so both loops are drawn 0.11 µm short.</li>
+  <li><b>Model.</b> 3D model of the four sources, with the bottom of the chip held at 20 °C.</li>
+</ul>
+</details>
 <style>
 .sim-go {display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.1rem; margin: 1.6rem 0 0;}
 .sim-go a {display: inline-block; padding: 0.5rem 1.05rem; border: 1px solid var(--global-theme-color); border-radius: 6px; color: var(--global-theme-color); font-weight: 500; text-decoration: none; white-space: nowrap;}
@@ -2028,7 +2036,7 @@ L 165 113
 <p class="sim-go"><a href="{{ '/projects/chip-measurement/' | relative_url }}">Chip measurement simulation →</a><span>Align one of these sources yourself: plug in the laser, turn the heaters and make photon pairs.</span></p>
 
 <h2 class="ds-h">Squeezed light</h2>
-<p>Loss erases squeezing, so the signal and idler light has to leave the ring before it is absorbed or scattered; the fraction that leaves is the escape efficiency. The squeezer of <a href="https://doi.org/10.1038/s41566-026-01868-5">Jia et al. 2026</a> couples the pump critically through one interferometer and strongly over-couples the signal and idler through a second one, and an auxiliary ring tunes the idler resonance.</p>
+<p>Loss erases squeezing, so the light has to leave the ring before it is lost. <a href="https://doi.org/10.1038/s41566-026-01868-5">Jia et al. 2026</a> use one coupler for the pump and a much stronger one for the signal and idler, so 97.5% of that light gets out. They measured −3.3 dB of two-mode squeezing, or −9.7 dB inferred on chip.</p>
 
 {% raw %}
 <figure class="sv-fig" id="sv2">
@@ -2082,7 +2090,7 @@ L 165 113
       </svg>
     </div>
   </div>
-  <figcaption class="pf-cap"><b>a</b>, A principal ring between two interferometer couplers (MZI), with an auxiliary ring behind it. <b>b</b>, Bus transmission for equal intrinsic loss: the pump stays critically coupled while the signal and idler dips turn broad and shallow as more light escapes (their axis starts at 0.6). <b>c</b>, Lowest noise that loss allows: a fraction 1 − η of shot noise (η, escape efficiency).</figcaption>
+  <figcaption class="pf-cap"><b>a</b>, A main ring between two interferometer couplers, with a second ring that tunes the idler. <b>b</b>, The signal and idler dips turn broad and shallow as more light escapes. <b>c</b>, Lowest noise that the remaining loss allows.</figcaption>
 </figure>
 
 <script>
@@ -2126,10 +2134,6 @@ L 165 113
 </script>
 {% endraw %}
 
-<ul class="ap-list">
-  <li>Jia et al. report an escape efficiency of 0.975 for the signal and idler.</li>
-  <li>They measured −2.7 dB of single-mode and −3.3 dB of two-mode squeezing, or −7.5 dB and −9.7 dB inferred on chip.</li>
-</ul>
 
 <h2 class="ds-h">References</h2>
 <ol class="ds-steps sv-refs">

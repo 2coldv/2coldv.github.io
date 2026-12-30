@@ -317,6 +317,61 @@ strong {
   }
 }
 
+/* Project pages: a short lead, three key numbers in one row, and fold-out details. */
+.post p.pj-lead {
+  margin: 0 0 0.8rem;
+}
+.post .lg p.pj-lead:first-child {
+  margin-top: 0.8rem;
+}
+.post .pj-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.6rem;
+  margin: 1.4rem 0 0.4rem;
+}
+.post .pj-nums b {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--global-theme-color);
+}
+.post .pj-nums span {
+  display: block;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--cap-color);
+}
+.post .pj-nums + .ds-fig {
+  margin-top: 1.8rem;
+}
+.post .pj-more {
+  margin: 0.9rem 0 0;
+}
+.post .pj-more > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--global-theme-color);
+}
+.post .pj-more > ul {
+  margin-top: 0.5rem;
+  font-size: var(--fs-small);
+}
+.post .lg .pj-more > ul li {
+  font-size: var(--fs-small) !important;
+}
+@media (max-width: 640px) {
+  .post .pj-nums {
+    gap: 0 0.8rem;
+  }
+  .post .pj-nums b {
+    font-size: 0.95rem;
+  }
+  .post .pj-nums span {
+    font-size: 0.72rem;
+  }
+}
+
 /* Project pages end with a link back to the list. */
 .pj-back {
   margin: 2.6rem 0 0;

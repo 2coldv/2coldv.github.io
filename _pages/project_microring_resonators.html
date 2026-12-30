@@ -6,11 +6,8 @@ description: KAIST → SNU, Q-SPIN Lab · LIGENTEC SiN MPW tape-out · 2026
 permalink: /projects/microring-resonators/
 nav: false
 ---
-<ul class="ap-list">
-  <li>Designed the photon-source section of a LIGENTEC SiN MPW tape-out with the team: single rings, racetracks and coupled double rings, made to generate photon pairs by spontaneous four-wave mixing (SFWM).</li>
-  <li>Simulated the squeezed-light rings on the same chip by 3D FDTD to find the bus–ring gap that gives critical coupling, about 820 nm.</li>
-  <li>Measured a racetrack and a double ring with the team, fitted their spectra, and simulated the double ring for comparison.</li>
-</ul>
+<p class="pj-lead">Designed the photon-source section of a SiN chip with the team: single rings, racetracks and coupled double rings that generate photon pairs. After the tape-out, we measured the chip, and I fitted the spectra and compared a double ring with simulation.</p>
+<div class="pj-nums"><div><b>820 nm</b><span>simulated gap for critical coupling</span></div><div><b>0.48 nm</b><span>splitting predicted from the design</span></div><div><b>0.45–0.48 nm</b><span>splitting measured</span></div></div>
 
 <figure class="ds-fig">
   <img src="{{ '/assets/img/project-layout.png' | relative_url }}" alt="Layout of the LIGENTEC SiN tape-out chip, with a row of large rings along the top edge">
@@ -18,13 +15,11 @@ nav: false
 </figure>
 
 <h2 class="ds-h">Squeezed-light rings: gap for critical coupling</h2>
-<p>The squeezed-light rings are the large ones at the top of the layout, 1.7 µm wide. The gap between the ring and its bus was found by working back from the target.</p>
-<ol class="ds-steps">
-  <li><b>Target.</b> Critical coupling: the fraction of the power coupled to the bus in one round trip equals the fraction lost in the ring.</li>
-  <li><b>Loss.</b> Over one round trip, the foundry-provided propagation loss takes 0.22% of the power.</li>
-  <li><b>Gap.</b> A Lumerical 3D FDTD sweep from 100 to 500 nm gives the coupled power at 1550 nm. It falls exponentially with the gap, and the fit reaches 0.22% at about 820 nm.</li>
-  <li><b>Check.</b> The same coupler in a second solver, Tidy3D, with gaps up to 900 nm, agrees with the sweep to within 3% and puts critical coupling at about 825 nm.</li>
-</ol>
+<p>At critical coupling, the share of light that crosses between the bus and the ring equals the share that the ring loses in one round trip. The gap between them sets how much crosses.</p>
+<ul class="ap-list">
+  <li><b>Target.</b> The ring loses 0.22% of its light per round trip, so 0.22% has to cross from the bus.</li>
+  <li><b>Gap.</b> A Lumerical FDTD sweep reaches this value at a gap of about 820 nm. A second solver, Tidy3D, gives about 825 nm.</li>
+</ul>
 <figure class="ds-fig">
   <div class="ds-row ds-2 ds-plots ds-duo">
     <div><p class="ds-t"><b>a</b> <span class="on-pc">Gap 100 nm: 44% goes to the ring</span><span class="on-ph">Gap 100 nm: 44% to ring</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/sq-coupler-100-ph.webp' | relative_url }}" width="637" height="330"><source type="image/webp" srcset="{{ '/assets/img/sq-coupler-100-1400.webp' | relative_url }}"><img src="{{ '/assets/img/sq-coupler-100.png' | relative_url }}" alt="Simulated light intensity seen from above at a gap of 100 nm: the light enters along the straight bus and nearly half of it moves into the curved ring where the two are closest"></picture></div>
@@ -1205,11 +1200,18 @@ Q 137.391308 94.568078 136.537125 103.740002
 </svg>
 {% endraw %}</div></div>
   </div>
-  <figcaption class="pf-cap"><b>The same coupler simulated in Tidy3D</b>, at 1550 nm. <b>a</b>, <b>b</b>, Light intensity seen from above, relative to the input. The vertical direction is stretched about three times. <b>c</b>, Power coupled to the ring in both solvers. <b>d</b>, Power left in the bus on resonance, computed from the coupled power and the round-trip loss of 0.22%. It reaches zero at critical coupling.</figcaption>
+  <figcaption class="pf-cap"><b>Coupler of the squeezed-light rings</b>, simulated in Tidy3D. <b>a</b>, <b>b</b>, Light seen from above; the vertical direction is stretched about three times. <b>c</b>, Coupled power in both solvers. <b>d</b>, Power left in the bus on resonance. It reaches zero at critical coupling.</figcaption>
 </figure>
+<details class="pj-more"><summary>Details</summary>
+<ul>
+  <li><b>Rings.</b> The large rings at the top of the layout, 1.7 µm wide, simulated at 1550 nm.</li>
+  <li><b>Loss.</b> The 0.22% comes from the foundry-provided propagation loss.</li>
+  <li><b>Sweep.</b> The Lumerical sweep covers gaps from 100 to 500 nm. The coupled power falls exponentially with the gap, and the fit is extended to 820 nm. Tidy3D covers gaps up to 900 nm and agrees to within 3%.</li>
+</ul>
+</details>
 
 <h2 class="ds-h">Measurement</h2>
-<p>A tunable laser was swept across the 1550 nm band at 1 nm/s, and an oscilloscope recorded the light that passed the ring.</p>
+<p>A laser was swept across the 1550 nm band, and an oscilloscope recorded the light that passed the ring.</p>
 <figure class="cf">
   <div class="cf-grid">
     <div class="cf-left">{% raw %}<svg class="mf-ph on-pc" viewBox="0 0 452 532" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="a: illustration of the silicon nitride chip seen from straight above, drawn from its layout, with dimension lines marking it as 10 mm wide and 5 mm tall and a red dashed box around the measured devices at its lower right corner. b: measurement setup. A tunable laser is connected through a fiber polarization controller to the chip, and the chip output goes to a photodetector. The photodetector signal and the laser's sweep monitor are both recorded on an oscilloscope." style="font-size:15px" fill="#111"><defs>
@@ -2154,22 +2156,20 @@ L 421.666699 213.048314
 </svg>{% endraw %}</div>
     </div>
   </div>
-  <figcaption class="pf-cap"><b>Measured SiN microring resonators.</b> <b>a</b>, The chip seen from above, an illustration drawn from its layout, with the measured devices marked. <b>b</b>, Setup (FPC, fiber polarization controller; PD, photodetector). <b>c</b>, Racetrack: measured transmission (grey) and all-pass ring fit (red). <b>d</b>, Coupled double ring, normalized to the off-resonance level, with a coupled-mode fit to each doublet. <b>e</b>, Close-up of the doublet shaded in <b>d</b>. Arrows mark the free spectral range (FSR); the wavelength axis is the sweep time at 1 nm/s.</figcaption>
+  <figcaption class="pf-cap"><b>Measured SiN microring resonators.</b> <b>a</b>, Illustration of the chip, drawn from its layout. <b>b</b>, Setup (FPC, fiber polarization controller; PD, photodetector). <b>c</b>, <b>d</b>, Measured transmission (grey) and fit (red). <b>e</b>, Close-up of the doublet shaded in <b>d</b>.</figcaption>
 </figure>
 
 <ul class="ap-list">
-  <li><b>Racetrack</b> (R = 50 µm, gap 500 nm): the fit to the measured dips gives a free spectral range of 3.35–3.39 nm, a linewidth of 0.79 nm (loaded Q ≈ 2.0 × 10³) and a dip depth of 91% (10.3 dB).</li>
-  <li><b>Double ring</b> (R = 60 µm): each resonance splits into a doublet 0.45–0.48 nm apart, repeating every 3.47 nm; the fit gives a bus coupling of 28–32% and a ring-to-ring coupling of 14–15%.</li>
+  <li><b>Racetrack.</b> One dip repeats every 3.35–3.39 nm. It is 0.79 nm wide (loaded Q ≈ 2,000) and 91% deep.</li>
+  <li><b>Double ring.</b> Each resonance splits into two dips, 0.45–0.48 nm apart.</li>
 </ul>
 
 <h2 class="ds-h">Double ring: simulation and measurement</h2>
-<p>How far each resonance splits depends on how strongly light crosses between the two rings. This coupling was simulated from the design, together with the one between the bus and the first ring, and compared with the measurement.</p>
-<ol class="ds-steps">
-  <li><b>Coupling.</b> The two coupling regions (SiN waveguides, 1 µm × 350 nm, in SiO₂) were simulated by 3D FDTD in Tidy3D, with TM light at 1550 nm. In one pass, 32% of the power crosses from the bus to ring 1 (gap 500 nm) and 18% from ring 1 to ring 2 (gap 600 nm).</li>
-  <li><b>Splitting.</b> Light that crosses to ring 2 and back returns with its phase reversed. It cancels the original resonance and leaves two, one on each side. For 18% coupling and resonances that repeat every 3.47 nm, the two should lie 0.48 nm apart; the measured doublets are 0.45–0.48 nm apart.</li>
-  <li><b>Spectrum.</b> Both couplings go into the transmission of two coupled rings and stay fixed. Only the resonance wavelengths, the loss and a small offset between the rings are adjusted to the measured dips.</li>
-  <li><b>Comparison.</b> The bus coupling agrees with the 28–32% found from the measurement. The ring-to-ring coupling is slightly higher than the measured 14–15%.</li>
-</ol>
+<p>The more light crosses between the two rings, the further each resonance splits. I simulated this coupling from the design and compared the result with the measurement.</p>
+<ul class="ap-list">
+  <li><b>Splitting.</b> The simulated coupling between the rings is 18%, which predicts two dips 0.48 nm apart. The measured ones are 0.45–0.48 nm apart.</li>
+  <li><b>Coupling.</b> Between the bus and the first ring, the simulation gives 32% and the fit 28–32%. Between the rings, the fit gives 14–15%, slightly below the simulated 18%.</li>
+</ul>
 <figure class="ds-fig">
   <div class="ds-row ds-2 ds-plots ds-duo">
     <div><p class="ds-t"><b>a</b> <span class="on-pc">Bus to ring 1: 32% crosses</span><span class="on-ph">Bus to ring 1: 32%</span></p><picture class="wp"><source media="(max-width: 576px)" srcset="{{ '/assets/img/d07-bus-ring-ph.webp' | relative_url }}" width="637" height="330"><source type="image/webp" srcset="{{ '/assets/img/d07-bus-ring-1400.webp' | relative_url }}"><img src="{{ '/assets/img/d07-bus-ring.png' | relative_url }}" alt="Simulated light intensity seen from above: light enters along the straight bus and about a third of it moves into the curved ring below it"></picture></div>
@@ -3288,7 +3288,15 @@ L 165 14.986637
 </svg>
 {% endraw %}</div></div>
   </div>
-  <figcaption class="pf-cap"><b>Simulated and measured double ring.</b> <b>a</b>, <b>b</b>, Light intensity |<i>E<sub>z</sub></i>|² in the middle of the waveguides, on a scale from 0 to 1. Light enters from the left; the labels on the right give the share of the power in each waveguide. The vertical direction is stretched about 1.4 times. <b>c</b>, Splitting of two identical rings, FSR × arcsin(√<i>K</i>)/π, against the ring-to-ring coupling <i>K</i>. Grey band: measured. <b>d</b>, Measured transmission (grey) and the curve calculated with the two simulated couplings (red).</figcaption>
+  <figcaption class="pf-cap"><b>Simulated and measured double ring.</b> <b>a</b>, <b>b</b>, Light seen from above; the vertical direction is stretched about 1.4 times. <b>c</b>, Splitting against the coupling between the rings. Grey band: measured. <b>d</b>, Measured transmission (grey) and the curve calculated with the two simulated couplings (red).</figcaption>
 </figure>
+<details class="pj-more"><summary>Details</summary>
+<ul>
+  <li><b>Devices.</b> Racetrack: R = 50 µm, gap 500 nm. Double ring: R = 60 µm, gap 500 nm to the bus and 600 nm between the rings.</li>
+  <li><b>Simulation.</b> 3D FDTD in Tidy3D, with TM light at 1550 nm in SiN waveguides of 1 µm × 350 nm.</li>
+  <li><b>Splitting.</b> For two identical rings it is FSR × arcsin(√<i>K</i>)/π, with a free spectral range (FSR) of 3.47 nm and the coupling <i>K</i> between the rings.</li>
+  <li><b>Red curve in d.</b> The two couplings stay fixed at the simulated values. The resonance wavelengths, the loss and a small offset between the rings are fitted.</li>
+</ul>
+</details>
 
 <p class="pj-back"><a href="{{ '/projects/research/' | relative_url }}">← Research projects</a></p>
