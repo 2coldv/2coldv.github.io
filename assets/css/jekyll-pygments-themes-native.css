@@ -75,11 +75,7 @@
 .highlight .kr {
   color: #6ab825;
   font-weight: bold;
-} /* Keyword.Reserved */
-.highlight .kt {
-  color: #6ab825;
-  font-weight: bold;
-} /* Keyword.Type */
+} /* Keyword.Reserved */ /* Keyword.Type */
 .highlight .ld {
   color: #d0d0d0;
 } /* Literal.Date */

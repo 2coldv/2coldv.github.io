@@ -317,6 +317,102 @@ strong {
   }
 }
 
+/* Project pages: a short lead, three key numbers in one row, and fold-out details. */
+.post p.pj-lead {
+  margin: 0 0 0.8rem;
+}
+.post .lg p.pj-lead:first-child {
+  margin-top: 0.8rem;
+}
+.post .pj-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1.6rem;
+  margin: 1.4rem 0 0.4rem;
+}
+.post .pj-nums b {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--global-theme-color);
+}
+.post .pj-nums span {
+  display: block;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--cap-color);
+}
+.post .pj-nums + .ds-fig {
+  margin-top: 1.8rem;
+}
+/* "light in" written on the simulated couplers */
+.post .cp {
+  position: relative;
+}
+.post .cp > span {
+  position: absolute;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+}
+.post .cp > .cp-1 {
+  left: 12%;
+  top: 19%;
+  color: #1b1f2a;
+}
+.post .cp > .cp-2 {
+  left: 11%;
+  top: 7%;
+}
+.post .cp > .cp-3 {
+  left: 2%;
+  top: 46%;
+}
+.post .cp > .cp-4 {
+  left: 2%;
+  top: 48%;
+}
+@media (max-width: 576px) {
+  .post .cp > span {
+    font-size: 0.62rem;
+  }
+  .post .cp > .cp-1,
+  .post .cp > .cp-2 {
+    left: 20%;
+  }
+}
+.post .fx {
+  width: 100%;
+  height: auto;
+}
+.post .pj-more {
+  margin: 0.9rem 0 0;
+}
+.post .pj-more > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--global-theme-color);
+}
+.post .pj-more > ul {
+  margin-top: 0.5rem;
+  font-size: var(--fs-small);
+}
+.post .lg .pj-more > ul li {
+  font-size: var(--fs-small) !important;
+}
+@media (max-width: 640px) {
+  .post .pj-nums {
+    gap: 0 0.8rem;
+  }
+  .post .pj-nums b {
+    font-size: 0.95rem;
+  }
+  .post .pj-nums span {
+    font-size: 0.72rem;
+  }
+}
+
 /* Project pages end with a link back to the list. */
 .pj-back {
   margin: 2.6rem 0 0;
@@ -329,7 +425,6 @@ strong {
     max-width: var(--text-w);
   }
   .post .pf,
-  .post .cf,
   .post .ds-fig,
   .post .sv-fig,
   .post .lg .rp-figs {
@@ -337,7 +432,6 @@ strong {
     max-width: none;
   }
   .post .pf > figcaption,
-  .post .cf > figcaption,
   .post .ds-fig > figcaption,
   .post .sv-fig > figcaption {
     max-width: var(--text-w);
@@ -822,60 +916,11 @@ ul.ex-desc li + li {
 }
 
 /* Characterization project: chip photo and setup on the left, measured spectra on the right. */
-.cf {
-  margin: 0.5rem 0 1.6rem;
-}
-.cf-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-  gap: 1.6rem;
-  align-items: start;
-}
-.cf-grid svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .pf-cap {
   margin: 0.9rem 0 0;
 }
 /* Panel letters and titles: one size across panels a to e. The two drawings scale differently, so each gets its own number. */
-.cf-al {
-  font-size: 18.6px;
-}
-.cf-at {
-  font-size: 17px;
-}
-.cf-pl {
-  font-size: 11px;
-}
-.cf-pt {
-  font-size: 10px;
-}
 /* Phones: panels a and b take the full width, and the plots keep their two-row layout, lined up with them. */
-@media (max-width: 576px) {
-  .cf-grid {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-  .cf-wide {
-    /* puts the panel letters and the right edge of the plots on the same lines as panels a and b */
-    padding: 0 6.8px 0 0.8px;
-  }
-  .cf-al {
-    font-size: 17px;
-  }
-  .cf-at {
-    font-size: 16px;
-  }
-  .cf-pl {
-    font-size: 16.5px;
-  }
-  .cf-pt {
-    font-size: 15.5px;
-    transform: translate(7.3px, 0);
-  }
-}
 
 /* Design and simulation project: headings, method steps, and rows of simulated spectra taken from the slides. */
 .ds-steps {
@@ -906,11 +951,6 @@ ul.ex-desc li + li {
   font-size: 0.95rem;
 }
 /* Design project: steps on the left, a figure on the right. */
-.ds-plot svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 /* Pictures offered as WebP are wrapped in <picture class="wp"> by _plugins/custom_css.rb.
    The wrapper makes no box of its own, so each picture is laid out exactly as it was without it. */
 .wp {
@@ -2109,21 +2149,13 @@ ul.ap-list + .ds-fig {
   .post .ds-row.ds-duo {
     gap: 0.9rem 0.6rem;
   }
-  .post .ds-duo .ds-t,
-  .post .cf-duo .ds-t {
+  .post .ds-duo .ds-t {
     margin: 0 0 0.3rem;
     font-size: 0.72rem;
     white-space: nowrap;
   }
-  .post .ds-duo .ds-t b,
-  .post .cf-duo .ds-t b {
+  .post .ds-duo .ds-t b {
     margin-right: 0.25rem;
-  }
-  .post .cf-duo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    margin-bottom: 0.5rem;
   }
   .post .ds-bar {
     display: flex;
@@ -2195,12 +2227,6 @@ ul.ap-list + .ds-fig {
   .post .lg .gq .np {
     font-size: 25px;
   }
-  .post .lg .gq .np-gsgs {
-    font-size: 23px;
-  }
-  .post .lg .gq .np-glglb {
-    font-size: 25px;
-  }
 }
 /* FinFET page on phones: the four drawings two to a row, their text larger to match, and a key above the two result graphs. */
 .tf-svg-p .tf-l {
@@ -2220,31 +2246,157 @@ ul.ap-list + .ds-fig {
     text-align: left;
   }
 }
-.tf-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.8rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-.tf-key span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  white-space: nowrap;
-}
-.tf-key svg {
-  width: 16px;
-  height: 8px;
-}
-.tf-key .tf-mk {
-  width: 8px;
-}
 
 /* Survey project: the headings inside the section on the SiN sources, one step below a section heading. */
 .post h3.ds-sub {
   margin: 2rem 0 0.5rem;
   font-size: var(--fs-h3);
   font-weight: 500;
+}
+/* One heading style on every project page: a blue label, then the title, with a line above. */
+.post .lg .xp {
+  border-top: 0;
+}
+.post h2.pj-h {
+  margin: 2.2rem 0 0.7rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post .pj-n {
+  margin-right: 0.85rem;
+  color: var(--global-theme-color);
+}
+/* Previous and next project */
+.post .pj-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post .pj-nav a {
+  color: var(--global-theme-color);
+}
+.post .pj-nav span {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--cap-color);
+}
+.post .pj-nav .pj-next {
+  grid-column: 2;
+  text-align: right;
+}
+.post .pj-nav + .pj-back {
+  margin-top: 1.4rem;
+}
+/* Ring drawings with larger letters */
+.post .svt {
+  font-size: 13px;
+}
+.post .svs {
+  font-size: 12.5px;
+}
+.post .sv-dev .svt {
+  font-size: 12.5px;
+}
+@media (max-width: 576px) {
+  .post .pj-n,
+  .post .lg .rp-ap .rp-ap-n {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+.post .nb {
+  white-space: nowrap;
+}
+.post .pj-nums b .nb {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+/* Phones: two pictures side by side, with every label large enough to read */
+.post .lg .gq.m2 text {
+  font-size: 19px;
+}
+@media (max-width: 576px) {
+  .post .pj-nums span {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .post .ds-duo .ds-t,
+  .post .sv-grid .ds-t,
+  .post .lg .rp-duo .rp-title,
+  .post .lg .rp-duo .rp-abh,
+  .post .lg .rp-wide .rp-abh {
+    font-size: 0.78rem;
+  }
+  .post .lg .rp-trio figcaption,
+  .post .lg .rp-trio figcaption b,
+  .post .lg .rp-pair figcaption,
+  .post .lg .rp-pair figcaption b {
+    font-size: 0.68rem;
+  }
+  .post .lg .rp-trio .gq text {
+    font-size: 54px;
+  }
+  .post .lg .rp-trio .gq text[text-anchor="end"] {
+    font-size: 44px;
+  }
+  .post .lg .rp-trio .gq.m2 text {
+    font-size: 36px;
+  }
+  .post .lg .rp-pair .gq text {
+    font-size: 46px;
+  }
+  .post .lg .rp-trio .gq text[y="44"],
+  .post .lg .rp-pair .gq text[y="42"] {
+    transform: translateY(13px);
+  }
+  .post .lg .rp-trio .gq text[y="324"],
+  .post .lg .rp-trio .gq.m2 text[y="278"] {
+    transform: translateY(-9px);
+  }
+  .post .lg .rp-wide > svg.qm-bar {
+    width: 190px;
+    overflow: visible;
+  }
+  .post .lg .gq .np {
+    font-size: 28px;
+  }
+  .post .svt {
+    font-size: 15px;
+  }
+  .post .svs {
+    font-size: 14px;
+  }
+  .post .sv-dev .svt {
+    font-size: 14px;
+  }
+  .post .cp > span {
+    font-size: 0.68rem;
+  }
+}
+/* Project pages: the text starts close under the title, and the spacing is the same on all five */
+.post:has(.pj-lead) .post-header {
+  margin-bottom: 0;
+}
+.post:has(.pj-lead) .post-header .post-description {
+  margin-bottom: 0;
+}
+.post:has(.pj-lead) article {
+  margin-top: 1.5rem;
+}
+.post .lg p.pj-lead:first-child {
+  margin-top: 0;
+}
+.post .lg .rp-item > .pj-nums {
+  margin-top: 0.2rem;
+}
+@media (min-width: 577px) {
+  .post .lg .rp-item > .pj-nums {
+    margin-bottom: -0.15rem;
+  }
 }

@@ -295,6 +295,99 @@ margin-right: 0;
 font-size: 19.5px;
 }
 }
+.post p.pj-lead {
+margin: 0 0 0.8rem;
+}
+.post .lg p.pj-lead:first-child {
+margin-top: 0.8rem;
+}
+.post .pj-nums {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 0 1.6rem;
+margin: 1.4rem 0 0.4rem;
+}
+.post .pj-nums b {
+display: block;
+font-size: 1.25rem;
+line-height: 1.35;
+color: var(--global-theme-color);
+}
+.post .pj-nums span {
+display: block;
+font-size: var(--fs-small);
+line-height: 1.45;
+color: var(--cap-color);
+}
+.post .pj-nums + .ds-fig {
+margin-top: 1.8rem;
+}
+.post .cp {
+position: relative;
+}
+.post .cp > span {
+position: absolute;
+font-size: 0.8rem;
+line-height: 1.2;
+white-space: nowrap;
+color: #fff;
+}
+.post .cp > .cp-1 {
+left: 12%;
+top: 19%;
+color: #1b1f2a;
+}
+.post .cp > .cp-2 {
+left: 11%;
+top: 7%;
+}
+.post .cp > .cp-3 {
+left: 2%;
+top: 46%;
+}
+.post .cp > .cp-4 {
+left: 2%;
+top: 48%;
+}
+@media (max-width: 576px) {
+.post .cp > span {
+font-size: 0.62rem;
+}
+.post .cp > .cp-1,
+.post .cp > .cp-2 {
+left: 20%;
+}
+}
+.post .fx {
+width: 100%;
+height: auto;
+}
+.post .pj-more {
+margin: 0.9rem 0 0;
+}
+.post .pj-more > summary {
+width: fit-content;
+cursor: pointer;
+color: var(--global-theme-color);
+}
+.post .pj-more > ul {
+margin-top: 0.5rem;
+font-size: var(--fs-small);
+}
+.post .lg .pj-more > ul li {
+font-size: var(--fs-small) !important;
+}
+@media (max-width: 640px) {
+.post .pj-nums {
+gap: 0 0.8rem;
+}
+.post .pj-nums b {
+font-size: 0.95rem;
+}
+.post .pj-nums span {
+font-size: 0.72rem;
+}
+}
 .pj-back {
 margin: 2.6rem 0 0;
 }
@@ -304,7 +397,6 @@ margin: 2.6rem 0 0;
 max-width: var(--text-w);
 }
 .post .pf,
-.post .cf,
 .post .ds-fig,
 .post .sv-fig,
 .post .lg .rp-figs {
@@ -312,7 +404,6 @@ width: var(--fig-w);
 max-width: none;
 }
 .post .pf > figcaption,
-.post .cf > figcaption,
 .post .ds-fig > figcaption,
 .post .sv-fig > figcaption {
 max-width: var(--text-w);
@@ -755,56 +846,8 @@ padding: 1.2rem 0 1.4rem;
 gap: 0.6rem;
 }
 }
-.cf {
-margin: 0.5rem 0 1.6rem;
-}
-.cf-grid {
-display: grid;
-grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-gap: 1.6rem;
-align-items: start;
-}
-.cf-grid svg {
-display: block;
-width: 100%;
-height: auto;
-}
 .pf-cap {
 margin: 0.9rem 0 0;
-}
-.cf-al {
-font-size: 18.6px;
-}
-.cf-at {
-font-size: 17px;
-}
-.cf-pl {
-font-size: 11px;
-}
-.cf-pt {
-font-size: 10px;
-}
-@media (max-width: 576px) {
-.cf-grid {
-grid-template-columns: 1fr;
-gap: 0.6rem;
-}
-.cf-wide {
-padding: 0 6.8px 0 0.8px;
-}
-.cf-al {
-font-size: 17px;
-}
-.cf-at {
-font-size: 16px;
-}
-.cf-pl {
-font-size: 16.5px;
-}
-.cf-pt {
-font-size: 15.5px;
-transform: translate(7.3px, 0);
-}
 }
 .ds-steps {
 padding-left: 1.3rem;
@@ -832,11 +875,6 @@ height: auto;
 .ds-t {
 margin: 0 0 0.4rem;
 font-size: 0.95rem;
-}
-.ds-plot svg {
-display: block;
-width: 100%;
-height: auto;
 }
 .wp {
 display: contents;
@@ -1967,21 +2005,13 @@ display: inline;
 .post .ds-row.ds-duo {
 gap: 0.9rem 0.6rem;
 }
-.post .ds-duo .ds-t,
-.post .cf-duo .ds-t {
+.post .ds-duo .ds-t {
 margin: 0 0 0.3rem;
 font-size: 0.72rem;
 white-space: nowrap;
 }
-.post .ds-duo .ds-t b,
-.post .cf-duo .ds-t b {
+.post .ds-duo .ds-t b {
 margin-right: 0.25rem;
-}
-.post .cf-duo {
-display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 0.6rem;
-margin-bottom: 0.5rem;
 }
 .post .ds-bar {
 display: flex;
@@ -2052,12 +2082,6 @@ font-size: 0.62rem;
 .post .lg .gq .np {
 font-size: 25px;
 }
-.post .lg .gq .np-gsgs {
-font-size: 23px;
-}
-.post .lg .gq .np-glglb {
-font-size: 25px;
-}
 }
 .tf-svg-p .tf-l {
 font-size: 14px;
@@ -2076,31 +2100,152 @@ color: inherit;
 text-align: left;
 }
 }
-.tf-key {
-display: flex;
-flex-wrap: wrap;
-gap: 0.2rem 0.8rem;
-margin: 0 0 0.6rem;
-font-size: 0.72rem;
-line-height: 1.4;
-}
-.tf-key span {
-display: inline-flex;
-align-items: center;
-gap: 0.3rem;
-white-space: nowrap;
-}
-.tf-key svg {
-width: 16px;
-height: 8px;
-}
-.tf-key .tf-mk {
-width: 8px;
-}
 .post h3.ds-sub {
 margin: 2rem 0 0.5rem;
 font-size: var(--fs-h3);
 font-weight: 500;
+}
+.post .lg .xp {
+border-top: 0;
+}
+.post h2.pj-h {
+margin: 2.2rem 0 0.7rem;
+padding-top: 1.6rem;
+border-top: 1px solid var(--global-divider-color);
+}
+.post .pj-n {
+margin-right: 0.85rem;
+color: var(--global-theme-color);
+}
+.post .pj-nav {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.6rem;
+margin-top: 3rem;
+padding-top: 1.2rem;
+border-top: 1px solid var(--global-divider-color);
+}
+.post .pj-nav a {
+color: var(--global-theme-color);
+}
+.post .pj-nav span {
+display: block;
+font-size: var(--fs-small);
+color: var(--cap-color);
+}
+.post .pj-nav .pj-next {
+grid-column: 2;
+text-align: right;
+}
+.post .pj-nav + .pj-back {
+margin-top: 1.4rem;
+}
+.post .svt {
+font-size: 13px;
+}
+.post .svs {
+font-size: 12.5px;
+}
+.post .sv-dev .svt {
+font-size: 12.5px;
+}
+@media (max-width: 576px) {
+.post .pj-n,
+.post .lg .rp-ap .rp-ap-n {
+display: block;
+font-size: 1rem;
+line-height: 1.4;
+}
+}
+.post .nb {
+white-space: nowrap;
+}
+.post .pj-nums b .nb {
+display: inline;
+font-size: inherit;
+line-height: inherit;
+color: inherit;
+}
+.post .lg .gq.m2 text {
+font-size: 19px;
+}
+@media (max-width: 576px) {
+.post .pj-nums span {
+font-size: 0.8rem;
+line-height: 1.4;
+}
+.post .ds-duo .ds-t,
+.post .sv-grid .ds-t,
+.post .lg .rp-duo .rp-title,
+.post .lg .rp-duo .rp-abh,
+.post .lg .rp-wide .rp-abh {
+font-size: 0.78rem;
+}
+.post .lg .rp-trio figcaption,
+.post .lg .rp-trio figcaption b,
+.post .lg .rp-pair figcaption,
+.post .lg .rp-pair figcaption b {
+font-size: 0.68rem;
+}
+.post .lg .rp-trio .gq text {
+font-size: 54px;
+}
+.post .lg .rp-trio .gq text[text-anchor="end"] {
+font-size: 44px;
+}
+.post .lg .rp-trio .gq.m2 text {
+font-size: 36px;
+}
+.post .lg .rp-pair .gq text {
+font-size: 46px;
+}
+.post .lg .rp-trio .gq text[y="44"],
+.post .lg .rp-pair .gq text[y="42"] {
+transform: translateY(13px);
+}
+.post .lg .rp-trio .gq text[y="324"],
+.post .lg .rp-trio .gq.m2 text[y="278"] {
+transform: translateY(-9px);
+}
+.post .lg .rp-wide > svg.qm-bar {
+width: 190px;
+overflow: visible;
+}
+.post .lg .gq .np {
+font-size: 28px;
+}
+.post .svt {
+font-size: 15px;
+}
+.post .svs {
+font-size: 14px;
+}
+.post .sv-dev .svt {
+font-size: 14px;
+}
+.post .cp > span {
+font-size: 0.68rem;
+}
+}
+.post:has(.pj-lead) .post-header {
+margin-bottom: 0;
+}
+.post:has(.pj-lead) .post-header .post-description {
+margin-bottom: 0;
+}
+.post:has(.pj-lead) article {
+margin-top: 1.5rem;
+}
+.post .lg p.pj-lead:first-child {
+margin-top: 0;
+}
+.post .lg .rp-item > .pj-nums {
+margin-top: 0.2rem;
+}
+@media (min-width: 577px) {
+.post .lg .rp-item > .pj-nums {
+margin-bottom: -0.15rem;
+}
 }</style>   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}</script> <script>(function(){var S=window.HTMLScriptElement;if(S&&S.supports&&S.supports("speculationrules")||!window.fetch)return;var seen={};function ahead(e){var a=e.target.closest&&e.target.closest("a[href]"),p=a&&a.pathname;if(!p||a.origin!==location.origin||p===location.pathname||p.slice(-1)!=="/"||seen[p])return;seen[p]=1;fetch(p).catch(function(){})}["mouseover","touchstart"].forEach(function(n){document.addEventListener(n,ahead,{passive:true})})})();</script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Chanseung</span> Lee </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/experience/">Experience </a> </li> <li class="nav-item "> <a class="nav-link" href="/research-interests/">Research Interests </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">Projects </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/projects/research/">Research projects</a> <a class="dropdown-item " href="/projects/academic/">Academic projects</a> </div> </li> <li class="nav-item "> <a class="nav-link" href="/notes/">Notes </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header><script>(function(){var n=document.getElementById("navbar");if(!n)return;var s=getComputedStyle(n),h=Math.round(n.getBoundingClientRect().height+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0));if(h>0)document.body.style.paddingTop=h+"px"})();</script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Page not found</h1> <p class="post-description">Looks like there has been a mistake. Nothing exists here.</p> </header> <article> <p>You will be redirected to the main page within 3 seconds. If not redirected, please go back to the <a href="https://chanseunglee.com">home page</a>.</p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Chanseung Lee. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
