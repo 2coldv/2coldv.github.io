@@ -38,7 +38,7 @@ I aim to build scalable, manufacturable photonic chips for quantum computing and
   </div>
   <div class="pc-i">
     <a class="pj-imglink" href="{{ '/projects/microring-survey/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-source-layout.png' | relative_url }}" alt="KLayout view of part of the design: two photon-pair rings with their interferometer loops, heaters, metal lines and pads, and one of the pump splitters"></a>
-    <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">SiN Photon-Pair Source Design</span></a></h3>
+    <h3 class="pj-t"><a href="{{ '/projects/microring-survey/' | relative_url }}"><span class="pj-tx">SiN Photon-Pair Source for QGAN</span></a></h3>
   </div>
   <div class="pc-i">
     <a class="pj-imglink" href="{{ '/projects/ingap/' | relative_url }}"><img class="pj-img" src="{{ '/assets/img/project-ingap-cover.jpg' | relative_url }}" alt="Illustration of an InGaP strip waveguide on a thin membrane over a trench: a wave polarized in the plane of the chip enters, and a wave at twice its frequency, polarized normal to the chip, leaves"></a>
