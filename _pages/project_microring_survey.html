@@ -9,7 +9,7 @@ nav: false
 <ul class="ap-list">
   <li>Surveyed microring sources of photon pairs and squeezed light.</li>
   <li>Designed four SiN photon-pair sources on one chip, from the couplers to a layout that passes the foundry's design-rule check.</li>
-  <li>In simulation a ring reaches a purity of 99.4%, and heating one ring moves its neighbors by only 0.05 GHz.</li>
+  <li>In simulation a ring reaches a purity of 99.4%, and 100 mW of heater power moves its resonance by 17.6 GHz.</li>
 </ul>
 <h2 class="ds-h sv-first">Motivation: a photonic chip that generates images</h2>
 <p>The sources on this page are meant for a boson-sampling chip, where identical photons interfere in a mesh of interferometers. The project started from one use of such a chip, a quantum generative adversarial network (QGAN). In a GAN, a generator makes images and a discriminator judges whether they look real. <a href="https://arxiv.org/abs/2405.06023">Sedrakyan and Salavrakos (2024)</a> used a photonic chip as the generator, where each output pattern sets the brightness of one pixel, and trained it to draw the digit zero.</p>
@@ -1077,10 +1077,11 @@ L 165 113
     <div class="hf-v" style="left: 11.61%">0.05 GHz</div><div class="hf-v" style="left: 37.23%">17.6 GHz<span>8.9 °C warmer</span></div><div class="hf-v" style="left: 62.83%">0.05 GHz</div><div class="hf-v" style="left: 88.45%">0.00 GHz</div>
   </div>
   <div class="hf-k"><p>Temperature rise (°C)</p><div class="hf-bar" style="background: linear-gradient(90deg, #1d0a5b 0%, #280a6b 5%, #370b7b 10%, #460c87 15%, #590d8f 20%, #6e1092 25%, #83138e 30%, #991784 35%, #ae1c74 40%, #c32361 45%, #d72e4d 50%, #e53e39 55%, #ef5226 60%, #f36616 65%, #f7800c 70%, #f5980b 75%, #f4af18 80%, #f3c234 85%, #f4d45c 90%, #fae894 95%, #fdf7cd 100%)"></div><div class="hf-tk"><span style="left: 0">0.001</span><span style="left: 22.6%">0.01</span><span style="left: 45.1%">0.1</span><span style="left: 67.7%">1</span><span style="left: 90.3%">10</span></div></div>
-  <figcaption class="pf-cap"><b>Heating one ring, simulated in COMSOL.</b> Temperature rise with 100 mW in the heater of ring S2, in a 3D model of the four sources with the bottom of the chip held at 20 °C. The numbers are the shift of each ring; white bars are trenches. S2 moves by 17.6 GHz (0.14 nm), about 50 linewidths, 63% of it within 55 µs. S1 and S3 warm by less than 0.03 °C.</figcaption>
+  <figcaption class="pf-cap"><b>Heating one ring, simulated in COMSOL.</b> Temperature rise with 100 mW in the heater of ring S2, in a 3D model of the four sources with the bottom of the chip held at 20 °C. The numbers are the shift of each ring; white bars are trenches. S2 reaches 63% of its shift within 55 µs.</figcaption>
 </figure>
 <ol class="ds-steps">
-  <li><b>Crosstalk.</b> 100 mW on ring S2 moves its neighbors by only 0.05 GHz, a sixth of the linewidth, so one ring is tuned almost without disturbing the others.</li>
+  <li><b>Heater power.</b> 100 mW warms the ring by 8.9 °C and moves its resonance by 17.6 GHz (0.14 nm), about 50 linewidths. That is 5.7 mW per GHz, or about 570 mW for one full free spectral range of 100 GHz.</li>
+  <li><b>Crosstalk.</b> The neighbors move by only 0.05 GHz, a sixth of the linewidth, so one ring is tuned almost without disturbing the others.</li>
   <li><b>Trenches.</b> Trenches etched into the silicon between the sources keep part of the heat from reaching the neighbors.</li>
   <li><b>Loop length.</b> A heater can only lengthen a loop, so both loops are drawn 0.11 µm short. A loop that comes out slightly too long then needs no extra turn of phase, which would take about 300 mW.</li>
   <li><b>Tuning.</b> Heat can only lower the frequency of a ring, so the ring with the lowest frequency sets the target and the other three are heated down to it. If they start 10, 20 and 30 GHz above it, this takes 57, 114 and 170 mW.</li>
