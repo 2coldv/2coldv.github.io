@@ -2223,10 +2223,10 @@ new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!run){run=t
     for (var r = 0; r < 4; r++) {
       var T = u < 0 ? 0 : D[r][i] * (1 - w) + D[r][i + 1] * w, g = T * 1.976;
       out[r].firstChild.nodeValue = g.toFixed(r === 1 ? 1 : 2) + ' GHz';
-      if (r === 1) out[r].lastChild.textContent = T.toFixed(1) + ' °C warmer';
+      if (r === 1) out[r].querySelector('span').textContent = T.toFixed(1) + ' °C warmer';
     }
     var us = Math.pow(10, 4 * u);
-    tl.firstChild.nodeValue = u < 0 ? 'Heater off' : 'Heater on for '; tl.lastChild.textContent = u < 0 ? '' : us < 99.5 ? us.toFixed(0) + ' µs' : us < 995 ? (us / 1000).toFixed(2) + ' ms' : (us / 1000).toFixed(us < 9950 ? 1 : 0) + ' ms';
+    tl.firstChild.nodeValue = u < 0 ? 'Heater off' : 'Heater on for '; tl.querySelector('b').textContent = u < 0 ? '' : us < 99.5 ? us.toFixed(0) + ' µs' : us < 995 ? (us / 1000).toFixed(2) + ' ms' : (us / 1000).toFixed(us < 9950 ? 1 : 0) + ' ms';
     bar.style.width = 100 * Math.max(u, 0) + '%';
   }
   // Someone who asked for less motion, or a phone that does not start videos by itself, sees the last picture and its numbers.
