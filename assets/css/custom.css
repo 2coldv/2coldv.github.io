@@ -2441,3 +2441,58 @@ ul.ap-list + .ds-fig {
   font-size: var(--fs-h3);
   font-weight: 500;
 }
+/* One heading style on every project page: a blue label, then the title, with a line above. */
+.post .lg .xp {
+  border-top: 0;
+}
+.post h2.pj-h {
+  margin: 2.2rem 0 0.7rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post .pj-n {
+  margin-right: 0.85rem;
+  color: var(--global-theme-color);
+}
+/* Previous and next project */
+.post .pj-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post .pj-nav a {
+  color: var(--global-theme-color);
+}
+.post .pj-nav span {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--cap-color);
+}
+.post .pj-nav .pj-next {
+  grid-column: 2;
+  text-align: right;
+}
+.post .pj-nav + .pj-back {
+  margin-top: 1.4rem;
+}
+/* Ring drawings with larger letters */
+.post .svt {
+  font-size: 13px;
+}
+.post .svs {
+  font-size: 12.5px;
+}
+.post .sv-dev .svt {
+  font-size: 12.5px;
+}
+@media (max-width: 576px) {
+  .post .pj-n,
+  .post .lg .rp-ap .rp-ap-n {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
