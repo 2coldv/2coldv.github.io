@@ -2567,3 +2567,24 @@ ul.ap-list + .ds-fig {
     font-size: 0.68rem;
   }
 }
+/* Project pages: the text starts close under the title, and the spacing is the same on all five */
+.post:has(.pj-lead) .post-header {
+  margin-bottom: 0;
+}
+.post:has(.pj-lead) .post-header .post-description {
+  margin-bottom: 0;
+}
+.post:has(.pj-lead) article {
+  margin-top: 1.5rem;
+}
+.post .lg p.pj-lead:first-child {
+  margin-top: 0;
+}
+.post .lg .rp-item > .pj-nums {
+  margin-top: 0.2rem;
+}
+@media (min-width: 577px) {
+  .post .lg .rp-item > .pj-nums {
+    margin-bottom: -0.15rem;
+  }
+}
