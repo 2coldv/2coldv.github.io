@@ -1116,9 +1116,941 @@ L 165 113
   <li><b>Crosstalk.</b> 100 mW on ring S2 moves its neighbors by only 0.05 GHz, a sixth of the linewidth, so one ring is tuned almost without disturbing the others.</li>
   <li><b>Trenches.</b> Trenches etched into the silicon between the sources keep part of the heat from reaching the neighbors.</li>
   <li><b>Loop length.</b> A heater can only lengthen a loop, so both loops are drawn 0.11 µm short. A loop that comes out slightly too long then needs no extra turn of phase, which would take about 300 mW.</li>
+  <li><b>Tuning.</b> Heat can only lower the frequency of a ring, so the ring with the lowest frequency sets the target and the other three are heated down to it. If they start 10, 20 and 30 GHz above it, this takes 57, 114 and 170 mW.</li>
 </ol>
-
-
+<figure class="ds-fig">
+  <div class="ds-row ds-2 ds-plots ds-duo">
+    <div><p class="ds-t"><b>a</b> <span class="on-pc">Before: heat lowers S2, S3 and S4</span><span class="on-ph">Before</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Resonances of the four rings before tuning, as an example: S1 has the lowest frequency, S3, S2 and S4 lie 10, 20 and 30 gigahertz above it. Arrows show that heating moves them down with 57, 114 and 170 milliwatts." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 14 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atA-m83ef17d923" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atA-m83ef17d923" x="42.581769" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="42.581769" y="195.9" transform="rotate(-0 42.581769 195.9)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atA-m83ef17d923" x="124.243968" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="124.243968" y="195.9" transform="rotate(-0 124.243968 195.9)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atA-m83ef17d923" x="205.906166" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="205.906166" y="195.9" transform="rotate(-0 205.906166 195.9)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atA-m83ef17d923" x="287.568365" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="287.568365" y="195.9" transform="rotate(-0 287.568365 195.9)">30</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="166.3" y="209.921875" transform="rotate(-0 166.3 209.921875)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atA-matplotlib.axis_2"/>
+   <g>
+    <path d="M 120.160858 149.268852 
+Q 83.617024 149.268852 48.352458 149.268852 
+" style="fill: none; stroke: #12805c; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 52.132458 151.068852 
+L 48.352458 149.268852 
+L 52.132458 147.468852 
+z
+" style="fill: #12805c; stroke: #12805c; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 201.823056 113.715574 
+Q 124.448123 113.715574 48.352458 113.715574 
+" style="fill: none; stroke: #c8102e; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 52.132458 115.515574 
+L 48.352458 113.715574 
+L 52.132458 111.915574 
+z
+" style="fill: #c8102e; stroke: #c8102e; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 283.485255 78.162295 
+Q 165.279223 78.162295 48.352458 78.162295 
+" style="fill: none; stroke: #7a3fb5; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 52.132458 79.962295 
+L 48.352458 78.162295 
+L 52.132458 76.362295 
+z
+" style="fill: #7a3fb5; stroke: #7a3fb5; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 183.084639 
+L 21.665413 182.812268 
+L 26.264661 182.43681 
+L 28.947555 182.024475 
+L 31.067399 181.478845 
+L 32.537319 180.886079 
+L 33.762252 180.156308 
+L 34.742198 179.319424 
+L 35.55882 178.350931 
+L 36.29378 177.156497 
+L 36.996239 175.579126 
+L 37.600375 173.704258 
+L 38.172011 171.256184 
+L 38.743646 167.795962 
+L 39.315282 162.720326 
+L 39.805255 156.291636 
+L 40.295228 146.744359 
+L 40.785201 132.203279 
+L 41.275174 110.106066 
+L 42.010134 62.878535 
+L 42.418445 43.24608 
+L 42.581769 41.186885 
+L 42.663432 41.707336 
+L 42.826756 45.737705 
+L 43.153405 62.878535 
+L 44.215013 125.806068 
+L 44.786649 144.730816 
+L 45.358284 156.291636 
+L 45.92992 163.577898 
+L 46.501555 168.371365 
+L 47.154853 172.040059 
+L 47.80815 174.536606 
+L 48.54311 176.4877 
+L 49.359732 177.993469 
+L 50.258016 179.149181 
+L 51.237962 180.035673 
+L 52.381233 180.761174 
+L 53.769491 181.36665 
+L 55.393229 181.844124 
+L 57.692853 182.278191 
+L 60.759018 182.622834 
+L 65.358266 182.904026 
+L 73.023679 183.121929 
+L 79.156009 183.207243 
+L 79.156009 183.207243 
+" clip-path="url(#atA-p8ac2fb2f17)" style="fill: none; stroke: #1f5fd1; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1f5fd1" x="42.581769" y="34.07623" transform="rotate(-0 42.581769 34.07623)">S1</text>
+   </g>
+   <g>
+    <path d="M 87.587964 183.208101 
+L 99.852624 182.967332 
+L 105.601684 182.660925 
+L 109.05112 182.290139 
+L 111.350743 181.863583 
+L 113.301233 181.275961 
+L 114.689491 180.626787 
+L 115.832761 179.841813 
+L 116.731046 178.968176 
+L 117.547668 177.865961 
+L 118.282627 176.4877 
+L 118.935925 174.790845 
+L 119.589223 172.404609 
+L 120.165968 169.402323 
+L 120.732493 165.147781 
+L 121.222466 159.809736 
+L 121.71244 152.005295 
+L 122.202413 140.248682 
+L 122.692386 122.259028 
+L 123.232133 92.465601 
+L 124.080643 43.24608 
+L 124.243968 41.186885 
+L 124.381945 42.662644 
+L 124.570617 49.080762 
+L 124.978928 73.796262 
+L 125.79555 122.259028 
+L 126.367185 142.569501 
+L 126.93882 154.957377 
+L 127.510456 162.720326 
+L 128.082091 167.795962 
+L 128.735389 171.657633 
+L 129.388686 174.271201 
+L 130.131005 176.320852 
+L 130.940268 177.865961 
+L 131.75689 178.968176 
+L 132.736836 179.908239 
+L 133.880107 180.672694 
+L 135.186702 181.275961 
+L 136.646606 181.741079 
+L 138.94623 182.215462 
+L 142.012395 182.586867 
+L 146.611643 182.885797 
+L 153.893785 183.106904 
+L 160.792656 183.206974 
+L 160.792656 183.206974 
+" clip-path="url(#atA-p8ac2fb2f17)" style="fill: none; stroke: #12805c; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #12805c" x="124.243968" y="34.07623" transform="rotate(-0 124.243968 34.07623)">S3</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="84.229491" y="142.869262" transform="rotate(-0 84.229491 142.869262)">57 mW</text>
+   </g>
+   <g>
+    <path d="M 169.224611 183.208368 
+L 181.489271 182.968234 
+L 187.238331 182.662936 
+L 190.687767 182.293834 
+L 192.98739 181.869589 
+L 194.963432 181.275961 
+L 196.351689 180.626787 
+L 197.49496 179.841813 
+L 198.393244 178.968176 
+L 199.209866 177.865961 
+L 199.944826 176.4877 
+L 200.652803 174.621815 
+L 201.251421 172.404609 
+L 201.823056 169.4339 
+L 202.394692 165.147781 
+L 202.952427 158.903524 
+L 203.374638 152.005295 
+L 203.864611 140.248682 
+L 204.354584 122.259028 
+L 204.86878 94.112147 
+L 205.742842 43.24608 
+L 205.906166 41.186885 
+L 206.018592 42.170105 
+L 206.151153 45.737705 
+L 206.477802 62.878535 
+L 207.551675 126.318092 
+L 208.111046 144.730816 
+L 208.701487 156.586618 
+L 209.254316 163.577898 
+L 209.851299 168.54375 
+L 210.479249 172.040059 
+L 211.132547 174.536606 
+L 211.867507 176.4877 
+L 212.684129 177.993469 
+L 213.582413 179.149181 
+L 214.562359 180.035673 
+L 215.70563 180.761174 
+L 217.093887 181.36665 
+L 218.666524 181.831775 
+L 220.966147 182.270625 
+L 224.032313 182.61847 
+L 228.63156 182.901801 
+L 236.296973 183.120995 
+L 242.429303 183.206704 
+L 242.429303 183.206704 
+" clip-path="url(#atA-p8ac2fb2f17)" style="fill: none; stroke: #c8102e; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #c8102e" x="205.906166" y="34.07623" transform="rotate(-0 205.906166 34.07623)">S2</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="165.891689" y="107.315984" transform="rotate(-0 165.891689 107.315984)">114 mW</text>
+   </g>
+   <g>
+    <path d="M 250.861258 183.208634 
+L 263.125918 182.969134 
+L 268.874978 182.664939 
+L 272.324414 182.29751 
+L 274.624037 181.87556 
+L 276.62563 181.275961 
+L 278.013887 180.626787 
+L 279.075496 179.908239 
+L 280.055442 178.968176 
+L 280.872064 177.865961 
+L 281.607024 176.4877 
+L 282.28945 174.701402 
+L 282.913619 172.404609 
+L 283.485255 169.4339 
+L 284.05689 165.147781 
+L 284.589074 159.250857 
+L 285.036836 152.005295 
+L 285.52681 140.248682 
+L 286.016783 122.259028 
+L 286.506756 95.654911 
+L 287.40504 43.24608 
+L 287.568365 41.186885 
+L 287.655239 41.775613 
+L 287.813351 45.737705 
+L 288.14 62.878535 
+L 289.201609 125.806068 
+L 289.773244 144.730816 
+L 290.344879 156.291636 
+L 290.916515 163.577898 
+L 291.48815 168.371365 
+L 292.141448 172.040059 
+L 292.794745 174.536606 
+L 293.529705 176.4877 
+L 294.346327 177.993469 
+L 295.244611 179.149181 
+L 296.224558 180.035673 
+L 297.367828 180.761174 
+L 298.770088 181.371658 
+L 300.303171 181.825546 
+L 302.602794 182.266814 
+L 305.66896 182.616274 
+L 310.268207 182.900683 
+L 317.93362 183.120526 
+L 320.233244 183.158427 
+L 320.233244 183.158427 
+" clip-path="url(#atA-p8ac2fb2f17)" style="fill: none; stroke: #7a3fb5; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #7a3fb5" x="287.568365" y="34.07623" transform="rotate(-0 287.568365 34.07623)">S4</text>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="247.553887" y="71.762705" transform="rotate(-0 247.553887 71.762705)">170 mW</text>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" clip-path="url(#atA-p8ac2fb2f17)" style="fill: none; stroke: #1b1e24; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atA-p8ac2fb2f17">
+   <rect x="14" y="9.9" width="304.6" height="173.5"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Resonances of the four rings before tuning, as an example: S1 has the lowest frequency, S3, S2 and S4 lie 10, 20 and 30 gigahertz above it. Arrows show that heating moves them down with 57, 114 and 170 milliwatts." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+L 165 5 
+L 6 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atAp-m0319168805" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atAp-m0319168805" x="20.919571" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="20.919571" y="123.85" transform="rotate(-0 20.919571 123.85)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atAp-m0319168805" x="63.546917" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="63.546917" y="123.85" transform="rotate(-0 63.546917 123.85)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atAp-m0319168805" x="106.174263" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="106.174263" y="123.85" transform="rotate(-0 106.174263 123.85)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atAp-m0319168805" x="148.801609" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="148.801609" y="123.85" transform="rotate(-0 148.801609 123.85)">30</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="85.5" y="135.45925" transform="rotate(-0 85.5 135.45925)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atAp-matplotlib.axis_2"/>
+   <g>
+    <path d="M 61.41555 91.754098 
+Q 42.339812 91.754098 24.270306 91.754098 
+" style="fill: none; stroke: #12805c; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 26.894306 93.066098 
+L 24.270306 91.754098 
+L 26.894306 90.442098 
+z
+" style="fill: #12805c; stroke: #12805c; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 104.042895 69.622951 
+Q 63.653485 69.622951 24.270306 69.622951 
+" style="fill: none; stroke: #c8102e; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 26.894306 70.934951 
+L 24.270306 69.622951 
+L 26.894306 68.310951 
+z
+" style="fill: #c8102e; stroke: #c8102e; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 146.670241 47.491803 
+Q 84.967158 47.491803 24.270306 47.491803 
+" style="fill: none; stroke: #7a3fb5; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 26.894306 48.803803 
+L 24.270306 47.491803 
+L 26.894306 46.179803 
+z
+" style="fill: #7a3fb5; stroke: #7a3fb5; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 112.803695 
+L 10.801578 112.574278 
+L 13.202368 112.270717 
+L 14.781233 111.852793 
+L 15.80429 111.357388 
+L 16.571582 110.742576 
+L 17.203683 109.938068 
+L 17.72252 108.91321 
+L 18.204012 107.434672 
+L 18.617694 105.440737 
+L 19.004275 102.480492 
+L 19.384987 97.63203 
+L 19.726005 90.182656 
+L 20.067024 77.149022 
+L 20.45067 51.713745 
+L 20.876944 24.799379 
+L 20.919571 24.47541 
+L 20.962198 24.799379 
+L 21.09008 29.389177 
+L 21.473727 58.380579 
+L 21.9 82.920974 
+L 22.326273 95.295082 
+L 22.752547 101.638388 
+L 23.221448 105.440737 
+L 23.732976 107.792671 
+L 24.287131 109.299724 
+L 24.883914 110.298493 
+L 25.565952 111.016924 
+L 26.406708 111.569002 
+L 27.407037 111.97155 
+L 29.007563 112.335561 
+L 31.408352 112.603713 
+L 35.409668 112.791914 
+L 40.01118 112.880013 
+L 40.01118 112.880013 
+" clip-path="url(#atAp-pf672d5e248)" style="fill: none; stroke: #1f5fd1; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #1f5fd1" x="20.919571" y="20.04918" transform="rotate(-0 20.919571 20.04918)">S1</text>
+   </g>
+   <g>
+    <path d="M 44.412627 112.880547 
+L 51.81506 112.682958 
+L 55.016113 112.402296 
+L 56.816705 112.043614 
+L 58.047989 111.575033 
+L 58.900536 111.016924 
+L 59.582574 110.298493 
+L 60.136729 109.387902 
+L 60.648257 108.077698 
+L 61.074531 106.372067 
+L 61.500804 103.645 
+L 61.88445 99.560257 
+L 62.225469 93.457474 
+L 62.566488 82.920974 
+L 62.907507 64.531785 
+L 63.546917 24.47541 
+L 63.632172 25.757214 
+L 63.819006 35.998711 
+L 64.569973 84.587598 
+L 64.996247 96.125629 
+L 65.42252 102.086009 
+L 65.891421 105.69063 
+L 66.402949 107.938132 
+L 66.914477 109.299724 
+L 67.51126 110.298493 
+L 68.220453 111.039393 
+L 69.045845 111.575033 
+L 70.021045 111.967358 
+L 71.421505 112.299349 
+L 73.622229 112.570681 
+L 77.423478 112.773154 
+L 82.625188 112.879845 
+L 82.625188 112.879845 
+" clip-path="url(#atAp-pf672d5e248)" style="fill: none; stroke: #12805c; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #12805c" x="63.546917" y="20.04918" transform="rotate(-0 63.546917 20.04918)">S3</text>
+   </g>
+   <g>
+    <text style="font-size: 7.6px; text-anchor: middle; fill: #1b1e24" x="42.659517" y="87.770492" transform="rotate(-0 42.659517 87.770492)">57 mW</text>
+   </g>
+   <g>
+    <path d="M 87.026635 112.880713 
+L 94.429069 112.683675 
+L 97.630121 112.404148 
+L 99.430713 112.047352 
+L 100.675335 111.575033 
+L 101.527882 111.016924 
+L 102.20992 110.298493 
+L 102.764075 109.387902 
+L 103.275603 108.077698 
+L 103.701877 106.372067 
+L 104.12815 103.645 
+L 104.511796 99.560257 
+L 104.852815 93.457474 
+L 105.193834 82.920974 
+L 105.534853 64.531785 
+L 106.174263 24.47541 
+L 106.259517 25.757214 
+L 106.433014 35.028035 
+L 107.197319 84.587598 
+L 107.623592 96.125629 
+L 108.049866 102.086009 
+L 108.518767 105.69063 
+L 109.033869 107.950057 
+L 109.58445 109.387902 
+L 110.181233 110.353957 
+L 110.863271 111.052026 
+L 111.715818 111.596525 
+L 112.635053 111.96314 
+L 114.035514 112.296989 
+L 116.236237 112.569548 
+L 120.037487 112.772719 
+L 125.239196 112.879677 
+L 125.239196 112.879677 
+" clip-path="url(#atAp-pf672d5e248)" style="fill: none; stroke: #c8102e; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #c8102e" x="106.174263" y="20.04918" transform="rotate(-0 106.174263 20.04918)">S2</text>
+   </g>
+   <g>
+    <text style="font-size: 7.6px; text-anchor: middle; fill: #1b1e24" x="85.286863" y="65.639344" transform="rotate(-0 85.286863 65.639344)">114 mW</text>
+   </g>
+   <g>
+    <path d="M 129.640643 112.880879 
+L 137.043077 112.68439 
+L 140.244129 112.405991 
+L 142.044721 112.051069 
+L 143.302681 111.575033 
+L 144.155228 111.016924 
+L 144.837265 110.298493 
+L 145.391421 109.387902 
+L 145.902949 108.077698 
+L 146.329223 106.372067 
+L 146.755496 103.645 
+L 147.139142 99.560257 
+L 147.480161 93.457474 
+L 147.82118 82.920974 
+L 148.162198 64.531785 
+L 148.801609 24.47541 
+L 148.886863 25.757214 
+L 149.057373 34.814048 
+L 149.847286 85.4248 
+L 150.250938 96.125629 
+L 150.677212 102.086009 
+L 151.146113 105.69063 
+L 151.657641 107.938132 
+L 152.211796 109.387902 
+L 152.808579 110.353957 
+L 153.490617 111.052026 
+L 154.343164 111.596525 
+L 155.449127 112.019936 
+L 157.049653 112.360913 
+L 159.450442 112.615485 
+L 163.651823 112.801861 
+L 165.852547 112.849626 
+L 165.852547 112.849626 
+" clip-path="url(#atAp-pf672d5e248)" style="fill: none; stroke: #7a3fb5; stroke-width: 1.2; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #7a3fb5" x="148.801609" y="20.04918" transform="rotate(-0 148.801609 20.04918)">S4</text>
+   </g>
+   <g>
+    <text style="font-size: 7.6px; text-anchor: middle; fill: #1b1e24" x="127.914209" y="43.508197" transform="rotate(-0 127.914209 43.508197)">170 mW</text>
+   </g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+" clip-path="url(#atAp-pf672d5e248)" style="fill: none; stroke: #1b1e24; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atAp-pf672d5e248">
+   <rect x="6" y="5" width="159" height="108"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+    <div><p class="ds-t"><b>b</b> <span class="on-pc">After: all four at the lowest one</span><span class="on-ph">After</span></p><div class="ds-plot on-pc">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 331.2 219.6" role="img" aria-label="Resonances of the four rings after heating S2, S3 and S4: all four lie at the frequency of S1, the lowest one." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 219.6 
+L 331.2 219.6 
+L 331.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+L 318.6 9.9 
+L 14 9.9 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atB-m83ef17d923" d="M 0 0 
+L 0 3 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atB-m83ef17d923" x="42.581769" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="42.581769" y="195.9" transform="rotate(-0 42.581769 195.9)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atB-m83ef17d923" x="124.243968" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="124.243968" y="195.9" transform="rotate(-0 124.243968 195.9)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atB-m83ef17d923" x="205.906166" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="205.906166" y="195.9" transform="rotate(-0 205.906166 195.9)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atB-m83ef17d923" x="287.568365" y="183.4" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8px; text-anchor: middle" x="287.568365" y="195.9" transform="rotate(-0 287.568365 195.9)">30</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 10px; text-anchor: middle" x="166.3" y="209.921875" transform="rotate(-0 166.3 209.921875)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atB-matplotlib.axis_2"/>
+   <g>
+    <path d="M 124.243968 183.4 
+L 124.243968 41.186885 
+" clip-path="url(#atB-p8ac2fb2f17)" style="fill: none; stroke-dasharray: 2,2; stroke-dashoffset: 0; stroke: #12805c; stroke-opacity: 0.45; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <path d="M 205.906166 183.4 
+L 205.906166 41.186885 
+" clip-path="url(#atB-p8ac2fb2f17)" style="fill: none; stroke-dasharray: 2,2; stroke-dashoffset: 0; stroke: #c8102e; stroke-opacity: 0.45; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <path d="M 287.568365 183.4 
+L 287.568365 41.186885 
+" clip-path="url(#atB-p8ac2fb2f17)" style="fill: none; stroke-dasharray: 2,2; stroke-dashoffset: 0; stroke: #7a3fb5; stroke-opacity: 0.45; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <path d="M 14 183.084639 
+L 21.665413 182.812268 
+L 26.264661 182.43681 
+L 28.947555 182.024475 
+L 31.067399 181.478845 
+L 32.537319 180.886079 
+L 33.762252 180.156308 
+L 34.742198 179.319424 
+L 35.55882 178.350931 
+L 36.29378 177.156497 
+L 36.996239 175.579126 
+L 37.600375 173.704258 
+L 38.172011 171.256184 
+L 38.743646 167.795962 
+L 39.315282 162.720326 
+L 39.805255 156.291636 
+L 40.295228 146.744359 
+L 40.785201 132.203279 
+L 41.275174 110.106066 
+L 42.010134 62.878535 
+L 42.418445 43.24608 
+L 42.581769 41.186885 
+L 42.663432 41.707336 
+L 42.826756 45.737705 
+L 43.153405 62.878535 
+L 44.215013 125.806068 
+L 44.786649 144.730816 
+L 45.358284 156.291636 
+L 45.92992 163.577898 
+L 46.501555 168.371365 
+L 47.154853 172.040059 
+L 47.80815 174.536606 
+L 48.54311 176.4877 
+L 49.359732 177.993469 
+L 50.258016 179.149181 
+L 51.237962 180.035673 
+L 52.381233 180.761174 
+L 53.769491 181.36665 
+L 55.393229 181.844124 
+L 57.692853 182.278191 
+L 60.759018 182.622834 
+L 65.358266 182.904026 
+L 73.023679 183.121929 
+L 79.156009 183.207243 
+L 79.156009 183.207243 
+" clip-path="url(#atB-p8ac2fb2f17)" style="fill: none; stroke: #1b1e24; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 9px; text-anchor: middle; fill: #1b1e24" x="42.581769" y="34.07623" transform="rotate(-0 42.581769 34.07623)">S1–S4</text>
+   </g>
+   <g>
+    <path d="M 14 183.4 
+L 318.6 183.4 
+" clip-path="url(#atB-p8ac2fb2f17)" style="fill: none; stroke: #1b1e24; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atB-p8ac2fb2f17">
+   <rect x="14" y="9.9" width="304.6" height="173.5"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div><div class="ds-plot on-ph">{% raw %}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 142" role="img" aria-label="Resonances of the four rings after heating S2, S3 and S4: all four lie at the frequency of S1, the lowest one." style="stroke-linejoin:round;stroke-linecap:butt">
+ <defs>
+ </defs>
+ <g>
+  <g>
+   <path d="M 0 142 
+L 170 142 
+L 170 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+L 165 5 
+L 6 5 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g>
+    <g>
+     <g>
+      <defs>
+       <path id="atBp-m0319168805" d="M 0 0 
+L 0 2.5 
+" style="stroke: #000000; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#atBp-m0319168805" x="20.919571" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="20.919571" y="123.85" transform="rotate(-0 20.919571 123.85)">0</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atBp-m0319168805" x="63.546917" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="63.546917" y="123.85" transform="rotate(-0 63.546917 123.85)">10</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atBp-m0319168805" x="106.174263" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="106.174263" y="123.85" transform="rotate(-0 106.174263 123.85)">20</text>
+     </g>
+    </g>
+    <g>
+     <g>
+      <g>
+       <use xlink:href="#atBp-m0319168805" x="148.801609" y="113" style="stroke: #000000; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g>
+      <text style="font-size: 8.2px; text-anchor: middle" x="148.801609" y="123.85" transform="rotate(-0 148.801609 123.85)">30</text>
+     </g>
+    </g>
+    <g>
+     <text style="font-size: 8.8px; text-anchor: middle" x="85.5" y="135.45925" transform="rotate(-0 85.5 135.45925)">Frequency offset (GHz)</text>
+    </g>
+   </g>
+   <g id="atBp-matplotlib.axis_2"/>
+   <g>
+    <path d="M 63.546917 113 
+L 63.546917 24.47541 
+" clip-path="url(#atBp-pf672d5e248)" style="fill: none; stroke-dasharray: 2,2; stroke-dashoffset: 0; stroke: #12805c; stroke-opacity: 0.45; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <path d="M 106.174263 113 
+L 106.174263 24.47541 
+" clip-path="url(#atBp-pf672d5e248)" style="fill: none; stroke-dasharray: 2,2; stroke-dashoffset: 0; stroke: #c8102e; stroke-opacity: 0.45; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <path d="M 148.801609 113 
+L 148.801609 24.47541 
+" clip-path="url(#atBp-pf672d5e248)" style="fill: none; stroke-dasharray: 2,2; stroke-dashoffset: 0; stroke: #7a3fb5; stroke-opacity: 0.45; stroke-width: 0.8"/>
+   </g>
+   <g>
+    <path d="M 6 112.803695 
+L 10.801578 112.574278 
+L 13.202368 112.270717 
+L 14.781233 111.852793 
+L 15.80429 111.357388 
+L 16.571582 110.742576 
+L 17.203683 109.938068 
+L 17.72252 108.91321 
+L 18.204012 107.434672 
+L 18.617694 105.440737 
+L 19.004275 102.480492 
+L 19.384987 97.63203 
+L 19.726005 90.182656 
+L 20.067024 77.149022 
+L 20.45067 51.713745 
+L 20.876944 24.799379 
+L 20.919571 24.47541 
+L 20.962198 24.799379 
+L 21.09008 29.389177 
+L 21.473727 58.380579 
+L 21.9 82.920974 
+L 22.326273 95.295082 
+L 22.752547 101.638388 
+L 23.221448 105.440737 
+L 23.732976 107.792671 
+L 24.287131 109.299724 
+L 24.883914 110.298493 
+L 25.565952 111.016924 
+L 26.406708 111.569002 
+L 27.407037 111.97155 
+L 29.007563 112.335561 
+L 31.408352 112.603713 
+L 35.409668 112.791914 
+L 40.01118 112.880013 
+L 40.01118 112.880013 
+" clip-path="url(#atBp-pf672d5e248)" style="fill: none; stroke: #1b1e24; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+" style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g>
+    <text style="font-size: 8.2px; text-anchor: middle; fill: #1b1e24" x="23.477212" y="20.04918" transform="rotate(-0 23.477212 20.04918)">S1–S4</text>
+   </g>
+   <g>
+    <path d="M 6 113 
+L 165 113 
+" clip-path="url(#atBp-pf672d5e248)" style="fill: none; stroke: #1b1e24; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="atBp-pf672d5e248">
+   <rect x="6" y="5" width="159" height="108"/>
+  </clipPath>
+ </defs>
+</svg>
+{% endraw %}</div></div>
+  </div>
+  <figcaption class="pf-cap"><b>Bringing the four rings to one frequency.</b> An example, calculated from the 17.6 GHz per 100 mW above. The small crosstalk is left out.</figcaption>
+</figure>
 <style>
 .sim-go {display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.1rem; margin: 1.6rem 0 0;}
 .sim-go a {display: inline-block; padding: 0.5rem 1.05rem; border: 1px solid var(--global-theme-color); border-radius: 6px; color: var(--global-theme-color); font-weight: 500; text-decoration: none; white-space: nowrap;}
